@@ -873,9 +873,13 @@ for(const e of['pointerdown','pointerup','click','keydown'])addEventListener(e,(
 // ブラウザに残った古いページを開いていたら、新しいページに自動で入れかえる（直したら VER と version.txt を同じ番号に上げる）
 // ボタンの操作音：go=すすむ back=もどる pick=えらぶ tap=レース中のボタン
 const BLIPS={go:[[523,.09],[784,.09],[1047,.2]],back:[[659,.08],[440,.13]],pick:[[880,.06],[1175,.1]],tap:[[620,.06]]};
-function blip(n){if(!ac)return;const t=ac.currentTime+.005;BLIPS[n].forEach(([h,d],i)=>{tone(h,d,'square',.07,h,t+i*.055);tone(h,d*1.4,'triangle',.2,h,t+i*.055)})}
-document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(!b||b.disabled||b.id==='title'||b.dataset.k)return;blip(b.classList.contains('go')||b.classList.contains('mode')?'go':b.classList.contains('sub')||b.id==='pause'?'back':'pick')});
-const VER='20';
+function blip(n){if(!ac)return;const t=ac.currentTime;BLIPS[n].forEach(([h,d],i)=>{tone(h,d,'square',.07,h,t+i*.055);tone(h,d*1.4,'triangle',.2,h,t+i*.055)})}
+// 押した瞬間に、ほかの処理より先に鳴らす。キーボードで押したときと、まだ音が止められていたときは click で鳴らす
+{let done=null;const kind=e=>{const b=e.target.closest?.('button');return!b||b.disabled||b.id==='title'||b.id==='mute'||b.dataset.k?null:b};
+ const play=b=>blip(b.classList.contains('go')||b.classList.contains('mode')?'go':b.classList.contains('sub')||b.id==='pause'?'back':'pick');
+ addEventListener('pointerdown',e=>{done=null;const b=kind(e);if(b&&!e.button&&ac?.state==='running'){play(b);done=b}},true);
+ addEventListener('click',e=>{const b=kind(e);if(b&&(b!==done||!e.detail))play(b);done=null},true)}
+const VER='21';
 if(location.hostname.endsWith('github.io'))(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v)||+v<=+VER||sessionStorage.getItem('ver')===v)return;sessionStorage.setItem('ver',v);await fetch(location.href,{cache:'reload'});if(G.mode==='menu')location.reload()}catch{}})();
 // 開いたらすぐ鳴らしてみる。ブラウザに止められたら、タイトル画面を1回おしてもらう
 {const T=$('title'),shut=()=>{if(T.hidden)return;audio();blip('go');T.hidden=true;focusStep()};T.onclick=shut;
@@ -886,7 +890,7 @@ for(const[id,v]of[['mp',false],['mg',true]])$(id).onclick=()=>{gpOn=v;if(v){draw
 $('next1').onclick=()=>goStep(2);document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goStep(+b.dataset.go));
 $('start').onclick=begin;$('oagain').onclick=()=>G.mode==='pause'?setPause(false):begin();$('omenu').onclick=()=>toMenu();
 $('pause').onclick=()=>setPause(true);const mt=()=>$('mute').textContent=muted?'おと オフ':'おと オン';mt();
-$('mute').onclick=()=>{muted=!muted;store.set('mute',muted);if(master)master.gain.value=muted?0:.5;mt();$('mute').blur()};
+$('mute').onclick=()=>{muted=!muted;store.set('mute',muted);if(master)master.gain.value=muted?0:.5;mt();blip('pick');$('mute').blur()};
 const touchHelp=()=>{document.body.classList.toggle('touch',isTouch);if(isTouch)$('help').textContent='アクセルは じどうだよ。がめんの どこでも ゆびを おいて、よこに すべらせると まがるよ。ドリフトを ながおしして はなすと かそく！'};touchHelp();
 addEventListener('resize',resize);resize();setCourse(course);toMenu();$('load').hidden=true;requestAnimationFrame(loop);
 window.kart={get ac(){return ac},SONGS,get tune(){return[tune,beat]},ART,CAST,at,HANDLE,ren,scene,cam,G,get P(){return P},get SEG(){return SEG},get LEN(){return LEN},COURSES,ITEMS,get GP(){return GP},setCourse,give,keys,step,draw,hud,control,use}; // 動作確認用
