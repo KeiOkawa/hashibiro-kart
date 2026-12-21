@@ -852,7 +852,7 @@ const MAP={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',
 addEventListener('keydown',e=>{if((e.code==='KeyP'||e.code==='Escape')&&!e.repeat){setPause(G.mode==='race');return}const k=MAP[e.code];if(!k||G.mode!=='race')return;e.preventDefault();if(k==='item'&&!e.repeat)itemTap=true;keys[k]=1});
 addEventListener('keyup',e=>{const k=MAP[e.code];if(k)keys[k]=0});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0});document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true)});
-document.querySelectorAll('#touch button').forEach(b=>{const k=b.dataset.k,off=()=>keys[k]=0;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys[k]=1;if(k==='item')itemTap=true});b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off)});
+document.querySelectorAll('#touch button').forEach(b=>{const k=b.dataset.k,off=()=>keys[k]=0;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys[k]=1;blip('tap');if(k==='item')itemTap=true});b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off)});
 // ハンドル：画面のどこでも、指を置いた所を中心に、左右へすべらせた分だけ曲がる
 {const R=64;let id=null,x0=0;
  const useTouch=()=>{if(isTouch)return;isTouch=true;touchHelp();if(G.mode==='race')$('touch').hidden=false};
@@ -871,10 +871,14 @@ const start=()=>{if(gpOn)GP={i:0,list:cup,pts:CAST.map(()=>0),end:false};newRace
 // 音は、画面にさわった時から鳴らせる（ブラウザのきまり）
 for(const e of['pointerdown','pointerup','click','keydown'])addEventListener(e,()=>{if(!ac||ac.state!=='running')audio()},true);
 // ブラウザに残った古いページを開いていたら、新しいページに自動で入れかえる（直したら VER と version.txt を同じ番号に上げる）
-const VER='19';
+// ボタンの操作音：go=すすむ back=もどる pick=えらぶ tap=レース中のボタン
+const BLIPS={go:[[523,.09],[784,.09],[1047,.2]],back:[[659,.08],[440,.13]],pick:[[880,.06],[1175,.1]],tap:[[620,.06]]};
+function blip(n){if(!ac)return;const t=ac.currentTime+.005;BLIPS[n].forEach(([h,d],i)=>{tone(h,d,'square',.07,h,t+i*.055);tone(h,d*1.4,'triangle',.2,h,t+i*.055)})}
+document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(!b||b.disabled||b.id==='title'||b.dataset.k)return;blip(b.classList.contains('go')||b.classList.contains('mode')?'go':b.classList.contains('sub')||b.id==='pause'?'back':'pick')});
+const VER='20';
 if(location.hostname.endsWith('github.io'))(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v)||+v<=+VER||sessionStorage.getItem('ver')===v)return;sessionStorage.setItem('ver',v);await fetch(location.href,{cache:'reload'});if(G.mode==='menu')location.reload()}catch{}})();
 // 開いたらすぐ鳴らしてみる。ブラウザに止められたら、タイトル画面を1回おしてもらう
-{const T=$('title'),shut=()=>{if(T.hidden)return;audio();T.hidden=true;focusStep()};T.onclick=shut;
+{const T=$('title'),shut=()=>{if(T.hidden)return;audio();blip('go');T.hidden=true;focusStep()};T.onclick=shut;
  addEventListener('keydown',e=>{if(!T.hidden&&!['Tab','Shift','Control','Alt','Meta'].includes(e.key)){e.preventDefault();e.stopPropagation();shut()}},true);
  audio();if(!muted&&ac&&ac.state!=='running'){T.hidden=false;T.focus({preventScroll:true});const tm=setInterval(()=>{if(T.hidden)clearInterval(tm);else if(ac.state==='running'&&!navigator.userActivation?.hasBeenActive){T.hidden=true;clearInterval(tm)}},60)}}
 const begin=()=>{audio();document.activeElement?.blur();if(GP&&G.mode==='result')next();else start()};
