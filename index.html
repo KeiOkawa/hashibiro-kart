@@ -79,6 +79,14 @@ kbd{font:inherit;background:var(--paper);border:2px solid var(--ink);border-radi
 #msg{position:absolute;top:28%;left:0;right:0;text-align:center;font-size:clamp(34px,9vw,88px)}
 #tools{position:fixed;right:12px;top:12px;display:flex;gap:8px}
 #tools button{padding:0 12px;font-size:15px}
+#title{position:fixed;inset:0;z-index:50;width:100%;height:100%;margin:0;padding:16px;border:0;border-radius:0;box-shadow:none;transform:none;background:rgba(255,210,31,.96);color:var(--ink);cursor:pointer;place-items:center}
+#title:not([hidden]){display:grid}
+#title span{display:grid;justify-items:center;gap:min(16px,2vh)}
+#title img{width:min(180px,34vh);height:auto}
+#title b{font-size:clamp(30px,8vw,64px);line-height:1.15}
+#title i{font-style:normal;font-size:20px;padding:8px 20px;background:#fffdf6;border:3px solid var(--ink);border-radius:var(--wob);animation:push 1s ease-in-out infinite alternate}
+@keyframes push{to{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){#title i{animation:none}}
 #touch{position:fixed;inset:auto 0 0 0;display:flex;justify-content:flex-end;align-items:flex-end;padding:0 14px 18px;pointer-events:none}
 #touch div{display:flex;gap:10px;align-items:flex-end}
 #touch button{pointer-events:auto;width:76px;height:76px;padding:0;border-radius:52% 48% 55% 45%/47% 54% 46% 53%;background:rgba(255,253,246,.86);font-size:14px;touch-action:none}
@@ -135,6 +143,7 @@ body.touch #place{bottom:108px;font-size:56px}
   <div id="place" class="big"></div>
   <div id="msg" class="big" role="status"></div>
 </div>
+<button id="title" type="button" hidden><span><img src="icon.png" alt="" width="180" height="180"><b>ハシビロカート</b><i>がめんを おしてね</i></span></button>
 <div id="touch" hidden>
   <div><button data-k="item">アイテム</button><button data-k="drift">ドリフト</button></div>
 </div>
@@ -619,10 +628,19 @@ const RHYTHM={ // i=何きざみめ t=鳴らす時
  tom(i,t){const p=[1,0,2,1,0,2,1,2][i%8];if(p)tone(p>1?230:125,.11,'sine',.2,p>1?140:60,t);if(i%2)tone(6000,.02,'square',.012,3000,t)},
  rock(i,t){if(i%4===0)tone(130,.1,'sine',.26,42,t);if(i%8===4)tone(900,.07,'square',.03,200,t);if(i%2===0)tone(5000,.02,'square',.013,2500,t)},
  space(i,t){if(i%8===0)tone(120,.12,'sine',.22,45,t);if(i%8===5)tone(1500,.1,'sine',.04,3000,t)}};
-// メニューと結果の画面で流れる、のんびりした曲
-const MEL2=[4,-1,7,-1,12,-1,7,4, 9,-1,12,9,7,-1,-1,-1, 5,-1,9,-1,12,-1,14,12, 11,-1,7,-1,-1,-1,-1,-1, 4,-1,7,-1,12,-1,16,-1, 14,-1,12,9,7,-1,-1,-1, 5,-1,9,12,11,-1,7,-1, 12,-1,-1,-1,-1,-1,-1,-1],ROOT=[0,-3,-7,-5,0,-3,-7,0];let tune='';
+// メニューと結果の画面で流れる、走りだしたくなる曲（1文字=16分音符、「.」は休み、0〜9 a〜z は ド からの半音数）
+const THEME=['9..c..h...g.e.c.','e..b..j...h.g.e.','g..b..g...e.b.7.','c..9..c.e.g.....','l..j..h...g.h.j.','j..h..e...b.e.g.','g.e.c...7.c.e.g.','j...g.j.e...b.e.'].join(''),
+ ROOT=[-7,-5,-8,-3,-7,-5,0,-5],MINOR=[-8,-3];let tune='';
 function swap(n){if(tune!==n){tune=n;beat=0;nextBeat=0}}
-function menuMusic(){if(!ac||ac.state!=='running')return;swap('menu');const st=.19;if(nextBeat<ac.currentTime)nextBeat=ac.currentTime+.05;while(nextBeat<ac.currentTime+.15){const i=beat%64,m=MEL2[i],r=ROOT[i>>3];if(m>=0)tone(note(m+3),.3,'triangle',.13,note(m+3),nextBeat);if(i%8===0)tone(note(r-9),.32,'triangle',.18,note(r-9),nextBeat);if(i%8===4)tone(note(r-2),.28,'triangle',.14,note(r-2),nextBeat);if(i%4===2){tone(note(r+7),.09,'sine',.06,note(r+7),nextBeat);tone(note(r+(r===-3?10:11)-4+4),.09,'sine',.045,note(r+(r===-3?10:11)),nextBeat)}beat++;nextBeat+=st}}
+function menuMusic(){if(!ac||ac.state!=='running')return;swap('menu');const st=.092;if(nextBeat<ac.currentTime)nextBeat=ac.currentTime+.05;
+ while(nextBeat<ac.currentTime+.15){const n=beat%256,i=n%128,q=i%16,t=nextBeat,r=ROOT[i>>4],m=parseInt(THEME[i],36),fill=i>=120;
+  if(m>=0){tone(note(m+3),.17,'square',.045,note(m+3),t);tone(note(m+3),.2,'triangle',.09,note(m+3),t);if(n>=128)tone(note(m+15),.12,'triangle',.035,note(m+15),t)} // 2回めは高い音も重ねる
+  if(q%2===0){const b=r-(q%4?9:21);tone(note(b),.13,'triangle',.21,note(b),t)}                       // オクターブで はずむ低音
+  tone(note(r+3+[0,MINOR.includes(r)?3:4,7,12][[0,2,1,3][q%4]]),.05,'square',.012,note(r+3+7),t);        // 細かい きざみ
+  if(q%4===0)tone(150,.11,'sine',.3,42,t);                                                              // ドン
+  if(q%8===4||fill){tone(1100,.07,'square',.03,180,t);tone(240,.08,'triangle',.1,120,t)}                 // タン
+  if(q%4===2)tone(7000,.04,'square',.016,5000,t);else if(q%2)tone(8000,.015,'square',.007,6000,t);       // チッ
+  beat++;nextBeat+=st}}
 function music(){if(!ac||ac.state!=='running')return;const q=SONGS[course],n=q.mel.length;swap('race'+course);const st=q.st*(G.lastLap?.86:1);if(nextBeat<ac.currentTime)nextBeat=ac.currentTime+.03;
  while(nextBeat<ac.currentTime+.12){const i=beat%n,m=parseInt(q.mel[i],36),r=q.r[i>>3]+q.k,t=nextBeat;if(m>=0)tone(note(m+3+q.k),q.l,q.w,LOUD[q.w],note(m+3+q.k),t);
   if(i%4===0){const b=i%8?r+(course===8?0:7):r;tone(note(b-9),st*2.4,'triangle',.18,note(b-9),t)}if(q.d==='rock'&&i%4===2)tone(note(r-9),st*1.4,'triangle',.13,note(r-9),t);RHYTHM[q.d](i,t);beat++;nextBeat+=st}}
@@ -844,6 +862,10 @@ CAST.forEach((c,i)=>$('c'+i).onclick=()=>{pick=i;store.set('pick',i);preview()})
 const start=()=>{if(gpOn)GP={i:0,list:cup,pts:CAST.map(()=>0),end:false};newRace()};
 // 音は、画面にさわった時から鳴らせる（ブラウザのきまり）
 for(const e of['pointerdown','pointerup','click','keydown'])addEventListener(e,()=>{if(!ac||ac.state!=='running')audio()},true);
+// 開いたらすぐ鳴らしてみる。ブラウザに止められたら、タイトル画面を1回おしてもらう
+{const T=$('title'),shut=()=>{if(T.hidden)return;audio();T.hidden=true;focusStep()};T.onclick=shut;
+ addEventListener('keydown',e=>{if(!T.hidden&&!['Tab','Shift','Control','Alt','Meta'].includes(e.key)){e.preventDefault();e.stopPropagation();shut()}},true);
+ audio();if(!muted&&ac&&ac.state!=='running'){T.hidden=false;T.focus({preventScroll:true});const tm=setInterval(()=>{if(T.hidden)clearInterval(tm);else if(ac.state==='running'&&!navigator.userActivation?.hasBeenActive){T.hidden=true;clearInterval(tm)}},60)}}
 const begin=()=>{audio();document.activeElement?.blur();if(GP&&G.mode==='result')next();else start()};
 for(const[id,v]of[['mp',false],['mg',true]])$(id).onclick=()=>{gpOn=v;if(v){drawCup();setCourse(home)}goStep(1)};
 $('next1').onclick=()=>goStep(2);document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goStep(+b.dataset.go));
