@@ -18,7 +18,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;overflow:hidden;background:#ffdb57;color:var(--ink);font:700 17px/1.45 "Yomogi","UD デジタル 教科書体 NP-R","Yu Gothic UI",sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
-#view{position:fixed;inset:0;width:100%;height:100%;display:block}
+#view{touch-action:none;position:fixed;inset:0;width:100%;height:100%;display:block}
 #wet{position:fixed;inset:0;pointer-events:none;background:linear-gradient(rgba(60,160,230,.2),rgba(20,80,170,.42))}
 [hidden]{display:none!important}
 h1,h2,.big{font-family:"Hachi Maru Pop","Yomogi","UD デジタル 教科書体 NP-B",cursive;font-weight:700;line-height:1.1;margin:0}
@@ -82,7 +82,8 @@ kbd{font:inherit;background:var(--paper);border:2px solid var(--ink);border-radi
 #touch{position:fixed;inset:auto 0 0 0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 14px 18px;pointer-events:none}
 #touch div{display:flex;gap:10px;align-items:flex-end}
 #touch button{pointer-events:auto;width:76px;height:76px;padding:0;border-radius:52% 48% 55% 45%/47% 54% 46% 53%;background:rgba(255,253,246,.86);font-size:14px;touch-action:none}
-#touch #pad{pointer-events:auto;touch-action:none;position:relative;width:176px;height:84px;align-items:center;justify-content:space-between;padding:0 14px;font-size:24px;background:rgba(255,253,246,.86);border:3px solid var(--ink);border-radius:var(--wob)}
+#touch #pad.on{opacity:.38}
+#touch #pad{pointer-events:none;position:relative;width:176px;height:84px;align-items:center;justify-content:space-between;padding:0 14px;font-size:24px;background:rgba(255,253,246,.86);border:3px solid var(--ink);border-radius:var(--wob)}
 #knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border:3px solid var(--ink);border-radius:52% 48% 55% 45%/47% 54% 46% 53%;background:var(--sun)}
 body.touch #place{bottom:108px;font-size:56px}
 #over{background:rgba(255,253,246,.55);align-items:center;justify-content:center;padding:16px}
@@ -599,18 +600,42 @@ let ac,low,master,eng,engG,muted=store.get('mute',false),beat=0,nextBeat=0;
 function audio(){if(ac){ac.resume();return}try{ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=muted?0:.5;low=ac.createBiquadFilter();low.type='lowpass';low.frequency.value=C.deep?2600:20000;master.connect(low);low.connect(ac.destination);under=null;eng=ac.createOscillator();eng.type='sawtooth';const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=420;engG=ac.createGain();engG.gain.value=0;eng.connect(f);f.connect(engG);engG.connect(master);eng.start()}catch{ac=null}}
 function tone(f,d=.12,type='square',v=.12,to=f,when=0){if(!ac)return;const t=Math.max(ac.currentTime,when),o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,to),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.02)}
 const note=n=>220*2**(n/12);
-const MEL=[7,-1,10,12,-1,14,12,10, 7,-1,5,7,-1,3,-1,-1, 5,-1,8,12,-1,15,14,12, 10,-1,14,17,-1,14,10,-1],BASS=[-9,-2,-9,-2,-12,-5,-12,-5,-4,-4,-7,-7,-2,-2,-2,2];
+// コースの曲（COURSES と同じ順）。mel:1文字=1拍きざみ、「.」は休み、0〜9 a〜z は ド からの半音数
+// st:1きざみの秒数 w:音色 l:音の長さ k:全体の高さ r:8きざみごとの低音 d:リズム
+const SONGS=[
+ {st:.15,w:'triangle',l:.16,k:0,d:'pop',r:[-9,-12,-4,-2],mel:'7.ac.eca7.57.3..5.8c.feca.eh.ea.'},
+ {st:.165,w:'square',l:.2,k:-1,d:'desert',r:[0,0,1,0,5,1,1,0],mel:'7.8.7.545.4.1...4.5.7.8a8.7.....c.a.8.7.8.7.5.4.5.4.1.4.0.......'},
+ {st:.2,w:'sine',l:.7,k:2,d:'soft',r:[0,-8,-3,-3,-7,-7,-5,-5],mel:'4...7.b.e...b...9...c.g.e.......5...9.c.g...e.c.b...7.9.7.......'},
+ {st:.15,w:'triangle',l:.22,k:5,d:'bell',r:[0,0,-7,-7,0,0,-7,-5],mel:'7.7.9.7.c.b.9.7.5.5.7.5.9.7.5.4.7.7.9.7.c.e.g.e.h.g.e.c.b.e.c...'},
+ {st:.18,w:'triangle',l:.42,k:2,d:'taiko',r:[0,-4,-7,0,0,-4,-7,0],mel:'7.8.c...8.7.5...7.8.7.5.1.0.....0.1.5.7.8.7.8.c.d.c.8.7.5.1.0...'},
+ {st:.14,w:'square',l:.12,k:-3,d:'tom',r:[0,0,-2,0,0,-2,-5,0],mel:'0.3.5.357...5.3.0.3.5.7a7.......c.a.7.5.7.5.3.5.3.0.3.5.0.......'},
+ {st:.135,w:'square',l:.09,k:4,d:'pop',r:[0,-3,-7,-5,0,-7,-5,0],mel:'c.c.g.e.c.9.7...9.9.e.c.b.7.....c.c.g.j.h.g.e.c.9.b.c.e.c..c....'},
+ {st:.21,w:'sine',l:.8,k:-2,d:'soft',r:[0,0,-7,-7,-7,-5,-3,0],mel:'7.....b.e.....c.9.....c.g.......9.....5.7.b.e...c.....b.7.......'},
+ {st:.13,w:'sawtooth',l:.14,k:-3,d:'rock',r:[0,0,-7,-5,0,-4,-7,-5],mel:'0.0.3.2.0.7.8.7.5.5.8.7.5.3.2...0.3.7.c.b.8.7.5.3.5.7.8.7.b.c...'},
+ {st:.14,w:'square',l:.18,k:-1,d:'space',r:[0,0,-10,-10,-3,-3,-7,-5],mel:'0.7.b.e.g.e.b.7.2.9.e.i.l.i.e.9.9.g.c.g.j.g.c.9.5.c.h.l.b.e.j.n.'}];
+const LOUD={triangle:.13,sine:.17,square:.05,sawtooth:.055};
+const RHYTHM={ // i=何きざみめ t=鳴らす時
+ pop(i,t){if(i%4===2)tone(3200,.03,'square',.02,900,t)},
+ soft(i,t){if(i%8===4)tone(1800,.12,'sine',.025,1500,t)},
+ desert(i,t){if([0,3,6].includes(i%8))tone(i%8?190:110,.1,'sine',.2,i%8?120:55,t);if(i%4===2)tone(5200,.03,'square',.014,3000,t)},
+ bell(i,t){if(i%2===0){tone(4200,.06,'triangle',.045,4000,t);tone(5600,.05,'triangle',.03,5400,t)}},
+ taiko(i,t){if([0,4,6].includes(i%16)||i%16===12)tone(105,.22,'sine',.26,48,t)},
+ tom(i,t){const p=[1,0,2,1,0,2,1,2][i%8];if(p)tone(p>1?230:125,.11,'sine',.2,p>1?140:60,t);if(i%2)tone(6000,.02,'square',.012,3000,t)},
+ rock(i,t){if(i%4===0)tone(130,.1,'sine',.26,42,t);if(i%8===4)tone(900,.07,'square',.03,200,t);if(i%2===0)tone(5000,.02,'square',.013,2500,t)},
+ space(i,t){if(i%8===0)tone(120,.12,'sine',.22,45,t);if(i%8===5)tone(1500,.1,'sine',.04,3000,t)}};
 // メニューと結果の画面で流れる、のんびりした曲
 const MEL2=[4,-1,7,-1,12,-1,7,4, 9,-1,12,9,7,-1,-1,-1, 5,-1,9,-1,12,-1,14,12, 11,-1,7,-1,-1,-1,-1,-1, 4,-1,7,-1,12,-1,16,-1, 14,-1,12,9,7,-1,-1,-1, 5,-1,9,12,11,-1,7,-1, 12,-1,-1,-1,-1,-1,-1,-1],ROOT=[0,-3,-7,-5,0,-3,-7,0];let tune='';
 function swap(n){if(tune!==n){tune=n;beat=0;nextBeat=0}}
 function menuMusic(){if(!ac||ac.state!=='running')return;swap('menu');const st=.19;if(nextBeat<ac.currentTime)nextBeat=ac.currentTime+.05;while(nextBeat<ac.currentTime+.15){const i=beat%64,m=MEL2[i],r=ROOT[i>>3];if(m>=0)tone(note(m+3),.3,'triangle',.13,note(m+3),nextBeat);if(i%8===0)tone(note(r-9),.32,'triangle',.18,note(r-9),nextBeat);if(i%8===4)tone(note(r-2),.28,'triangle',.14,note(r-2),nextBeat);if(i%4===2){tone(note(r+7),.09,'sine',.06,note(r+7),nextBeat);tone(note(r+(r===-3?10:11)-4+4),.09,'sine',.045,note(r+(r===-3?10:11)),nextBeat)}beat++;nextBeat+=st}}
-function music(){if(!ac||ac.state!=='running')return;swap('race');const st=.15*(G.lastLap?.86:1);if(nextBeat<ac.currentTime)nextBeat=ac.currentTime+.03;while(nextBeat<ac.currentTime+.12){const m=MEL[beat%32];if(m>=0)tone(note(m+3+C.key),.16,'triangle',.13,note(m+3+C.key),nextBeat);if(beat%2===0)tone(note(BASS[(beat>>1)%16]-9+C.key),.2,'triangle',.17,note(BASS[(beat>>1)%16]-9+C.key),nextBeat);if(beat%4===2)tone(3200,.03,'square',.02,900,nextBeat);beat++;nextBeat+=st}}
+function music(){if(!ac||ac.state!=='running')return;const q=SONGS[course],n=q.mel.length;swap('race'+course);const st=q.st*(G.lastLap?.86:1);if(nextBeat<ac.currentTime)nextBeat=ac.currentTime+.03;
+ while(nextBeat<ac.currentTime+.12){const i=beat%n,m=parseInt(q.mel[i],36),r=q.r[i>>3]+q.k,t=nextBeat;if(m>=0)tone(note(m+3+q.k),q.l,q.w,LOUD[q.w],note(m+3+q.k),t);
+  if(i%4===0){const b=i%8?r+(course===8?0:7):r;tone(note(b-9),st*2.4,'triangle',.18,note(b-9),t)}if(q.d==='rock'&&i%4===2)tone(note(r-9),st*1.4,'triangle',.13,note(r-9),t);RHYTHM[q.d](i,t);beat++;nextBeat+=st}}
 
 /* ---------- レースの状態 ---------- */
 const G={mode:'load',t:0,karts:[],shots:[],jellies:[],fx:[],me:null,lastLap:false};
 let pick=clamp(store.get('pick',0)|0,0,7),level=clamp(store.get('level',1)|0,0,2),show=null;
-const keys={up:0,down:0,left:0,right:0,drift:0,item:0,ax:0};let itemTap=false;
-const isTouch=matchMedia('(pointer:coarse)').matches;
+const keys={up:0,down:0,left:0,right:0,drift:0,item:0,ax:0};let itemTap=false,padOff=()=>{};
+let isTouch=matchMedia('(pointer:coarse)').matches;
 
 // グランプリ：ランダムにえらんだ3コースをつづけて走り、着順の点を合計する
 const PTS=[10,8,6,5,4,3,2,1],GPN=3;let gpOn=false,GP=null,home=course,cup=[],menuStep=0;
@@ -620,7 +645,7 @@ function newRace(){clear();flipT=0;const order=[0,1,2,3,4,5,6,7].filter(i=>i!==p
  order.forEach((ci,s)=>{const c=CAST[ci],me=ci===pick,f0=-(5+s*3.6),lat=s%2?-4.5:4.5,p=at(f0,lat),m=model(c);scene.add(m.g);
   G.karts.push({c,ci,me,m,x:p.x,y:p.y,z:p.z,h:p.h,f:mod(f0),prog:f0,lat,v:0,st:0,boost:0,spin:0,safe:0,shield:0,slow:0,wet:0,fly:0,fl0:1,h0:0,h1:0,up:0,air:0,onR:0,ice:false,vh:p.h,star:0,num:0,item:null,roll:0,wait:0,d:0,ch:0,hop:0,tr:0,yaw:0,lane:lat,laneT:Math.random()*3,skill:.965+s*.006+Math.random()*.02,done:0,wa:0,bump:0,
    max:43+c.sp*.75,acc:19+c.ac*2.2,han:1.58+c.ha*.06})});
- G.me=G.karts.find(k=>k.me);G.t=-5;G.mode='race';G.lastLap=false;G.gasAt=null;G.cnt=9;G.wrong=0;boxes.forEach(b=>{b.t=0;b.m.visible=true});camP=null;itemTap=false;for(const k in keys)keys[k]=0;
+ G.me=G.karts.find(k=>k.me);G.t=-5;G.mode='race';G.lastLap=false;G.gasAt=null;G.cnt=9;G.wrong=0;boxes.forEach(b=>{b.t=0;b.m.visible=true});camP=null;itemTap=false;padOff();for(const k in keys)keys[k]=0;
  $('menu').hidden=$('over').hidden=true;$('hud').hidden=$('pause').hidden=$('mute').hidden=false;$('touch').hidden=!isTouch;say((GP?`${GP.i+1}コースめ　`:'')+C.n,1.9);slotKey=null}
 function rankAll(){return[...G.karts].sort((a,b)=>(a.done&&b.done)?a.done-b.done:a.done?-1:b.done?1:b.prog-a.prog)}
 let msgT=0;function say(s,t=1){$('msg').textContent=s;msgT=t}
@@ -806,8 +831,16 @@ addEventListener('keydown',e=>{if((e.code==='KeyP'||e.code==='Escape')&&!e.repea
 addEventListener('keyup',e=>{const k=MAP[e.code];if(k)keys[k]=0});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0});document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true)});
 document.querySelectorAll('#touch button').forEach(b=>{const k=b.dataset.k,off=()=>keys[k]=0;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys[k]=1;if(k==='item')itemTap=true});b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off)});
-{const pad=$('pad'),set=e=>{const r=pad.getBoundingClientRect(),v=clamp((e.clientX-r.left-r.width/2)/(r.width*.36),-1,1);keys.ax=Math.abs(v)<.1?0:-v;$('knob').style.transform=`translateX(${v*50}px)`};let on=false;
- const off=()=>{on=false;keys.ax=0;$('knob').style.transform=''};pad.addEventListener('pointerdown',e=>{e.preventDefault();on=true;pad.setPointerCapture(e.pointerId);set(e)});pad.addEventListener('pointermove',e=>{if(on)set(e)});pad.addEventListener('pointerup',off);pad.addEventListener('pointercancel',off)}
+// ハンドル：画面のどこでも、指を置いた所を中心に、左右へすべらせた分だけ曲がる
+{const pad=$('pad'),knob=$('knob'),R=64;let id=null,x0=0;
+ const useTouch=()=>{if(isTouch)return;isTouch=true;touchHelp();if(G.mode==='race')$('touch').hidden=false};
+ const off=()=>{id=null;keys.ax=0;pad.classList.remove('on');pad.style.transform=knob.style.transform=''};
+ addEventListener('pointerdown',e=>{if(e.pointerType==='touch')useTouch();if(G.mode!=='race'||id!==null||e.button>0||e.target.closest?.('button'))return;e.preventDefault();id=e.pointerId;x0=e.clientX;keys.ax=0;
+  pad.style.transform='';const r=pad.getBoundingClientRect();if(r.width)pad.style.transform=`translate(${e.clientX-r.left-r.width/2}px,${e.clientY-r.top-r.height/2}px)`;pad.classList.add('on')});
+ addEventListener('pointermove',e=>{if(e.pointerId!==id)return;let d=e.clientX-x0;if(Math.abs(d)>R){x0=e.clientX-Math.sign(d)*R;d=Math.sign(d)*R} // いきすぎたら中心もついてくるので、もどすとすぐ反対に曲がる
+  const v=d/R;keys.ax=Math.abs(v)<.1?0:-v;knob.style.transform=`translateX(${v*50}px)`});
+ for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(e.pointerId===id)off()});addEventListener('blur',off);
+ padOff=off}
 addEventListener('contextmenu',e=>{if(G.mode==='race')e.preventDefault()});
 CAST.forEach((c,i)=>{const b=document.createElement('button');b.id='c'+i;b.append(ART.still(c.k,2,'',i?null:[-36,-128,72,82]),c.n);$('cast').append(b)});$('levels').innerHTML=LEVELS.map((l,i)=>`<button id="l${i}">${l[0]}</button>`).join('');
 COURSES.forEach((q,i)=>{const b=document.createElement('button'),v=document.createElement('canvas'),g=v.getContext('2d');v.width=156;v.height=120;const l=new T.CatmullRomCurve3(q.pts.map(p=>new T.Vector3(...p)),true,'centripetal').getPoints(90);g.lineJoin='round';for(const[w,c]of[[20,'#3b3540'],[12,q.road[0]]]){g.lineWidth=w;g.strokeStyle=c;g.beginPath();for(const p of l)g.lineTo(78+p.x*.225,60+p.z*.2);g.closePath();g.stroke()}b.id='m'+i;b.append(v,q.n,document.createElement('b'));b.onclick=()=>{if(gpOn)return;home=i;setCourse(i);store.set('course',i);preview()};$('courses').append(b)});
@@ -821,9 +854,9 @@ $('next1').onclick=()=>goStep(2);document.querySelectorAll('[data-go]').forEach(
 $('start').onclick=begin;$('oagain').onclick=()=>G.mode==='pause'?setPause(false):begin();$('omenu').onclick=()=>toMenu();
 $('pause').onclick=()=>setPause(true);const mt=()=>$('mute').textContent=muted?'おと オフ':'おと オン';mt();
 $('mute').onclick=()=>{muted=!muted;store.set('mute',muted);if(master)master.gain.value=muted?0:.5;mt();$('mute').blur()};
-document.body.classList.toggle('touch',isTouch);if(isTouch)$('help').textContent='アクセルは じどうだよ。ひだりの まるを ゆびで すべらせて まがろう。ドリフトを ながおしして はなすと かそく！';
+const touchHelp=()=>{document.body.classList.toggle('touch',isTouch);if(isTouch)$('help').textContent='アクセルは じどうだよ。がめんの どこでも ゆびを おいて、よこに すべらせると まがるよ。ドリフトを ながおしして はなすと かそく！'};touchHelp();
 addEventListener('resize',resize);resize();setCourse(course);toMenu();$('load').hidden=true;requestAnimationFrame(loop);
-window.kart={get ac(){return ac},get tune(){return[tune,beat]},ART,CAST,at,HANDLE,ren,scene,cam,G,get P(){return P},get SEG(){return SEG},get LEN(){return LEN},COURSES,ITEMS,get GP(){return GP},setCourse,give,keys,step,draw,hud,control,use}; // 動作確認用
+window.kart={get ac(){return ac},SONGS,get tune(){return[tune,beat]},ART,CAST,at,HANDLE,ren,scene,cam,G,get P(){return P},get SEG(){return SEG},get LEN(){return LEN},COURSES,ITEMS,get GP(){return GP},setCourse,give,keys,step,draw,hud,control,use}; // 動作確認用
 }
 </script>
 </body>
