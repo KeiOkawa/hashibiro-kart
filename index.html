@@ -605,29 +605,33 @@ let ac,low,master,eng,engG,muted=store.get('mute',false),beat=0,nextBeat=0;
 function audio(){if(ac){ac.resume();return}try{ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=muted?0:.5;low=ac.createBiquadFilter();low.type='lowpass';low.frequency.value=C.deep?2600:20000;master.connect(low);low.connect(ac.destination);under=null;eng=ac.createOscillator();eng.type='sawtooth';const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=420;engG=ac.createGain();engG.gain.value=0;eng.connect(f);f.connect(engG);engG.connect(master);eng.start()}catch{ac=null}}
 function tone(f,d=.12,type='square',v=.12,to=f,when=0){if(!ac)return;const t=Math.max(ac.currentTime,when),o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,to),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.02)}
 const note=n=>220*2**(n/12);
-// コースの曲（COURSES と同じ順）。mel:1文字=1拍きざみ、「.」は休み、0〜9 a〜z は ド からの半音数
-// st:1きざみの秒数 w:音色 l:音の長さ k:全体の高さ r:8きざみごとの低音 d:リズム
+// コースの曲（COURSES と同じ順）。どれも明るい長調で、8小節をくり返す
+// ch:1小節ごとの和音 mel:1文字=8分音符、「.」は休み、0〜9 a〜z は ド からの半音数
+// st:16分音符の秒数 k:全体の高さ w:メロディーの音色 l:音の長さ b:低音の形 d:リズム
 const SONGS=[
- {st:.15,w:'triangle',l:.16,k:0,d:'pop',r:[-9,-12,-4,-2],mel:'7.ac.eca7.57.3..5.8c.feca.eh.ea.'},
- {st:.165,w:'square',l:.2,k:-1,d:'desert',r:[0,0,1,0,5,1,1,0],mel:'7.8.7.545.4.1...4.5.7.8a8.7.....c.a.8.7.8.7.5.4.5.4.1.4.0.......'},
- {st:.2,w:'sine',l:.7,k:2,d:'soft',r:[0,-8,-3,-3,-7,-7,-5,-5],mel:'4...7.b.e...b...9...c.g.e.......5...9.c.g...e.c.b...7.9.7.......'},
- {st:.15,w:'triangle',l:.22,k:5,d:'bell',r:[0,0,-7,-7,0,0,-7,-5],mel:'7.7.9.7.c.b.9.7.5.5.7.5.9.7.5.4.7.7.9.7.c.e.g.e.h.g.e.c.b.e.c...'},
- {st:.18,w:'triangle',l:.42,k:2,d:'taiko',r:[0,-4,-7,0,0,-4,-7,0],mel:'7.8.c...8.7.5...7.8.7.5.1.0.....0.1.5.7.8.7.8.c.d.c.8.7.5.1.0...'},
- {st:.14,w:'square',l:.12,k:-3,d:'tom',r:[0,0,-2,0,0,-2,-5,0],mel:'0.3.5.357...5.3.0.3.5.7a7.......c.a.7.5.7.5.3.5.3.0.3.5.0.......'},
- {st:.135,w:'square',l:.09,k:4,d:'pop',r:[0,-3,-7,-5,0,-7,-5,0],mel:'c.c.g.e.c.9.7...9.9.e.c.b.7.....c.c.g.j.h.g.e.c.9.b.c.e.c..c....'},
- {st:.21,w:'sine',l:.8,k:-2,d:'soft',r:[0,0,-7,-7,-7,-5,-3,0],mel:'7.....b.e.....c.9.....c.g.......9.....5.7.b.e...c.....b.7.......'},
- {st:.13,w:'sawtooth',l:.14,k:-3,d:'rock',r:[0,0,-7,-5,0,-4,-7,-5],mel:'0.0.3.2.0.7.8.7.5.5.8.7.5.3.2...0.3.7.c.b.8.7.5.3.5.7.8.7.b.c...'},
- {st:.14,w:'square',l:.18,k:-1,d:'space',r:[0,0,-10,-10,-3,-3,-7,-5],mel:'0.7.b.e.g.e.b.7.2.9.e.i.l.i.e.9.9.g.c.g.j.g.c.9.5.c.h.l.b.e.j.n.'}];
-const LOUD={triangle:.13,sine:.17,square:.05,sawtooth:.055};
-const RHYTHM={ // i=何きざみめ t=鳴らす時
- pop(i,t){if(i%4===2)tone(3200,.03,'square',.02,900,t)},
- soft(i,t){if(i%8===4)tone(1800,.12,'sine',.025,1500,t)},
- desert(i,t){if([0,3,6].includes(i%8))tone(i%8?190:110,.1,'sine',.2,i%8?120:55,t);if(i%4===2)tone(5200,.03,'square',.014,3000,t)},
- bell(i,t){if(i%2===0){tone(4200,.06,'triangle',.045,4000,t);tone(5600,.05,'triangle',.03,5400,t)}},
- taiko(i,t){if([0,4,6].includes(i%16)||i%16===12)tone(105,.22,'sine',.26,48,t)},
- tom(i,t){const p=[1,0,2,1,0,2,1,2][i%8];if(p)tone(p>1?230:125,.11,'sine',.2,p>1?140:60,t);if(i%2)tone(6000,.02,'square',.012,3000,t)},
- rock(i,t){if(i%4===0)tone(130,.1,'sine',.26,42,t);if(i%8===4)tone(900,.07,'square',.03,200,t);if(i%2===0)tone(5000,.02,'square',.013,2500,t)},
- space(i,t){if(i%8===0)tone(120,.12,'sine',.22,45,t);if(i%8===5)tone(1500,.1,'sine',.04,3000,t)}};
+ {st:.1,k:0,w:'square',l:.17,b:'oct',d:'pop',ch:'C F C G C F G C',mel:'cegcj.g. h.l.j.h. g.ecg.e. e...b.7. cegcj.g. h.l.l.h. j.h.e.b. c.7.c...'},
+ {st:.105,k:-1,w:'square',l:.15,b:'clave',d:'desert',ch:'C Bb C Bb F C G C',mel:'g.gg.egh h.e.a.e. g.gg.egj h.e.e... l.lj.h9c g.j.g.c. b.e.h.e. c..7c...'},
+ {st:.104,k:2,w:'triangle',l:.32,b:'oct',d:'bell',ch:'F G Em Am F G C C',mel:'c.l.j.h. e.n.l.j. g.j.b.g. c.e.g... h.l.c.h. j.h.e.j. g.c.e.g. c...j...'},
+ {st:.1,k:3,w:'triangle',l:.2,b:'hop',d:'bell',ch:'C C F C F C D G',mel:'j.gjl.j. g.c.e.g. h.hgh.l. j...g... l.lhl.o. j.gcg.e. e.i.l.i. j.b.e.j.'},
+ {st:.108,k:2,w:'triangle',l:.24,b:'hop',d:'taiko',ch:'C G Am Em F C Dm G',mel:'c.ceg.j. j.e.7.e. l.jlg.e. g...e.7. 9.c.e.c. g.egj.g. e.9.c.e. g.e.7...'},
+ {st:.098,k:-2,w:'square',l:.12,b:'clave',d:'tom',ch:'C F C G C F G C',mel:'c.cg.g.e h.9h.l.. g.gj.g.c e..b.7.. c.cg.g.j l.hl.j.h j.je.h.b c.c.c...'},
+ {st:.09,k:4,w:'square',l:.09,b:'hop',d:'pop',ch:'C Am Dm G C Am F G',mel:'gjgecege lgcgl.g. h9ehl.h. j.j.j... gjgeo.j. l.jgc.e. h.l.o.l. j.n.j...'},
+ {st:.112,k:0,w:'triangle',l:.26,b:'clave',d:'steel',ch:'F C G C F C G C',mel:'l..h.hc. g..e.c7. b..e.eh. g...j... l..h.ho. g..j.gc. e.eh.e.b c..c....'},
+ {st:.086,k:-1,w:'square',l:.14,b:'oct',d:'rock',ch:'F G Am Am F G C G',mel:'c.cl.j.h e.ej.h.e g.eg.j.l l...j.g. h.hl.o.l j.jn.l.j g.jo.j.g j.e.b.e.'},
+ {st:.094,k:1,w:'square',l:.18,b:'oct',d:'space',ch:'C D F C Am D F G',mel:'c.gj.g.c e.il.i.e h.lo.l.h j.g.e.c. l.go.l.g i.l.e.i. h.o.l.h. j.n.e.j.'}];
+for(const q of SONGS){q.mel=q.mel.replaceAll(' ','');q.r=q.ch.split(' ').map(c=>({C:0,D:-10,E:-8,F:-7,G:-5,A:-3,B:-2})[c[0]]);q.m=q.ch.split(' ').map(c=>c.endsWith('m')?3:4)}
+// 低音：[何きざみめ, 和音の根っこからの高さ]
+const BASSES={oct:[0,2,4,6,8,10,12,14].map((i,n)=>[i,n%2?12:0]),hop:[[0,0],[4,7],[8,0],[12,7],[14,12]],clave:[[0,0],[3,7],[6,12],[8,0],[11,7],[14,12]]};
+const kick=(t,v=.26)=>tone(150,.11,'sine',v,42,t),snare=(t,v=1)=>{tone(1100,.06,'square',.024*v,180,t);tone(240,.08,'triangle',.09*v,120,t)},hat=(t,v=.013)=>tone(7000,.03,'square',v,5000,t);
+const RHYTHM={ // q=小節の中の何きざみめ t=鳴らす時
+ pop(q,t){if(q%8===0)kick(t);if(q%8===4)snare(t);if(q%4===2)hat(t)},
+ bell(q,t){if(q%8===0)kick(t,.2);if(q%8===4)snare(t,.6);if(q%2===0){tone(4200,.06,'triangle',.034,4000,t);tone(5600,.05,'triangle',.022,5400,t)}},
+ desert(q,t){if([0,6,8].includes(q))kick(t,.24);if([3,4,11,12,14].includes(q))tone(330,.07,'sine',.16,190,t);if(q%4===2)hat(t,.016)},
+ taiko(q,t){if([0,3,6,8].includes(q))tone(120,.2,'sine',.25,52,t);if([4,12,14].includes(q))tone(1500,.04,'triangle',.07,1300,t)},
+ tom(q,t){if([0,8].includes(q))kick(t,.24);const p=[0,0,0,1,0,0,2,0,0,0,1,0,2,0,2,1][q];if(p)tone(p>1?260:180,.1,'sine',.19,p>1?160:100,t);if(q%2===0)hat(t,.01)},
+ steel(q,t){if([0,6,8,14].includes(q))kick(t,.2);if([4,12].includes(q))snare(t,.5);if([2,5,10,13].includes(q))tone(2600,.04,'triangle',.03,2500,t)},
+ rock(q,t){if(q%4===0)kick(t,.28);if(q%8===4)snare(t,1.1);if(q%2===0)hat(t,.012)},
+ space(q,t){if(q%4===0)kick(t,.25);if(q%8===4)snare(t,.8);if(q%4===2)hat(t,.018);if(q===14)tone(900,.1,'sine',.05,2200,t)}};
 // メニューと結果の画面で流れる、走りだしたくなる曲（1文字=16分音符、「.」は休み、0〜9 a〜z は ド からの半音数）
 const THEME=['9..c..h...g.e.c.','e..b..j...h.g.e.','g..b..g...e.b.7.','c..9..c.e.g.....','l..j..h...g.h.j.','j..h..e...b.e.g.','g.e.c...7.c.e.g.','j...g.j.e...b.e.'].join(''),
  ROOT=[-7,-5,-8,-3,-7,-5,0,-5],MINOR=[-8,-3];let tune='';
@@ -641,9 +645,13 @@ function menuMusic(){if(!ac||ac.state!=='running')return;swap('menu');const st=.
   if(q%8===4||fill){tone(1100,.07,'square',.03,180,t);tone(240,.08,'triangle',.1,120,t)}                 // タン
   if(q%4===2)tone(7000,.04,'square',.016,5000,t);else if(q%2)tone(8000,.015,'square',.007,6000,t);       // チッ
   beat++;nextBeat+=st}}
-function music(){if(!ac||ac.state!=='running')return;const q=SONGS[course],n=q.mel.length;swap('race'+course);const st=q.st*(G.lastLap?.86:1);if(nextBeat<ac.currentTime)nextBeat=ac.currentTime+.03;
- while(nextBeat<ac.currentTime+.12){const i=beat%n,m=parseInt(q.mel[i],36),r=q.r[i>>3]+q.k,t=nextBeat;if(m>=0)tone(note(m+3+q.k),q.l,q.w,LOUD[q.w],note(m+3+q.k),t);
-  if(i%4===0){const b=i%8?r+(course===8?0:7):r;tone(note(b-9),st*2.4,'triangle',.18,note(b-9),t)}if(q.d==='rock'&&i%4===2)tone(note(r-9),st*1.4,'triangle',.13,note(r-9),t);RHYTHM[q.d](i,t);beat++;nextBeat+=st}}
+function music(){if(!ac||ac.state!=='running')return;const s=SONGS[course];swap('race'+course);const st=s.st*(G.lastLap?.86:1);if(nextBeat<ac.currentTime)nextBeat=ac.currentTime+.03;
+ while(nextBeat<ac.currentTime+.12){const i=beat%128,q=i%16,bar=i>>4,t=nextBeat,r=s.r[bar]+s.k,m=i%2?NaN:parseInt(s.mel[i>>1],36);
+  if(m>=0){const n=note(m+3+s.k);if(s.w==='square'){tone(n,s.l,'square',.036,n,t);tone(n,s.l*1.2,'triangle',.08,n,t)}else{tone(n,s.l,'triangle',.13,n,t);tone(n*2,s.l*.5,'sine',.035,n*2,t)}
+   if(beat%256>=128)tone(n*2,s.l*.7,'triangle',.03,n*2,t)}                                              // 2回めは高い音も重ねる
+  for(const[w,h]of BASSES[s.b])if(w===q){const n=note(r+h-21);tone(n,st*1.5,'triangle',.18,n,t)}
+  if(q%4===2)for(const h of[0,s.m[bar],7]){const n=note(r+3+h);tone(n,.07,'triangle',.028,n,t)}            // うらで はずむ和音
+  if(i>=124)snare(t,.7);else RHYTHM[s.d](q,t);beat++;nextBeat+=st}}
 
 /* ---------- レースの状態 ---------- */
 const G={mode:'load',t:0,karts:[],shots:[],jellies:[],fx:[],me:null,lastLap:false};
@@ -863,7 +871,7 @@ const start=()=>{if(gpOn)GP={i:0,list:cup,pts:CAST.map(()=>0),end:false};newRace
 // 音は、画面にさわった時から鳴らせる（ブラウザのきまり）
 for(const e of['pointerdown','pointerup','click','keydown'])addEventListener(e,()=>{if(!ac||ac.state!=='running')audio()},true);
 // ブラウザに残った古いページを開いていたら、新しいページに自動で入れかえる（直したら VER と version.txt を同じ番号に上げる）
-const VER='18';
+const VER='19';
 if(location.hostname.endsWith('github.io'))(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v)||+v<=+VER||sessionStorage.getItem('ver')===v)return;sessionStorage.setItem('ver',v);await fetch(location.href,{cache:'reload'});if(G.mode==='menu')location.reload()}catch{}})();
 // 開いたらすぐ鳴らしてみる。ブラウザに止められたら、タイトル画面を1回おしてもらう
 {const T=$('title'),shut=()=>{if(T.hidden)return;audio();T.hidden=true;focusStep()};T.onclick=shut;
