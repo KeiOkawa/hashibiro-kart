@@ -11,11 +11,11 @@
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="claude:search" content="子供の落書きのようなハシビロコウがカートに乗り、湿地、砂漠、星空、雪山、桜、ジャングル、お菓子、海の底、火山、宇宙、雲の山、遊園地の12コース。練習と3コースのグランプリがあるレースゲーム。カバ、カメ、カエル、ワニ、ペンギン、パンダ、ゾウの7ひきと競走し、坂やジャンプを越え、アイテムを使って1位をめざす。グランプリでもらえるポイントでガチャを回し、ぼうしやタイヤを付けられる。クレヨン画の景色に、ハスやパピルス、世界の名所が並ぶ。スマホとキーボードに対応。マリオカート風のカートレース。">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hachi+Maru+Pop&family=Yomogi&display=swap">
 <style>
 :root{color-scheme:light;--ink:#3b3540;--red:#d93127;--sun:#ffd21f;--paper:#fffdf6;--wob:255px 18px 225px 18px/18px 225px 18px 255px}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}
 html,body{height:100%}
 body{margin:0;overflow:hidden;background:#ffdb57;color:var(--ink);font:700 17px/1.45 "Yomogi","UD デジタル 教科書体 NP-R","Yu Gothic UI",sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
 #view{touch-action:none;position:fixed;inset:0;width:100%;height:100%;display:block}
@@ -993,6 +993,12 @@ document.querySelectorAll('#touch button').forEach(b=>{const k=b.dataset.k,off=(
  for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(e.pointerId===id)off()});addEventListener('blur',off);
  padOff=off}
 addEventListener('contextmenu',e=>{if(G.mode==='race')e.preventDefault()});
+// 画面が拡大しないようにする：レース中のタッチ、2本指、すばやい2回タップ（ボタンは touch-action で止め、押す動きは残す）
+{const opt={passive:false},stop=e=>{if(e.cancelable)e.preventDefault()};let was=0;
+ document.addEventListener('touchstart',e=>{if(e.touches.length>1||(G.mode==='race'&&!e.target.closest?.('#tools,#title')))stop(e)},opt);
+ document.addEventListener('touchmove',e=>{if(e.touches.length>1)stop(e)},opt);
+ document.addEventListener('touchend',e=>{const n=e.timeStamp;if(n-was<400&&!e.target.closest?.('button'))stop(e);was=n},opt);
+ for(const n of['gesturestart','gesturechange','dblclick'])document.addEventListener(n,stop,opt)}
 CAST.forEach((c,i)=>{const b=document.createElement('button');b.id='c'+i;b.append(ART.still(c.k,2,'',i?null:[-36,-128,72,82]),c.n);$('cast').append(b)});$('levels').innerHTML=LEVELS.map((l,i)=>`<button id="l${i}">${l[0]}</button>`).join('');
 COURSES.forEach((q,i)=>{const b=document.createElement('button'),v=document.createElement('canvas'),g=v.getContext('2d');v.width=156;v.height=120;const l=new T.CatmullRomCurve3(q.pts.map(p=>new T.Vector3(...p)),true,'centripetal').getPoints(90);g.lineJoin='round';for(const[w,c]of[[20,'#3b3540'],[12,q.road[0]]]){g.lineWidth=w;g.strokeStyle=c;g.beginPath();for(const p of l)g.lineTo(78+p.x*.225,60+p.z*.2);g.closePath();g.stroke()}b.id='m'+i;b.append(v,q.n,document.createElement('b'));b.onclick=()=>{if(gpOn)return;home=i;setCourse(i);store.set('course',i);preview()};$('courses').append(b)});
 CAST.forEach((c,i)=>$('c'+i).onclick=()=>{pick=i;store.set('pick',i);preview()});LEVELS.forEach((l,i)=>$('l'+i).onclick=()=>{level=i;store.set('level',i);preview()});
@@ -1013,7 +1019,7 @@ function blip(n){if(!ac)return;const t=ac.currentTime;BLIPS[n].forEach(([h,d],i)
  const play=b=>blip(b.classList.contains('go')||b.classList.contains('mode')?'go':b.classList.contains('sub')||b.id==='pause'?'back':'pick');
  addEventListener('pointerdown',e=>{done=null;const b=kind(e);if(b&&!e.button&&ac?.state==='running'){play(b);done=b}},true);
  addEventListener('click',e=>{const b=kind(e);if(b&&(b!==done||!e.detail))play(b);done=null},true)}
-const VER='26';
+const VER='27';
 if(location.hostname.endsWith('github.io'))(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v)||+v<=+VER||sessionStorage.getItem('ver')===v)return;sessionStorage.setItem('ver',v);await fetch(location.href,{cache:'reload'});if(G.mode==='menu')location.reload()}catch{}})();
 // 開いたらすぐ鳴らしてみる。ブラウザに止められたら、タイトル画面を1回おしてもらう
 {const T=$('title'),shut=()=>{if(T.hidden)return;audio();blip('go');T.hidden=true;focusStep()};T.onclick=shut;
