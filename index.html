@@ -137,6 +137,7 @@ kbd{font:inherit;background:var(--paper);border:2px solid var(--ink);border-radi
 #lap{position:absolute;left:18px;top:14px;font-size:24px}
 #lap span{display:block;font-size:18px;line-height:1.5;font-variant-numeric:tabular-nums}
 #slot{position:absolute;top:12px;left:50%;margin-left:-43px;width:86px;height:86px;background:var(--paper);border:4px solid var(--ink);border-radius:24px 14px 28px 16px/16px 26px 14px 24px;padding:4px}
+#slot:not(:empty){pointer-events:auto}
 #slot canvas{width:100%;height:100%;display:block;object-fit:contain}
 #iname{position:absolute;top:101px;left:0;right:0;text-align:center;font-size:16px;paint-order:stroke;-webkit-text-stroke:5px var(--paper)}
 #map{position:absolute;right:14px;top:66px;width:130px;height:130px}
@@ -154,6 +155,7 @@ kbd{font:inherit;background:var(--paper);border:2px solid var(--ink);border-radi
 #touch{position:fixed;inset:auto 0 0 0;display:flex;justify-content:space-between;align-items:flex-end;padding:0 14px 18px;pointer-events:none}
 #touch div{display:flex;gap:10px;align-items:flex-end}
 #touch button{pointer-events:auto;width:92px;height:92px;padding:0;border-radius:52% 48% 55% 45%/47% 54% 46% 53%;background:rgba(255,253,246,.86);font-size:14px;touch-action:none}
+#touch button{position:relative}#touch button::after{content:'';position:absolute;inset:-18px}
 body.touch #place{bottom:118px;font-size:56px}
 #over{background:rgba(255,253,246,.55);align-items:center;justify-content:center;padding:16px}
 .card{background:var(--paper);border:4px solid var(--ink);border-radius:var(--wob);padding:20px 26px;width:min(440px,100%);max-height:100%;overflow:auto;touch-action:pan-y;text-align:center}
@@ -893,7 +895,7 @@ function music(){if(!ac||ac.state!=='running')return;if(G.me?.star>0){starMusic(
 let VS=null; // ふたりで たいせん の つながり
 const G={duo:false,rival:null,mode:'load',t:0,karts:[],shots:[],jellies:[],fx:[],me:null,lastLap:false};
 let pick=clamp(store.get('pick',0)|0,0,7),level=clamp(store.get('level',1)|0,0,2),show=null;
-const keys={up:0,down:0,left:0,right:0,item:0,ax:0};let itemTap=false,padOff=()=>{};
+const keys={up:0,down:0,left:0,right:0,item:0,ax:0};let itemTap=false,tapT=0,padOff=()=>{};
 let isTouch=matchMedia('(pointer:coarse)').matches;
 
 // グランプリ：ランダムにえらんだ3コースをつづけて走り、着順の点を合計する
@@ -1068,7 +1070,7 @@ function shelf(){const can=bag.pt>=COST;$('mxs').textContent=can?`${bag.pt}ポ�
  $('gach').hidden=tab>=0;$('gear').hidden=$('gtip').hidden=tab<0;for(let i=-1;i<SLOTS.length;i++)$('tab'+i).setAttribute('aria-pressed',i===tab);if(tab<0)return;const s=SLOTS[tab][0];
  // もっている ものを先に、大きく見せる
  for(const b of $('gear').children){const id=b.dataset.id,l=bag.own[id],on=bag.on[s]===id,q='★'.repeat(GEAR[id].r);b.hidden=GEAR[id].s!==s;b.className=l?'':'no';b.style.order=l?0:1;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',l?`${GEAR[id].n} ${q} レベル${l}${on?' つけてる':''}`:'まだ もっていない '+q);b.querySelector('span').textContent=l?GEAR[id].n:'';b.querySelector('small').textContent=q+(l?' レベル'+l:'');b.querySelector('em').hidden=!on}
- const id=tipId&&GEAR[tipId].s===s?tipId:bag.on[s];$('gtip').innerHTML=!id?'<span>えを おすと、つけたり はずしたり できるよ</span>':bag.own[id]?`<b>${GEAR[id].n}</b>${bag.on[s]===id?'つけてる':'おすと つけられるよ'}<span>${tell(id)}</span>`:'<span>まだ もっていないよ。ガチャで でるかも！</span>'}
+ const id=tipId&&GEAR[tipId].s===s?tipId:bag.on[s];$('gtip').innerHTML=!id?'<span>えを おすと、つけたり はずしたり できるよ</span>':bag.own[id]?`<b>${GEAR[id].n}</b>${bag.on[s]===id?'':'おすと つけられるよ'}<span>${tell(id)}</span>`:'<span>まだ もっていないよ。ガチャで でるかも！</span>'}
 function wear(id,on=true){const s=GEAR[id].s;if(on)bag.on[s]=id;else delete bag.on[s];keep();preview()}
 /* ガチャの えんしゅつ：きかいが回る → カプセルが落ちる → 3回ゆれる（色が変わると めずらしい） → おして開ける → 紙ふぶき
    くじの結果は、まわした瞬間に pull() で決めて保存している。ここは見せ方だけ */
@@ -1212,7 +1214,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  if(G.mode==='pause'){draw(0);return}
  if(Z){partyMusic();partyDraw();return}
  if((G.mode==='menu'||G.mode==='result')&&(!F||F.done))menuMusic();if(F)return;
- if(G.mode==='race'||G.mode==='result'){for(let i=0;i<2;i++)step(dt/2);if(itemTap){use(G.me);itemTap=false}share(dt);if(G.mode==='race'){music();if((hudT-=dt)<0){hudT=.05;hud()}}else if((resT-=dt)<0){resT=.5;list()}
+ if(G.mode==='race'||G.mode==='result'){for(let i=0;i<2;i++)step(dt/2);if(itemTap){const m=G.me;if(!(m.item&&(m.roll>0||m.spin>0))||(tapT+=dt)>.4){use(m);itemTap=false;tapT=0}}share(dt);if(G.mode==='race'){music();if((hudT-=dt)<0){hudT=.05;hud()}}else if((resT-=dt)<0){resT=.5;list()}
   if(engG){engG.gain.value=G.mode==='race'?.05:0;eng.frequency.value=48+Math.abs(G.me.v)*2.3+(G.me.boost>0?25:0)}}
  draw(dt)}
 
@@ -1221,18 +1223,27 @@ const MAP={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',
 addEventListener('keydown',e=>{if((e.code==='KeyP'||e.code==='Escape')&&!e.repeat){setPause(G.mode==='race');return}const k=MAP[e.code];if(!k||G.mode!=='race')return;e.preventDefault();if(k==='item'&&!e.repeat)itemTap=true;keys[k]=1});
 addEventListener('keyup',e=>{const k=MAP[e.code];if(k)keys[k]=0});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0});document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true)});
-document.querySelectorAll('#touch button').forEach(b=>{const k=b.dataset.k,off=()=>keys[k]=0;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys[k]=1;blip('tap');if(k==='item')itemTap=true});b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off)});
+// アイテムを使う。1回さわると pointerdown と touchstart の両方から来るので、すぐ続いた2つめは数えない
+let pressed=-1e9;function pressItem(){const n=performance.now();if(n-pressed<90)return;pressed=n;blip('tap');itemTap=true}
+document.querySelectorAll('#touch button').forEach(b=>{const k=b.dataset.k,off=()=>keys[k]=0;b.addEventListener('pointerdown',e=>{e.preventDefault();pressItem();keys[k]=1;try{b.setPointerCapture(e.pointerId)}catch{}});b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off)});
 // ハンドル：画面のどこでも、指を置いた所を中心に、左右へすべらせた分だけ曲がる
 {const R=64;let id=null,x0=0;
  const useTouch=()=>{if(isTouch)return;isTouch=true;touchHelp();if(G.mode==='race')$('touch').hidden=false};
  const off=()=>{id=null;keys.ax=0};
- addEventListener('pointerdown',e=>{if(e.pointerType==='touch')useTouch();if(G.mode!=='race'||id!==null||e.button>0||e.target.closest?.('button'))return;e.preventDefault();id=e.pointerId;x0=e.clientX;keys.ax=0;
+ addEventListener('pointerdown',e=>{if(e.pointerType==='touch')useTouch();if(G.mode!=='race'||id!==null||e.button>0||e.target.closest?.('button,#slot'))return;e.preventDefault();id=e.pointerId;x0=e.clientX;keys.ax=0;
  });
  addEventListener('pointermove',e=>{if(e.pointerId!==id)return;let d=e.clientX-x0;if(Math.abs(d)>R){x0=e.clientX-Math.sign(d)*R;d=Math.sign(d)*R} // いきすぎたら中心もついてくるので、もどすとすぐ反対に曲がる
   const v=d/R;keys.ax=Math.abs(v)<.1?0:-v;});
  for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(e.pointerId===id)off()});addEventListener('blur',off);
  padOff=off}
 addEventListener('contextmenu',e=>{if(G.mode==='race')e.preventDefault()});
+// 指で押した時のボタン：レース中と2本目の指では、ブラウザが click を出さないことがあるので、指の位置を見て自分で出す。
+// ハンドルを持ったままでも「おと」「とめる」「アイテム」がきく。アイテムは、左上の絵をさわっても使える
+{const on=new Map(),opt={passive:false,capture:true},inside=(b,q,m)=>{const r=b.getBoundingClientRect();return r.width>0&&q.clientX>r.left-m&&q.clientX<r.right+m&&q.clientY>r.top-m&&q.clientY<r.bottom+m};
+ document.addEventListener('touchstart',e=>{const race=G.mode==='race';for(const q of e.changedTouches){const b=q.target.closest?.('button');if(b?.dataset.k||(race&&[...document.querySelectorAll('#touch button')].some(o=>inside(o,q,18)))||(race&&$('slot').firstChild&&inside($('slot'),q,6))){if(race)pressItem()}
+  else if(b&&b.id!=='title'&&(race||e.touches.length>1)){on.set(q.identifier,b);if(e.cancelable)e.preventDefault()}}},opt);
+ document.addEventListener('touchend',e=>{for(const q of e.changedTouches){const b=on.get(q.identifier);if(!b)continue;on.delete(q.identifier);if(e.cancelable)e.preventDefault();if(b.isConnected&&!b.disabled&&inside(b,q,12))b.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1}))}},opt);
+ document.addEventListener('touchcancel',e=>{for(const q of e.changedTouches)on.delete(q.identifier)},opt)}
 // 画面が拡大しないようにする：レース中のタッチ、2本指、すばやい2回タップ（ボタンは touch-action で止め、押す動きは残す）
 {const opt={passive:false},stop=e=>{if(e.cancelable)e.preventDefault()};let was=0;
  document.addEventListener('touchstart',e=>{if(e.touches.length>1||(G.mode==='race'&&!e.target.closest?.('#tools,#title')))stop(e)},opt);
@@ -1337,7 +1348,7 @@ addEventListener('keydown',e=>{if(G.mode==='menu'&&/^([0-9]|Backspace)$/.test(e.
 $('mv').onclick=()=>{gpOn=false;vcode='';goStep(4);vsShow(0)};$('vmake').onclick=makeRoom;$('vjoin').onclick=()=>{vcode='';vsShow(2,'あいての がめんに でている 4つの すうじを おしてね')};
 $('vback').onclick=()=>{const s=vstage;stopNet();vcode='';if(s)vsShow(0);else goStep(0)};
 addEventListener('pagehide',()=>{if(VS)send({m:'bye'})});
-const VER='42';
+const VER='43';
 if(location.hostname.endsWith('github.io'))(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v)||+v<=+VER||sessionStorage.getItem('ver')===v)return;sessionStorage.setItem('ver',v);await fetch(location.href,{cache:'reload'});if(G.mode==='menu')location.reload()}catch{}})();
 // 開いたらすぐ鳴らしてみる。ブラウザに止められたら、タイトル画面を1回おしてもらう
 {const T=$('title'),shut=()=>{if(T.hidden)return;audio();blip('go');T.hidden=true;focusStep()};T.onclick=shut;
@@ -1350,7 +1361,8 @@ $('start').onclick=begin;$('oagain').onclick=()=>G.mode==='pause'?VS&&!VS.mine?(
 $('zskip').onclick=partyEnd;addEventListener('keydown',e=>{if(Z&&e.code==='Escape')partyEnd()});$('pause').onclick=()=>setPause(true);const mt=()=>$('mute').textContent=muted?'おと オフ':'おと オン';mt();
 $('mute').onclick=()=>{muted=!muted;store.set('mute',muted);if(master)master.gain.value=muted?0:.5;mt();blip('pick');$('mute').blur()};
 const touchHelp=()=>{document.body.classList.toggle('touch',isTouch);if(isTouch)$('help').textContent='アクセルは じどうだよ。がめんの どこでも ゆびを おいて、よこに すべらせると まがるよ。アイテムは したの ボタン。みぎでも ひだりでも おなじだよ！'};touchHelp();
-addEventListener('resize',resize);resize();setCourse(course);toMenu(0);$('load').hidden=true;requestAnimationFrame(loop);
+// 画面を回したあとにページが少しずれると、見えている場所と押せる場所が合わなくなるので、もとの位置にもどす
+addEventListener('resize',()=>{resize();for(const n of[0,350])setTimeout(()=>{if(scrollX||scrollY)scrollTo(0,0)},n)});addEventListener('orientationchange',()=>{padOff();setTimeout(resize,350)});resize();setCourse(course);toMenu(0);$('load').hidden=true;requestAnimationFrame(loop);
 window.kart={get Z(){return Z},party,partyEnd,PIN,PWIN,get ac(){return ac},SONGS,get tune(){return[tune,beat]},ART,CAST,at,HANDLE,ren,scene,cam,G,get VS(){return VS},get P(){return P},get SEG(){return SEG},get LEN(){return LEN},COURSES,ITEMS,get GP(){return GP},setCourse,give,keys,step,draw,hud,control,use,bag,GEAR,bonus,pull,wear,preview,next,lift}; // 動作確認用
 }
 </script>
