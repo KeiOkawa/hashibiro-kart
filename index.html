@@ -179,9 +179,9 @@ body.touch #place{bottom:118px;font-size:56px}
 #zskip{position:absolute;bottom:18px;left:50%;translate:-50% 0;white-space:nowrap}
 @media(orientation:landscape){#zcap,#zcap.plate{right:auto;left:18px;top:14px;margin:0;width:max-content;max-width:33vw;padding:6px 20px 9px;background:var(--paper);border:4px solid var(--ink);border-radius:var(--wob);color:var(--ink);-webkit-text-stroke:0;font-size:clamp(14px,4vh,22px)}#zrank{color:var(--red);font-size:clamp(22px,7vh,42px)}#zname{font-size:clamp(20px,min(6.4vh,3.1vw),38px)}#zskip{left:auto;right:12px;top:66px;bottom:auto;translate:none}}
 /* 横持ち：コースの先が見えるように、アイテムの枠は左上にまとめ、地図とボタンは小さく */
-@media(max-height:480px) and (orientation:landscape){#lap{top:10px;font-size:20px}#lap span{font-size:15px;line-height:1.35}
-#slot{left:16px;top:64px;margin:0;width:56px;height:56px;border-width:3px;border-radius:16px 11px 18px 12px/12px 17px 11px 16px;padding:3px}
-#iname{left:80px;top:70px;right:auto;text-align:left;font-size:14px;line-height:1.3;-webkit-text-stroke-width:4px}#iname small{font-size:12px}
+@media(max-height:480px) and (orientation:landscape){#lap{left:114px;top:9px;font-size:20px}#lap span{font-size:15px;line-height:1.35}
+#slot{left:14px;top:10px;margin:0;width:88px;height:88px;padding:2px}
+#iname{left:114px;top:59px;right:auto;text-align:left;font-size:18px;line-height:1.2;-webkit-text-stroke-width:5px}#iname small{font-size:13px}
 #map{width:96px;height:96px;top:60px}#touch{padding-bottom:14px}#touch button{width:78px;height:78px;background:rgba(255,253,246,.66)}
 #place,body.touch #place{font-size:46px;bottom:14px}body.touch #place{bottom:96px}}
 </style>
@@ -584,7 +584,10 @@ const tell=(id,l)=>power(id,l).map(([k,v])=>EFF[k][2]?EFF[k][2](Math.min(EFF[k][
 function pull(){if(bag.pt<COST)return null;bag.pt-=COST;let q=Math.random()*100,r=1;for(const o of ODDS){if((q-=o)<0)break;r++}r=Math.min(3,r);
  const l=Object.keys(GEAR).filter(i=>GEAR[i].r===r),id=l[Math.floor(Math.random()*l.length)],had=bag.own[id]||0,full=had>=LVMAX;if(full)bag.pt+=BACK;else bag.own[id]=had+1;keep();return{id,had,full}}
 const SKY=ART.still('sky',2),REST=18;
-const setIcon=k=>k?$('slot').replaceChildren(k==='sky'?SKY:ITEMS[k].cv):$('slot').replaceChildren();
+// アイテムの枠に出す絵：まわりの余白を切って、枠いっぱいに大きく見せる
+const icons={},trim=c=>{const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data;let l=w,r=0,t=h,b=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>20){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)}const o=document.createElement('canvas');o.width=r-l+9;o.height=b-t+9;o.getContext('2d').drawImage(c,4-l,4-t);return o};
+for(const k of['sky',...Object.keys(ITEMS)])icons[k]=trim(ART.still(k==='sky'?k:ITEMS[k].k,3));
+const setIcon=k=>k?$('slot').replaceChildren(icons[k]):$('slot').replaceChildren();
 
 // アイテムの絵。カメラではなくコースに合わせて、まっすぐ立てる
 const cut=(q,s)=>{q.flat??=new T.MeshBasicMaterial({map:q.mat.map,alphaTest:.45,side:T.DoubleSide});const m=new T.Mesh(q.geo,q.flat);m.scale.setScalar(s);m.rotation.order='YXZ';return m};
@@ -1334,7 +1337,7 @@ addEventListener('keydown',e=>{if(G.mode==='menu'&&/^([0-9]|Backspace)$/.test(e.
 $('mv').onclick=()=>{gpOn=false;vcode='';goStep(4);vsShow(0)};$('vmake').onclick=makeRoom;$('vjoin').onclick=()=>{vcode='';vsShow(2,'あいての がめんに でている 4つの すうじを おしてね')};
 $('vback').onclick=()=>{const s=vstage;stopNet();vcode='';if(s)vsShow(0);else goStep(0)};
 addEventListener('pagehide',()=>{if(VS)send({m:'bye'})});
-const VER='41';
+const VER='42';
 if(location.hostname.endsWith('github.io'))(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v)||+v<=+VER||sessionStorage.getItem('ver')===v)return;sessionStorage.setItem('ver',v);await fetch(location.href,{cache:'reload'});if(G.mode==='menu')location.reload()}catch{}})();
 // 開いたらすぐ鳴らしてみる。ブラウザに止められたら、タイトル画面を1回おしてもらう
 {const T=$('title'),shut=()=>{if(T.hidden)return;audio();blip('go');T.hidden=true;focusStep()};T.onclick=shut;
