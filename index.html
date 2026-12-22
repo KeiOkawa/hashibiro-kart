@@ -487,7 +487,7 @@ const GEAR={
 const EFF={sp:['さいこうそく',.06],ac:['かそく',.3],ha:['まがりやすさ',.15],off:['みちの そとでの はやさ',.2],spin:['スピンからの たちなおり',.6],bo:['ダッシュの ながさ',.5],up:['のぼりざかの つよさ',.7],
  fly:['',5,v=>`アイテムが ない時に アイテムボタンで ${v.toFixed(1)}びょう そらを とぶ（18びょうで また とべる）`],big:['',.5,v=>`カートが ${Math.round(v*100)}% 大きくなって、ぶつかった あいてを はじきとばす`],small:['',.4,v=>`カートが ${Math.round(v*100)}% 小さくなって、わなに あたりにくい`],
  mag:['',1.6,v=>`とおくの はこも とれる。はばが +${Math.round(v*100)}%`],twin:['',.5,v=>`つかった アイテムが ${Math.round(v*100)}%で もどってくる`]};
-const COST=100,LVMAX=5,BACK=50,GPPT=[100,70,50,40,30,20,15,10],ONEPT=[30,20,15,12,9,6,4,3],ODDS=[60,30,10],CAPC=['#49a8f5','#ff7fb0','#ffd21f'];
+const COST=100,LVMAX=5,BACK=50,GPPT=[100,70,50,40,30,20,15,10],ONEPT=[30,20,15,12,9,6,4,3],ODDS=[58,30,12],CAPC=['#49a8f5','#ff7fb0','#ffd21f'];
 for(const id in GEAR)GEAR[id].cv=ART.still(GEAR[id].k||'g_'+id,2);
 const bag=(()=>{const o=store.get('bag',null)||{},own={},on={};for(const id in GEAR){const l=Math.floor(+o.own?.[id]);if(l>0)own[id]=Math.min(LVMAX,l)}for(const[s]of SLOTS){const id=o.on?.[s];if(own[id]&&GEAR[id].s===s)on[s]=id}return{pt:Math.max(0,Math.floor(+o.pt)||0),own,on}})();
 // おためし：3000ポイントで始まり、ポイント・そうび・じこベストは保存しない。やめると元のポイントとそうびに戻る
@@ -1055,7 +1055,7 @@ function blip(n){if(!ac)return;const t=ac.currentTime;BLIPS[n].forEach(([h,d],i)
  const play=b=>blip(b.classList.contains('go')||b.classList.contains('mode')?'go':b.classList.contains('sub')||b.id==='pause'?'back':'pick');
  addEventListener('pointerdown',e=>{done=null;const b=kind(e);if(b&&!e.button&&ac?.state==='running'){play(b);done=b}},true);
  addEventListener('click',e=>{const b=kind(e);if(b&&(b!==done||!e.detail))play(b);done=null},true)}
-const VER='31';
+const VER='32';
 if(location.hostname.endsWith('github.io'))(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v)||+v<=+VER||sessionStorage.getItem('ver')===v)return;sessionStorage.setItem('ver',v);await fetch(location.href,{cache:'reload'});if(G.mode==='menu')location.reload()}catch{}})();
 // 開いたらすぐ鳴らしてみる。ブラウザに止められたら、タイトル画面を1回おしてもらう
 {const T=$('title'),shut=()=>{if(T.hidden)return;audio();blip('go');T.hidden=true;focusStep()};T.onclick=shut;
