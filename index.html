@@ -1133,7 +1133,7 @@ function preview(){if(show)scene.remove(show.g);show=model(CAST[pick],true);show
  $('courses').classList.toggle('gp',gpOn);for(let i=0;i<5;i++)$('s'+i).hidden=i!==menuStep;shelf();
  $('lead').textContent=['あそびかたを えらんでね',gpOn?'この 3コースで しょうぶ！':'コースを えらんでね','キャラクターを えらんでね','ガチャと そうび','ふたりで たいせん'][menuStep];
  $('tip').textContent=gpOn?'':C.n+'　'+C.tip;$('hard').hidden=!gpOn;$('hy').setAttribute('aria-pressed',hardOn);$('hn').setAttribute('aria-pressed',!hardOn);
- $('picked').textContent=gpOn?'グランプリ　'+cup.map((i,n)=>`${n+1}. ${COURSES[i].n}`.replace(/ /g,'\u00a0')).join('　'):'れんしゅう　'+C.n;
+ $('picked').textContent=gpOn?'グランプリ':'れんしゅう';
  const c=CAST[pick],e=bonus();$('stats').innerHTML=[['スピード',c.sp,(43+c.sp*.75)*e.sp/.75],['かそく',c.ac,(19+c.ac*2.2)*e.ac/2.2],['ハンドル',c.ha,(1.58+c.ha*.06)*e.ha/.06]].map(([n,v,p])=>`<span>${n}</span><i><b style="width:${v*18}%"></b><b class="plus" style="width:${Math.min(100-v*18,p*18)}%"></b></i>`).join('');vsUi()}
 // ガチャと そうびの画面
 let tab=-1,tipId=null; // tab：-1=ガチャ 0〜2=そうび
@@ -1379,7 +1379,7 @@ function readCard(d){const on={},own={};for(const[s]of SLOTS){const id=d.on?.[s]
 function pulse(my){if(VS!==my)return;const n=performance.now();if(n-my.tick>3000)my.seen=n;my.tick=n;send({m:'p',t:n});const gap=n-my.seen;
  if(gap>12000&&!my.theirs){drop();return}if(gap>2500&&!my.lost&&G.mode==='race'&&G.duo){my.lost=true;hold()}}
 function tellMe(ok=false){if(!VS)return;VS.ok=ok;send({m:'me',ok,...card()});vsUi();tryGo()}
-function vsUi(){const v=!!VS?.on;$('levels').hidden=v&&VS.side===2;$('start').textContent=!v?'スタート':VS.ok?'あいてを まっているよ':'じゅんび OK';$('start').disabled=v&&VS.ok;if(!v)return;
+function vsUi(){const v=!!VS?.on;$('levels').hidden=v&&VS.side===2;$('next1').textContent=v?'つぎへ':'スタート';$('start').textContent=!v?'つぎへ':VS.ok?'あいてを まっているよ':'じゅんび OK';$('start').disabled=v&&VS.ok;if(!v)return;
  $('lead').textContent=menuStep===1?'つながったよ！ コースを えらんでね':'キャラクターを えらんでね';$('picked').textContent=`たいせん　${VS.course===null?'あいてが コースを えらんでいるよ':COURSES[VS.side===1?course:VS.course].n}　あいて：${CAST[VS.pal.pick].n.replace(' ','')}${VS.pok?'（じゅんび OK！）':''}`}
 function tryGo(){if(!VS||VS.side!==1||!VS.ok||!VS.pok||G.mode!=='menu')return;const all=[0,1,2,3,4,5,6,7].filter(i=>i!==pick&&i!==VS.pal.pick).sort(()=>Math.random()-.5).slice(0,6),g=all.map((c,s)=>[c,0,.965+s*.006+Math.random()*.02]);
  const two=[[pick,1,1],[VS.pal.pick,2,1]];if(Math.random()<.5)two.reverse();g.splice(4,0,...two);VS.race++;send({m:'go',r:VS.race,c:course,g});launch(course,g)}
@@ -1422,16 +1422,17 @@ addEventListener('keydown',e=>{if(G.mode==='menu'&&/^([0-9]|Backspace)$/.test(e.
 $('mv').onclick=()=>{gpOn=false;vcode='';goStep(4);vsShow(0)};$('vmake').onclick=makeRoom;$('vjoin').onclick=()=>{vcode='';vsShow(2,'あいての がめんに でている 4つの すうじを おしてね')};
 $('vback').onclick=()=>{const s=vstage;stopNet();vcode='';if(s)vsShow(0);else goStep(0)};
 addEventListener('pagehide',()=>{if(VS)send({m:'bye'})});
-const VER='45';
+const VER='46';
 if(location.hostname.endsWith('github.io'))(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v)||+v<=+VER||sessionStorage.getItem('ver')===v)return;sessionStorage.setItem('ver',v);await fetch(location.href,{cache:'reload'});if(G.mode==='menu')location.reload()}catch{}})();
 // 開いたらすぐ鳴らしてみる。ブラウザに止められたら、タイトル画面を1回おしてもらう
 {const T=$('title'),shut=()=>{if(T.hidden)return;audio();blip('go');T.hidden=true;focusStep()};T.onclick=shut;
  addEventListener('keydown',e=>{if(!T.hidden&&!['Tab','Shift','Control','Alt','Meta'].includes(e.key)){e.preventDefault();e.stopPropagation();shut()}},true);
  audio();if(!muted&&ac&&ac.state!=='running'){T.hidden=false;T.focus({preventScroll:true});const tm=setInterval(()=>{if(T.hidden)clearInterval(tm);else if(ac.state==='running'&&!navigator.userActivation?.hasBeenActive){T.hidden=true;clearInterval(tm)}},60)}}
 const begin=()=>{audio();document.activeElement?.blur();if(VS){if(G.mode==='result')toMenu(VS.side===1?1:2);else tellMe(true);return}if(GP&&G.mode==='result')next();else start()};
-for(const[id,v]of[['mp',false],['mg',true]])$(id).onclick=()=>{gpOn=v;if(v){drawCup();setCourse(home)}goStep(1)};
-$('hy').onclick=()=>{if(!hardOn)setHard(true)};$('hn').onclick=()=>{if(hardOn)setHard(false)};$('next1').onclick=()=>{if(VS)send({m:'c',i:course});goStep(2)};document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const n=+b.dataset.go;if(!VS){goStep(n);return}if(n===1&&VS.side===1){tellMe();goStep(1);return}leave();goStep(4);vsShow(0)});
-$('start').onclick=begin;$('oagain').onclick=()=>G.mode==='pause'?VS&&!VS.mine?(leave(),drop()):setPause(false):begin();$('omenu').onclick=()=>{if(VS)leave();toMenu()};
+for(const[id,v]of[['mp',false],['mg',true]])$(id).onclick=()=>{gpOn=v;if(v){drawCup();setCourse(home)}goStep(2)};
+$('hy').onclick=()=>{if(!hardOn)setHard(true)};$('hn').onclick=()=>{if(hardOn)setHard(false)};$('next1').onclick=()=>{if(VS){send({m:'c',i:course});goStep(2)}else begin()};document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const n=+b.dataset.go;if(!VS){goStep(menuStep===1?2:0);return}if(n===1&&VS.side===1){tellMe();goStep(1);return}leave();goStep(4);vsShow(0)});
+$('start').onclick=()=>VS?begin():goStep(1); // ひとりの時は キャラクター→コース、たいせんは コース→キャラクター
+ $('oagain').onclick=()=>G.mode==='pause'?VS&&!VS.mine?(leave(),drop()):setPause(false):begin();$('omenu').onclick=()=>{if(VS)leave();toMenu()};
 $('zskip').onclick=partyEnd;addEventListener('keydown',e=>{if(Z&&e.code==='Escape')partyEnd()});$('pause').onclick=()=>setPause(true);const mt=()=>$('mute').textContent=muted?'おと オフ':'おと オン';mt();
 $('mute').onclick=()=>{muted=!muted;store.set('mute',muted);if(master)master.gain.value=muted?0:.5;mt();blip('pick');$('mute').blur()};
 const touchHelp=()=>{document.body.classList.toggle('touch',isTouch);if(isTouch)$('help').textContent='アクセルは じどうだよ。がめんの どこでも ゆびを おいて、よこに すべらせると まがるよ。アイテムは したの ボタン。みぎでも ひだりでも おなじだよ！'};touchHelp();
