@@ -10,7 +10,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<meta name="claude:search" content="子供の落書きのようなハシビロコウがカートに乗り、湿地、砂漠、星空、雪山、桜、ジャングル、お菓子、海の底、火山、宇宙の10コース。練習と3コースのグランプリがあるレースゲーム。カバ、カメ、カエル、ワニ、ペンギン、パンダ、ゾウの7ひきと競走し、ドリフトやアイテムを使って1位をめざす。クレヨン画の景色に、ハスやパピルス、世界の名所が並ぶ。スマホとキーボードに対応。マリオカート風のカートレース。">
+<meta name="claude:search" content="子供の落書きのようなハシビロコウがカートに乗り、湿地、砂漠、星空、雪山、桜、ジャングル、お菓子、海の底、火山、宇宙、雲の山、遊園地の12コース。練習と3コースのグランプリがあるレースゲーム。カバ、カメ、カエル、ワニ、ペンギン、パンダ、ゾウの7ひきと競走し、坂やジャンプを越え、アイテムを使って1位をめざす。クレヨン画の景色に、ハスやパピルス、世界の名所が並ぶ。スマホとキーボードに対応。マリオカート風のカートレース。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hachi+Maru+Pop&family=Yomogi&display=swap">
 <style>
@@ -89,7 +89,7 @@ kbd{font:inherit;background:var(--paper);border:2px solid var(--ink);border-radi
 @media(prefers-reduced-motion:reduce){#title i{animation:none}}
 #touch{position:fixed;inset:auto 0 0 0;display:flex;justify-content:flex-end;align-items:flex-end;padding:0 14px 18px;pointer-events:none}
 #touch div{display:flex;gap:10px;align-items:flex-end}
-#touch button{pointer-events:auto;width:76px;height:76px;padding:0;border-radius:52% 48% 55% 45%/47% 54% 46% 53%;background:rgba(255,253,246,.86);font-size:14px;touch-action:none}
+#touch button{pointer-events:auto;width:92px;height:92px;padding:0;border-radius:52% 48% 55% 45%/47% 54% 46% 53%;background:rgba(255,253,246,.86);font-size:14px;touch-action:none}
 body.touch #place{bottom:108px;font-size:56px}
 #over{background:rgba(255,253,246,.55);align-items:center;justify-content:center;padding:16px}
 .card{background:var(--paper);border:4px solid var(--ink);border-radius:var(--wob);padding:20px 26px;width:min(440px,100%);max-height:100%;overflow:auto;touch-action:pan-y;text-align:center}
@@ -131,7 +131,7 @@ body.touch #place{bottom:108px;font-size:56px}
         <div id="levels" role="group" aria-label="つよさ"></div>
       </div>
       <div class="row nav"><button class="sub" data-go="1">もどる</button><button class="go" id="start">スタート</button></div>
-      <p class="keys" id="help"><kbd>↑</kbd> アクセル　<kbd>↓</kbd> ブレーキ　<kbd>←</kbd> <kbd>→</kbd> ハンドル　<kbd>Space</kbd> まがりながら ながおしで ドリフト　<kbd>E</kbd> アイテム　<kbd>P</kbd> とめる</p>
+      <p class="keys" id="help"><kbd>↑</kbd> アクセル　<kbd>↓</kbd> ブレーキ　<kbd>←</kbd> <kbd>→</kbd> ハンドル　<kbd>Space</kbd> アイテム　<kbd>P</kbd> とめる</p>
     </div>
   </div>
 </section>
@@ -145,7 +145,7 @@ body.touch #place{bottom:108px;font-size:56px}
 </div>
 <button id="title" type="button" hidden><span><img src="icon.png" alt="" width="180" height="180"><b>ハシビロカート</b><i>がめんを おしてね</i></span></button>
 <div id="touch" hidden>
-  <div><button data-k="item">アイテム</button><button data-k="drift">ドリフト</button></div>
+  <div><button data-k="item">アイテム</button></div>
 </div>
 <div id="tools"><button id="mute" hidden></button><button id="pause" hidden>とめる</button></div>
 <section id="over" class="screen" hidden><div class="card">
@@ -675,7 +675,7 @@ function music(){if(!ac||ac.state!=='running')return;const s=SONGS[course];swap(
 /* ---------- レースの状態 ---------- */
 const G={mode:'load',t:0,karts:[],shots:[],jellies:[],fx:[],me:null,lastLap:false};
 let pick=clamp(store.get('pick',0)|0,0,7),level=clamp(store.get('level',1)|0,0,2),show=null;
-const keys={up:0,down:0,left:0,right:0,drift:0,item:0,ax:0};let itemTap=false,padOff=()=>{};
+const keys={up:0,down:0,left:0,right:0,item:0,ax:0};let itemTap=false,padOff=()=>{};
 let isTouch=matchMedia('(pointer:coarse)').matches;
 
 // グランプリ：ランダムにえらんだ3コースをつづけて走り、着順の点を合計する
@@ -693,7 +693,7 @@ let msgT=0;function say(s,t=1){$('msg').textContent=s;msgT=t}
 
 const tough=k=>k.shield>0||k.star>0;
 function hurt(k){if(k.safe>0||k.spin>0||k.star>0)return;if(k.shield>0){k.shield=0;k.safe=1;if(k.me)tone(900,.25,'sine',.2,300);return}
- k.spin=1.1;k.v*=.25;k.d=0;k.ch=0;k.boost=0;k.safe=2.6;for(let i=0;i<8;i++)puff(k.x,k.y+1.5,k.z,i%2?'#ffd23f':'#fff',.4,6,.6);if(k.me)tone(500,.5,'sawtooth',.16,90)}
+ k.spin=1.1;k.v*=.25;k.boost=0;k.safe=2.6;for(let i=0;i<8;i++)puff(k.x,k.y+1.5,k.z,i%2?'#ffd23f':'#fff',.4,6,.6);if(k.me)tone(500,.5,'sawtooth',.16,90)}
 function give(k,rank){const b=rank/7,list=Object.entries(ITEMS).map(([id,q])=>{let w=lerp(q.w[0],q.w[1],b);if(rank&&id==='coco')w=lerp(3,2.2,b);if(!k.me&&/rain|lung|egg|clatter/.test(id))w*=.35;return[id,w]});
  let r=Math.random()*list.reduce((n,q)=>n+q[1],0);k.item=(list.find(q=>q[1]>0&&(r-=q[1])<=0)||list[0])[0];k.num=k.item==='triple'?3:1;k.roll=1;k.wait=1.6+Math.random()*4}
 function shoot(k,it,tg){const lung=it==='lung',m=cut(lung?lungP:flyP,.04);scene.add(m);G.shots.push({prog:k.prog+3/SEG,lat:k.lat,m,own:k,tg,lung,t:0});if(tg&&tg.me&&lung)say('ハイギョが くる！',1.2)}
@@ -714,7 +714,7 @@ function use(k){if(!k.item||k.roll>0||k.spin>0)return;const it=k.item,all=rankAl
   if(k.me)for(let q=0;q<11;q++)tone(q%2?900:1150,.035,'square',.16,500,ac?ac.currentTime+q*.055:0)}}
 
 // とぶ：dur 秒かけて、はじめの高さ h0 から山なりに h1 上がっておりる
-function leap(k,dur,h0,h1){k.fly=k.fl0=dur*(C.g||1);k.h0=h0;k.h1=h1*((C.g||1)>1?1.25:1);k.up=0;k.d=0;k.ch=0}
+function leap(k,dur,h0,h1){k.fly=k.fl0=dur*(C.g||1);k.h0=h0;k.h1=h1*((C.g||1)>1?1.25:1);k.up=0}
 const lift=k=>k.fly>0?lerp(k.h0,0,1-k.fly/k.fl0)+Math.sin(k.fly/k.fl0*Math.PI)*k.h1:k.up;
 const wetK=k=>C.deep||(C.dip&&k.y<WATER-1);
 function tricksFor(k,dt){if(k.fly>0){k.air=1;return}
@@ -726,16 +726,16 @@ function tricksFor(k,dt){if(k.fly>0){k.air=1;return}
  C.bounce.forEach(([f,l],i)=>{if(k.v>8&&Math.abs(l-k.lat)<3.5&&Math.abs(wrapF(f-k.f))*SEG<3){leap(k,.75,0,2);C.puffs[i].hit=.5;k.boost=Math.max(k.boost,.35);if(k.me)tone(220,.35,'sine',.3,760)}});
  for(const f of C.crest)if(k.v>26&&Math.abs(wrapF(f-k.f))*SEG<2.4){leap(k,clamp(k.v/44,.6,1.3)*.72,0,1.7);if(k.me)tone(330,.4,'sine',.2,880)}
  k.ice=C.icy.some(f=>{const d=wrapF(k.f-f)*SEG;return d>0&&d<ICE})&&Math.abs(k.lat)<HALF}
-function control(k){ // 戻り値 [アクセル, ハンドル(左+), ドリフト]
- if(k.me&&!k.done){return[(keys.up||(isTouch&&!keys.down)?1:0)-(keys.down?1:0),clamp((keys.left?1:0)-(keys.right?1:0)+(keys.ax||0),-1,1),!!keys.drift]}
+function control(k){ // 戻り値 [アクセル, ハンドル(左+)]
+ if(k.me&&!k.done){return[(keys.up||(isTouch&&!keys.down)?1:0)-(keys.down?1:0),clamp((keys.left?1:0)-(keys.right?1:0)+(keys.ax||0),-1,1)]}
  let lane=k.lane;for(const j of G.jellies){const d=mod(j.f-k.f)*SEG;if(d<28&&Math.abs(j.lat-k.lat)<2.6)lane=j.lat>0?j.lat-5:j.lat+5}
- const p=at(k.f+(9+k.v*.32)/SEG,lane),e=wrapA(Math.atan2(p.x-k.x,p.z-k.z)-k.h);return[1,clamp(e*3.2,-1,1),false]}
+ const p=at(k.f+(9+k.v*.32)/SEG,lane),e=wrapA(Math.atan2(p.x-k.x,p.z-k.z)-k.h);return[1,clamp(e*3.2,-1,1)]}
 
 // ハンドルの味つけ: 押した瞬間の切れ, その後の切る速さ, 戻す速さ, 車の反応, 効き(はじめ, 押し続けた時), コースにそう手伝い, まっすぐに戻す手伝い, 道の外へ向いた時に戻す手伝い
-const HANDLE={start:.55,press:1.4,back:14,quick:40,min:.4,more:0,drift:1.1,curve:[.45,.4,.3],center:[.5,.3,0],edge:[.7,.4,0]};
+const HANDLE={start:.55,press:1.4,back:14,quick:40,min:.4,more:0,curve:[.45,.4,.3],center:[.5,.3,0],edge:[.7,.4,0]};
 function moveKart(k,dt,rank){
  for(const q of['boost','spin','safe','shield','roll','bump','slow','wet','fly','star'])if(k[q]>0)k[q]-=dt;
- let[gas,steer,dr]=G.t<0?[0,0,false]:control(k);if(k.spin>0){gas=0;steer=0;dr=false}
+ let[gas,steer]=G.t<0?[0,0]:control(k);if(k.spin>0){gas=0;steer=0}
  const mine0=k.me&&!k.done,off=Math.abs(k.lat)>HALF+1.2;let max=k.max,acc=k.acc;tricksFor(k,dt);
  if(!k.me||k.done){const gap=(G.me.prog-k.prog)*SEG;max=(44.6+k.c.sp*.25)*k.skill*LEVELS[level][1]*(1+clamp(gap/900,-.07,.07));if(k.done)max=30;
   k.laneT-=dt;if(k.laneT<0){k.laneT=1.5+Math.random()*3;k.lane=(Math.random()*2-1)*7}
@@ -745,13 +745,9 @@ function moveKart(k,dt,rank){
  else if(gas<0)k.v=Math.max(-11,k.v-(k.v>0?46:18)*dt);else k.v-=Math.sign(k.v)*Math.min(Math.abs(k.v),13*dt);
  // ハンドル：押した瞬間に start まで切れ、押し続けるとゆっくり大きくなる。離すとすぐ戻る
  const mine=k.me&&!k.done;if(mine){const r=(!steer||steer*k.st<0?HANDLE.back:HANDLE.press)*dt;const go=Math.min(Math.abs(steer),HANDLE.start);if(steer&&k.st*Math.sign(steer)<go)k.st=Math.sign(steer)*go;else k.st+=clamp(steer-k.st,-r,r)}else k.st+=(steer-k.st)*Math.min(1,dt*10);
- // ドリフト：始めた方向に回り続け、ためた時間で加速が決まる
- if(dr&&!k.d&&Math.abs(steer)>.3&&k.v>21){k.d=Math.sign(steer);k.ch=0;k.hop=.26;if(k.me)tone(300,.1,'square',.06,420)}
- if(k.d&&(!dr||k.v<15)){if(k.ch>.75&&k.v>=15){k.boost=Math.max(k.boost,k.ch>1.7?1.25:.65);if(k.me)tone(260,.35,'sawtooth',.12,800)}k.d=0;k.ch=0}
- const want=k.d?(k.d*1.05+k.st*.8)*(mine?HANDLE.drift:1.55):k.st*k.han*(mine?HANDLE.min+HANDLE.more*Math.abs(k.st):1);k.tr=mine?k.tr+(want-k.tr)*Math.min(1,dt*HANDLE.quick):want;const turn=k.tr;
+ const want=k.st*k.han*(mine?HANDLE.min+HANDLE.more*Math.abs(k.st):1);k.tr=mine?k.tr+(want-k.tr)*Math.min(1,dt*HANDLE.quick):want;const turn=k.tr;
  // コースにそって少しだけ手伝う（つよさ「つよい」では 少なめ）
- if(mine&&!k.d&&k.spin<=0&&k.v>8){const road=at(k.f).h,e=wrapA(road-k.h);if(Math.abs(e)<.9){const out=-e*Math.sign(k.lat);if(out>-.12)k.h-=Math.sign(k.lat)*smooth(5,10.5,Math.abs(k.lat))*HANDLE.edge[level]*dt;k.h+=wrapA(at(k.f+k.v*dt/SEG).h-road)*HANDLE.curve[level];if(!steer)k.h+=wrapA(at(k.f+11/SEG).h-k.h)*HANDLE.center[level]*dt}}
- if(k.d){const c0=k.ch;k.ch+=dt*(k.st*k.d>.2?1.15:.7);if(k.me&&((c0<.75&&k.ch>=.75)||(c0<1.7&&k.ch>=1.7)))tone(k.ch>1?1200:850,.1,'square',.07)}
+ if(mine&&k.spin<=0&&k.v>8){const road=at(k.f).h,e=wrapA(road-k.h);if(Math.abs(e)<.9){const out=-e*Math.sign(k.lat);if(out>-.12)k.h-=Math.sign(k.lat)*smooth(5,10.5,Math.abs(k.lat))*HANDLE.edge[level]*dt;k.h+=wrapA(at(k.f+k.v*dt/SEG).h-road)*HANDLE.curve[level];if(!steer)k.h+=wrapA(at(k.f+11/SEG).h-k.h)*HANDLE.center[level]*dt}}
  k.h+=turn*clamp(k.v/14,-1,1)*dt;
  // こおりの上では、進む向きが車の向きに おくれてついてくる
  if(k.ice&&k.fly<=0)k.vh+=wrapA(k.h-k.vh)*Math.min(1,dt*4.5);else k.vh+=wrapA(k.h-k.vh)*Math.min(1,dt*25);
@@ -804,7 +800,7 @@ function setPause(on){if(on&&G.mode==='race'){G.mode='pause';if(engG)engG.gain.v
 /* ---------- 描画 ---------- */
 let camP=null,slotKey=null,nameNow='',hudT=0,time=0;
 function pose(k,dt){const m=k.m,p=at(k.f);if(k.hop>0)k.hop-=dt;const hop=k.fly>0||k.up>0?lift(k):k.hop>0?Math.sin(k.hop/.26*Math.PI)*.75:0,slope=p.sl*Math.cos(wrapA(p.h-k.h));
- k.yaw+=((k.d?k.d*.72+k.st*.1:k.st*.32)-k.yaw)*Math.min(1,dt*(k.me?20:10));const h=k.h+k.yaw+(k.spin>0?k.spin/1.1*Math.PI*4:0);
+ k.yaw+=(k.st*.32-k.yaw)*Math.min(1,dt*(k.me?20:10));const h=k.h+k.yaw+(k.spin>0?k.spin/1.1*Math.PI*4:0);
  stand(m,k.x,k.y,k.z,h,hop+Math.abs(Math.sin(time*16+k.ci))*.05*(Math.abs(k.lat)>HALF+1?4:1)*clamp(k.v/20,0,1),k.boost>0||k.wet>0||k.fly>0||tough(k)?0:k.st*.035*clamp(k.v/30,0,1),slope);
  m.g.visible=k.me||Math.hypot(k.x-cam.position.x,k.z-cam.position.z)>7; // 目の前をふさぐ相手はかくす
  if(k.wet>0&&!m.rain){m.rain=cut(rainP,.036);m.rain.position.set(0,6.3,.35);m.b.add(m.rain)}if(m.rain)m.rain.visible=k.wet>0&&!tough(k);
@@ -818,11 +814,10 @@ function pose(k,dt){const m=k.m,p=at(k.f);if(k.hop>0)k.hop-=dt;const hop=k.fly>0
  m.bub.visible=k.shield>0&&(k.shield>1.5||Math.sin(time*25)>0);
  const bx=k.x-Math.sin(k.h+k.yaw)*2.1,bz=k.z-Math.cos(k.h+k.yaw)*2.1;
  if(k.boost>0&&Math.random()<.8)puff(bx,k.y+.9,bz,Math.random()<.5?'#ff7a1f':'#ffe14a',.32,1.5,.28);
- if(k.d)for(const s of[1,-1])puff(bx+Math.cos(k.h)*s*1.2,k.y+.3,bz-Math.sin(k.h)*s*1.2,k.ch>1.7?'#ff5a2e':k.ch>.75?'#3fc4ff':'#fff',k.ch>.75?.26:.2,3,.25);
- else if(Math.abs(k.lat)>HALF+1.2&&k.v>12&&Math.random()<.4)puff(bx,k.y+.4,bz,'#f0d494',.45,2,.45)}
+ if(Math.abs(k.lat)>HALF+1.2&&k.v>12&&Math.random()<.4)puff(bx,k.y+.4,bz,'#f0d494',.45,2,.45)}
 const V=new T.Vector3();
 let camA=0,camY=0,camS=0;
-function chase(dt){const k=G.me,ky=k.y+(calm?0:lift(k)*.45),cel=k.done,to=k.h+(cel?Math.PI*.8:k.d*.12);if(!camP){camP=V;camA=to;camY=ky;camS=0}
+function chase(dt){const k=G.me,ky=k.y+(calm?0:lift(k)*.45),cel=k.done,to=k.h+(cel?Math.PI*.8:0);if(!camP){camP=V;camA=to;camY=ky;camS=0}
  const sl=C.steep?(at(k.f-4/SEG).sl+at(k.f+7/SEG).sl)/2*Math.cos(camA-at(k.f).h):0;camS+=(sl-camS)*(1-Math.exp(-dt*7));
  camA+=wrapA(to-camA)*(1-Math.exp(-dt*(cel?2.5:7.5)));camY+=(ky-camY)*(1-Math.exp(-dt*(C.steep?20:9)));
  const D=(cel?9:10.2)+(calm?0:clamp(k.v-44,0,17)*.07),lk=cel?0:7;cam.position.set(k.x-Math.sin(camA)*D,camY+(cel?3.6:5)-camS*D*(camS>0?.55:.9),k.z-Math.cos(camA)*D);
@@ -869,7 +864,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  draw(dt)}
 
 /* ---------- 操作 ---------- */
-const MAP={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'drift',ShiftLeft:'drift',ShiftRight:'drift',KeyE:'item',KeyX:'item'};
+const MAP={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'item',KeyE:'item',KeyX:'item'};
 addEventListener('keydown',e=>{if((e.code==='KeyP'||e.code==='Escape')&&!e.repeat){setPause(G.mode==='race');return}const k=MAP[e.code];if(!k||G.mode!=='race')return;e.preventDefault();if(k==='item'&&!e.repeat)itemTap=true;keys[k]=1});
 addEventListener('keyup',e=>{const k=MAP[e.code];if(k)keys[k]=0});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0});document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true)});
@@ -892,7 +887,7 @@ const start=()=>{if(gpOn)GP={i:0,list:cup,pts:CAST.map(()=>0),end:false};newRace
 // 音は、画面にさわった時から鳴らせる（ブラウザのきまり）
 for(const e of['pointerdown','pointerup','click','keydown'])addEventListener(e,()=>{if(!ac||ac.state!=='running')audio()},true);
 // ブラウザに残った古いページを開いていたら、新しいページに自動で入れかえる（直したら VER と version.txt を同じ番号に上げる）
-// ボタンの操作音：go=すすむ back=もどる pick=えらぶ tap=レース中のボタン
+// ボタンの操作音：go=すすむ back=もどる pick=えらぶ tap=アイテムのボタン
 const BLIPS={go:[[523,.09],[784,.09],[1047,.2]],back:[[659,.08],[440,.13]],pick:[[880,.06],[1175,.1]],tap:[[620,.06]]};
 function blip(n){if(!ac)return;const t=ac.currentTime;BLIPS[n].forEach(([h,d],i)=>{tone(h,d,'square',.07,h,t+i*.055);tone(h,d*1.4,'triangle',.2,h,t+i*.055)})}
 // 押した瞬間に、ほかの処理より先に鳴らす。キーボードで押したときと、まだ音が止められていたときは click で鳴らす
@@ -900,7 +895,7 @@ function blip(n){if(!ac)return;const t=ac.currentTime;BLIPS[n].forEach(([h,d],i)
  const play=b=>blip(b.classList.contains('go')||b.classList.contains('mode')?'go':b.classList.contains('sub')||b.id==='pause'?'back':'pick');
  addEventListener('pointerdown',e=>{done=null;const b=kind(e);if(b&&!e.button&&ac?.state==='running'){play(b);done=b}},true);
  addEventListener('click',e=>{const b=kind(e);if(b&&(b!==done||!e.detail))play(b);done=null},true)}
-const VER='22';
+const VER='23';
 if(location.hostname.endsWith('github.io'))(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v)||+v<=+VER||sessionStorage.getItem('ver')===v)return;sessionStorage.setItem('ver',v);await fetch(location.href,{cache:'reload'});if(G.mode==='menu')location.reload()}catch{}})();
 // 開いたらすぐ鳴らしてみる。ブラウザに止められたら、タイトル画面を1回おしてもらう
 {const T=$('title'),shut=()=>{if(T.hidden)return;audio();blip('go');T.hidden=true;focusStep()};T.onclick=shut;
@@ -912,7 +907,7 @@ $('next1').onclick=()=>goStep(2);document.querySelectorAll('[data-go]').forEach(
 $('start').onclick=begin;$('oagain').onclick=()=>G.mode==='pause'?setPause(false):begin();$('omenu').onclick=()=>toMenu();
 $('pause').onclick=()=>setPause(true);const mt=()=>$('mute').textContent=muted?'おと オフ':'おと オン';mt();
 $('mute').onclick=()=>{muted=!muted;store.set('mute',muted);if(master)master.gain.value=muted?0:.5;mt();blip('pick');$('mute').blur()};
-const touchHelp=()=>{document.body.classList.toggle('touch',isTouch);if(isTouch)$('help').textContent='アクセルは じどうだよ。がめんの どこでも ゆびを おいて、よこに すべらせると まがるよ。ドリフトを ながおしして はなすと かそく！'};touchHelp();
+const touchHelp=()=>{document.body.classList.toggle('touch',isTouch);if(isTouch)$('help').textContent='アクセルは じどうだよ。がめんの どこでも ゆびを おいて、よこに すべらせると まがるよ。アイテムは みぎしたの ボタン！'};touchHelp();
 addEventListener('resize',resize);resize();setCourse(course);toMenu();$('load').hidden=true;requestAnimationFrame(loop);
 window.kart={get ac(){return ac},SONGS,get tune(){return[tune,beat]},ART,CAST,at,HANDLE,ren,scene,cam,G,get P(){return P},get SEG(){return SEG},get LEN(){return LEN},COURSES,ITEMS,get GP(){return GP},setCourse,give,keys,step,draw,hud,control,use}; // 動作確認用
 }
