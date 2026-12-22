@@ -49,7 +49,7 @@ button:focus-visible{outline:3px solid #1f5fc4;outline-offset:2px}
 #courses.gp canvas{width:104px;height:80px}
 #courses button{position:relative}
 #courses b:not(:empty){position:absolute;left:-4px;top:-8px;width:26px;height:26px;line-height:22px;border:2px solid var(--ink);border-radius:50%;background:var(--sun)}
-#courses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding-top:6px}
+#courses{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding-top:6px}
 #courses button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px 4px 6px;font-size:15px;line-height:1.15;white-space:normal;word-break:keep-all}
 #courses canvas{width:52px;height:40px;flex:none}
 #courses button[aria-pressed=true]{background:#a9dcff;transform:rotate(-1deg)}
@@ -103,7 +103,7 @@ body.touch #place{bottom:108px;font-size:56px}
 .sub{padding:8px 16px}
 #load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#ffdb57;padding:20px}
 @media(max-width:640px){#s0{grid-template-columns:1fr;gap:10px}.mode{padding:10px 14px}.mode b{font-size:22px}#courses{gap:7px 6px;grid-template-columns:repeat(3,minmax(0,1fr))}#courses button{font-size:14px;padding:2px 2px 4px}#courses canvas{width:46px;height:35px}#courses.gp button{font-size:14px}#courses.gp canvas{width:72px;height:55px}#iname small{font-size:12px}#cast{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#cast canvas{height:46px}.go{flex:1}#slot{left:16px;top:78px;margin:0;width:72px;height:72px}#iname{left:16px;top:153px;text-align:left;font-size:14px}#map{width:100px;height:100px}#menu header{margin:12px 112px 0 12px;padding:6px 10px;gap:8px}#menu h1{font-size:18px}#menu header p{font-size:14px;margin-top:2px}}
-@media(max-height:480px){#courses canvas{width:36px;height:28px}.keys{display:none}.panel{max-height:74%}#cast canvas{height:38px}#cast{grid-template-columns:repeat(8,minmax(0,1fr))}#face{display:none}}
+@media(max-height:480px){#courses button{flex-direction:row;gap:5px;min-height:40px;padding:2px 4px;font-size:14px}#courses canvas{width:36px;height:28px}#tip{margin-top:5px}.panel{padding-top:7px;padding-bottom:8px}.keys{display:none}.panel{max-height:74%}#cast canvas{height:38px}#cast{grid-template-columns:repeat(8,minmax(0,1fr))}#face{display:none}}
 </style>
 </head>
 <body>
@@ -268,6 +268,10 @@ const ART=(()=>{
  flame:[-32,-70,64,80,()=>{const q=(boil-1)*3;ink('#ff6a2a',()=>{c.moveTo(-20,2);c.quadraticCurveTo(-30,-24,-13,-38);c.lineTo(-8,-26);c.quadraticCurveTo(-6,-50,4+q,-64);c.quadraticCurveTo(8,-42,16,-36);c.quadraticCurveTo(28,-16,18,2)});oval(0,-10,10,13,'#ffd21f',0,0)}],
  lrock:[-42,-64,84,74,()=>{ink('#6b5f6b',()=>{c.moveTo(-32,4);c.lineTo(-28,-26);c.lineTo(-10,-52);c.lineTo(10,-46);c.lineTo(28,-24);c.lineTo(33,4);c.lineTo(0,7)});line('#ff8a2a',4,-9,-46,-3,-26);line('#ff8a2a',4,-3,-26,-13,-6);line('#ff8a2a',4,-3,-26,12,-12)}],
  planet:[-76,-116,152,124,()=>{curve('#ffe14a',8,-66,-66,-40,-88,0,-88);oval(0,-54,42,42,'#ff9d6b');for(const[y,w]of[[-72,32],[-54,38],[-36,32]])curve('#ffd0a8',6,-w,y,0,y+7,w,y);curve('#ffe14a',9,-66,-66,-30,-22,66,-46);curve(OUT,2.4,-66,-71,-30,-28,66,-52)}],
+  goat:[-44,-78,92,86,()=>{for(const x of[-22,-12,12,21])line(OUT,5,x,-22,x,0);oval(0,-32,30,17,'#fffdf6');ink('#fffdf6',()=>{c.moveTo(-34,-36);c.lineTo(-42,-46);c.lineTo(-29,-43)});oval(29,-50,13,11,'#fffdf6');curve('#b5915a',5,26,-60,18,-74,8,-70);curve('#b5915a',5,33,-60,28,-76,18,-76);el(32,-52,2.2,2.8,OUT);el(40,-47,1.8,1.4,'#ff8fb5');pg('#e6dcc4',29,-41,37,-41,33,-30)}],
+  balloon:[-46,-166,92,174,()=>{line(OUT,2,0,-52,0,2);line(OUT,2,-14,-86,-9,-66);line(OUT,2,14,-86,9,-66);bx('#c98f5a',-11,-68,22,17);oval(0,-120,38,40,'#f0432f');ink('#ffd21f',()=>{c.moveTo(-15,-157);c.quadraticCurveTo(-26,-120,-11,-82);c.lineTo(11,-82);c.quadraticCurveTo(26,-120,15,-157)},2.4);ink('#49a8f5',()=>{c.moveTo(-4,-160);c.quadraticCurveTo(-9,-120,-4,-80);c.lineTo(4,-80);c.quadraticCurveTo(9,-120,4,-160)},2.2)}],
+  tent:[-62,-104,124,112,()=>{pg('#fffdf6',-46,2,-46,-44,46,-44,46,2);for(const x of[-46,-14,18])pg('#f0432f',x,2,x,-44,x+14,-44,x+14,2);pg('#3b3540',-9,2,0,-32,9,2);pg('#ffd21f',-56,-42,0,-84,56,-42);pg('#f0432f',-20,-43,0,-84,20,-43);line(OUT,3,0,-84,0,-100);pg('#49a8f5',0,-101,18,-95,0,-88)}],
+  wheel:[-122,-240,244,250,()=>{line('#a8642f',9,-62,4,0,-122);line('#a8642f',9,62,4,0,-122);const R=94,a0=.2;for(const r of[R,R-13])ink(null,()=>{for(let i=0;i<=32;i++){const a=i/32*TAU,x=Math.cos(a)*r,y=-122+Math.sin(a)*r;i?c.lineTo(x,y):c.moveTo(x,y)}},r===R?6:3,r===R?'#f0432f':OUT,2,false);for(let i=0;i<10;i++){const a=a0+i/10*TAU;line('#49a8f5',3,0,-122,Math.cos(a)*R,-122+Math.sin(a)*R)}oval(0,-122,12,12,'#ffd21f');for(let i=0;i<10;i++){const a=a0+i/10*TAU,x=Math.cos(a)*R,y=-122+Math.sin(a)*R;oval(x,y+7,12,11,['#ffd21f','#ff7fb0','#57c23c','#49a8f5','#ff9d1c'][i%5]);bx('#fffdf6',x-7,y+1,14,7)}}],
  rocket:[-38,-116,76,126,()=>{const q=(boil-1)*3;ink('#ff9d1c',()=>{c.moveTo(-9,-14);c.lineTo(q,6);c.lineTo(9,-14)});for(const q of[-1,1])pg('#f0432f',q*13,-46,q*28,-16,q*12,-18);ink('#fffdf6',()=>{c.moveTo(-15,-14);c.quadraticCurveTo(-22,-68,0,-108);c.quadraticCurveTo(22,-68,15,-14)});ink('#f0432f',()=>{c.moveTo(-13,-80);c.quadraticCurveTo(-8,-98,0,-108);c.quadraticCurveTo(8,-98,13,-80)});oval(0,-56,8.5,8.5,'#49a8f5')}],
  crystal:[-36,-84,72,94,()=>{pg('#8fe0ff',-26,3,-30,-28,-20,-44,-8,-28,-6,3);pg('#b48be0',6,3,8,-32,20,-46,29,-28,26,3);pg('#ff9dd6',-13,4,-14,-54,0,-76,14,-54,13,4);line('#fffdf6',3,-5,-50,-5,-14)}],
  ufo:[-60,-92,120,100,()=>{oval(0,-60,22,20,'#bfeeff');oval(0,-56,11,11,'#6fd957');for(const q of[-1,1])el(q*4,-58,2.4,3,OUT);oval(0,-42,48,13,'#a3b3c5');for(const[x,k]of[[-28,'#f0432f'],[0,'#ffd21f'],[28,'#49a8f5']])oval(x,-40,5,4.4,k,0,2);for(const x of[-20,0,20])line('#ffe14a',3,x*.8,-26,x*1.3,-6)}],
@@ -421,7 +425,7 @@ const COURSES=[
   pads:[[150,4],[338,-4],[520,0],[700,-4],[790,4]],hill:7,road:['#f7d98b','#d9ad5a','#c2933f','#3b3540'],curb:['#57c23c','#23752c'],soil:['#dba766','#a87842'],bank:'#4fb53c',land:['#d9a860','#6fcf4a','#3fae49'],sea:['#5bb8f0','#ffffff'],sky:'#7cc8f7',paper:'#fffdf6',
   plants:[['papyrus',.055],['papyrus',.05],['acacia',.075],['palm',.075],['tree',.1],['tree',.12],['tuft',.07],['flower',.075],['tuft',.07],['stump',.06],['rock',.06],['ants',.07],['giraffe',.075],['elephant',.075]],
   shore:'papyrus',water:['lotus','hippo'],side:['tuft','flower','turtle','tuft','frog','flower'],big:'bigTree',far:['kili','egypt','eiffel','taj','fuji'],orb:'sun',puff:'cloud'},
- {n:'ゆうやけ さばく',tip:'ジャンプだいで オアシスの かわを とびこえる',ramps:2,key:-2,pts:[[-100,0,-208],[30,0,-212],[180,2,-200],[262,5,-115],[250,9,5],[180,12,85],[212,9,165],[150,4,235],[20,1,240],[-60,3,170],[-30,6,70],[-110,8,-10],[-215,5,25],[-275,2,-55],[-240,0,-160]],
+ {n:'ゆうやけ さばく',tip:'さきゅうの なみを こえて、ジャンプだいで かわを とびこえる',steep:1,ramps:2,key:-2,pts:[[-100,0,-208],[30,2,-212],[110,16,-210],[180,4,-200],[262,20,-115],[250,6,5],[180,22,85],[212,6,165],[150,18,235],[20,2,240],[-60,16,170],[-30,6,70],[-110,24,-10],[-215,6,25],[-275,14,-55],[-240,0,-160]],
   hill:9,road:['#dd8f62','#b0643c','#9c5633','#3b3540'],curb:['#ffd94a','#c9482f'],soil:['#f0cf8a','#c79b52'],bank:'#e5b85e',land:['#e0b468','#f5d583','#e8b557'],sea:['#36b6c4','#ffffff'],sky:'#ff9d5c',paper:'#fff1d6',
   plants:[['cactus',.075],['cactus',.09],['cactus',.065],['rock',.07],['ants',.08],['ants',.06],['palm',.07],['camel',.08],['camel',.08],['tuft',.06],['flower',.07]],
   shore:'palm',water:['lotus','croc'],side:['tuft','cactus','turtle','flower','rock','tuft'],big:'bigTree',far:['egypt','kili','egypt','taj','egypt'],orb:'sun',puff:'cloud'},
@@ -429,7 +433,7 @@ const COURSES=[
   hill:7,m:.1,mix:'#7f8fd0',road:['#7884c4','#a3aee6','#56619f','#ffe58a'],curb:['#e8b93f','#8a4a1f'],soil:['#5a5596','#8782c4'],bank:'#2f7565',land:['#5a5890','#3b8a70','#286152'],sea:['#2b4c9a','#a9c4ff'],sky:'#24316b',paper:'#46549a',
   plants:[['lamp',.075],['lamp',.075],['papyrus',.055],['tree',.11],['tree',.12],['acacia',.075],['flower',.075],['tuft',.07],['stump',.06],['giraffe',.075],['panda',.075],['rock',.06]],
   shore:'papyrus',water:['lotus','toro'],side:['lamp','flower','frog','tuft','lamp','turtle'],big:'bigTree',far:['fuji','eiffel','taj','kili','egypt'],orb:'moon',puff:'star',air:['#fff27a',.5,1]},
- {n:'ゆきの おやま',tip:'すべる こおりと ジャンプだいが ある',ramps:1,ice:3,key:2,pts:[[60,0,215],[-60,0,218],[-180,3,205],[-250,9,130],[-210,16,50],[-110,20,60],[-40,22,0],[-90,24,-80],[-200,20,-100],[-240,15,-180],[-140,10,-235],[-10,12,-205],[60,16,-130],[150,13,-170],[245,8,-145],[262,5,-40],[180,6,-4],[130,5,42],[142,3,102],[205,2,124],[252,1,163],[226,0,210],[150,0,217]],
+ {n:'ゆきの おやま',tip:'たかい おやまに のぼって、こおりの さかを いっきに おりる',steep:1,ramps:1,ice:3,key:2,pts:[[60,0,215],[-60,0,218],[-180,11,205],[-250,27,130],[-210,41,50],[-110,51,60],[-40,59,0],[-90,68,-80],[-200,73,-100],[-240,76,-180],[-140,59,-235],[-10,30,-205],[60,38,-130],[150,41,-170],[245,19,-145],[262,11,-40],[180,22,-4],[130,11,42],[142,5,102],[205,11,124],[252,4,163],[226,0,210],[150,0,217]],
   hill:13,road:['#b9cce4','#8ba6c9','#7d99bf','#3b3540'],curb:['#f0705f','#ffffff'],soil:['#e9f1fa','#b3c7de'],bank:'#dce8f5',land:['#bcd0e6','#f3f8ff','#d3e2f3'],sea:['#7fcdec','#ffffff'],sky:'#86b4ea',paper:'#f7fbff',
   plants:[['fir',.09],['fir',.11],['fir',.08],['fir',.1],['snowman',.075],['rock',.07],['stump',.06],['peng',.08]],
   shore:'fir',water:['floe','floe'],side:['peng','snowman','fir','peng','rock','fir'],big:'fir',far:['fuji','kili','fuji','kili','eiffel'],orb:'sun',puff:'cloud',air:['#ffffff',.42,-1]},
@@ -449,14 +453,22 @@ const COURSES=[
   hill:9,m:.3,mix:'#cfeeff',road:['#e8d9a8','#bfa66a','#a98f52','#1f4a6b'],curb:['#ff8a7a','#ffffff'],soil:['#8fc7cf','#5c9aa8'],bank:'#5fb0b8',land:['#7fbcc6','#9fd6c8','#6cb8b4'],sea:['#1f6fae','#8fd0ff'],sky:'#1f78c2',paper:'#7cc9e8',
   plants:[['weed',.085],['weed',.1],['coral',.085],['coral',.1],['fish',.085],['fish',.07],['kurage',.085],['turtle',.09],['rock',.07]],
   shore:'weed',water:['kurage','hippo'],wr:24,side:['coral','weed','fish','turtle','coral','fish'],big:'coral',bigS:.3,far:['fuji','taj','egypt','eiffel','kili'],orb:'sun',puff:'cloud',air:['#ffffff',.45,1]},
- {n:'かざんの しま',tip:'ようがんの かわを 3かい とびこえる',ramps:3,key:-9,pts:[[80,0,-210],[-40,0,-215],[-160,2,-210],[-250,5,-160],[-240,9,-70],[-150,12,-60],[-60,14,-110],[30,16,-110],[80,18,-40],[20,20,30],[-90,20,30],[-200,17,40],[-255,13,120],[-190,10,200],[-90,8,190],[0,6,120],[90,5,90],[130,4,170],[200,3,230],[265,2,160],[230,2,60],[190,1,-20],[250,0,-90],[235,0,-175],[160,0,-212]],
+ {n:'かざんの しま',tip:'かざんの てっぺんまで のぼる。ようがんの かわは ジャンプ！',steep:1,ramps:3,key:-9,pts:[[80,0,-210],[-40,3,-215],[-160,18,-210],[-250,36,-160],[-240,49,-70],[-150,44,-60],[-60,57,-110],[30,65,-110],[80,73,-40],[20,68,30],[-90,75,30],[-200,49,40],[-255,29,120],[-190,34,200],[-90,13,190],[0,23,120],[90,13,90],[130,5,170],[200,4,230],[265,16,160],[230,7,60],[190,18,-20],[250,4,-90],[235,0,-175],[160,0,-212]],
   hill:12,m:.2,mix:'#c79a8a',road:['#8f8088','#b3a2a8','#6b5d66','#ffd21f'],curb:['#ff8a2a','#7a2a1a'],soil:['#75585a','#a07f7c'],bank:'#5f464c',land:['#8a4a3a','#86686a','#66505a'],sea:['#ff5a1f','#ffe14a'],sky:'#c2452e',paper:'#ffc79a',
   plants:[['lrock',.085],['lrock',.1],['lrock',.07],['flame',.075],['ants',.085],['rock',.075],['stump',.06],['palm',.07]],
   shore:'lrock',water:['flame','flame'],wr:22,side:['lrock','flame','rock','turtle','lrock','frog'],big:'lrock',bigS:.4,far:['volcano','kili','volcano','volcano','kili'],orb:'sun',puff:'cloud',air:['#ff9d3c',.4,1]},
- {n:'うちゅう さんぽ',tip:'じゅうりょくが よわくて おおジャンプ',ramps:2,g:1.5,key:12,pts:[[-60,0,220],[-180,1,205],[-255,3,120],[-265,5,0],[-240,7,-120],[-150,9,-205],[-20,10,-215],[110,10,-205],[215,9,-150],[255,8,-50],[215,7,30],[130,6,45],[55,6,-5],[30,6,-80],[-50,6,-120],[-135,5,-70],[-130,4,40],[-45,3,110],[50,2,135],[150,1,145],[235,0,180],[215,0,242],[90,0,235]],
+ {n:'うちゅう さんぽ',tip:'おおきな うねりを ふわふわ とびこえる',steep:1,ramps:2,g:1.5,key:12,pts:[[-60,0,220],[-180,2,205],[-255,18,120],[-265,4,0],[-240,24,-120],[-150,8,-205],[-20,28,-215],[110,10,-205],[215,30,-150],[255,12,-50],[215,26,30],[130,10,45],[55,22,-5],[30,8,-80],[-50,20,-120],[-135,6,-70],[-130,18,40],[-45,5,110],[50,16,135],[150,3,145],[235,10,180],[215,0,242],[90,0,235]],
   hill:10,m:.08,mix:'#8a78c8',road:['#8a6fd0','#b8a2f0','#6a52ad','#8fe0ff'],curb:['#ff7fc8','#5a2a8a'],soil:['#4f4688','#7d74b8'],bank:'#5a4a9a',land:['#4a4080','#7a6ab8','#5a4c9c'],sea:['#1c1a4a','#ffe58a'],sky:'#15123c',paper:'#3a2f78',
   plants:[['crystal',.085],['crystal',.1],['crystal',.07],['rocket',.085],['ufo',.085],['rock',.07],['star',.1],['frog',.09]],
-  shore:'crystal',water:['star','ufo'],wr:16,side:['crystal','star','frog','rock','crystal','peng'],big:'rocket',bigS:.3,far:['planet','fuji','planet','eiffel','planet'],orb:'moon',puff:'star',air:['#ffffff',.35,1]}];
+  shore:'crystal',water:['star','ufo'],wr:16,side:['crystal','star','frog','rock','crystal','peng'],big:'rocket',bigS:.3,far:['planet','fuji','planet','eiffel','planet'],orb:'moon',puff:'star',air:['#ffffff',.35,1]},
+ {n:'くもつき やま',tip:'くもの うえまで のぼって、いっきに かけおりる',steep:1,mist:30,peak:['#f6faff',36,56],pts:[[150,0,225],[40,0,228],[-80,5,222],[-180,20,224],[-250,33,205],[-266,34,150],[-205,32,122],[-100,46,135],[0,44,125],[50,54,80],[0,64,38],[-100,56,45],[-200,74,30],[-258,82,-30],[-215,88,-95],[-200,86,-175],[-120,92,-225],[-20,66,-205],[40,48,-140],[110,56,-100],[185,60,-125],[250,38,-125],[272,18,-60],[225,24,-5],[150,32,10],[135,10,80],[190,4,110],[255,12,145],[240,0,205]],
+  hill:9,road:['#e8d2a4','#c4a468','#a98a52','#3b3540'],curb:['#49a8f5','#ffffff'],soil:['#c9aa80','#94744e'],bank:'#8fb85e',land:['#b59a72','#93d162','#5fa65a'],sea:['#6fc3ee','#ffffff'],sky:'#5fb4f5',paper:'#fffdf6',
+  plants:[['fir',.09],['fir',.11],['fir',.08],['rock',.08],['rock',.06],['goat',.08],['goat',.07],['flower',.075],['tuft',.07],['stump',.06]],
+  shore:'fir',water:['lotus','toro'],side:['flower','goat','rock','tuft','fir','flower'],big:'fir',far:['fuji','kili','fuji','kili','fuji'],orb:'sun',puff:'cloud'},
+ {n:'わくわく ゆうえんち',tip:'ジェットコースターみたいな さかが つぎつぎ くる',steep:1,pts:[[-80,0,215],[20,0,222],[110,2,218],[195,20,200],[255,4,135],[250,24,45],[185,5,-5],[105,25,5],[35,7,45],[-40,27,60],[-115,9,30],[-130,24,-45],[-70,8,-95],[20,29,-85],[105,9,-95],[185,27,-110],[240,6,-165],[185,22,-225],[95,5,-205],[5,24,-180],[-85,6,-190],[-175,25,-210],[-250,7,-165],[-225,24,-80],[-255,6,0],[-215,21,75],[-250,4,150],[-180,0,208]],
+  hill:7,road:['#93ddd7','#5fb5b0','#469a95','#3b3540'],curb:['#ffd21f','#f0432f'],soil:['#ffe7a8','#d9b45c'],bank:'#ffab6b',land:['#d9b86a','#a3e272','#66c45c'],sea:['#5bb8f0','#ffffff'],sky:'#ff9fb8',paper:'#fff6d2',
+  plants:[['balloon',.1],['balloon',.12],['balloon',.085],['tent',.1],['tent',.12],['tree',.1],['flower',.08],['lolly',.08],['panda',.08]],
+  shore:'balloon',water:['donut','lotus'],wr:22,side:['flower','cup','panda','flower','tuft','frog'],big:'wheel',bigS:.2,far:['wheel','cake','wheel','fuji','wheel'],orb:'sun',puff:'cloud'}];
 let course=clamp(store.get('course',0)|0,0,COURSES.length-1),C=COURSES[course];
 const N=900, LAPS=3, HALF=10, WALL=17.5;let LEN=1,SEG=1,P=[];
 function trace(){const curve=new T.CatmullRomCurve3(C.pts.map(p=>new T.Vector3(...p)),true,'centripetal');curve.arcLengthDivisions=3000;C.P=[];for(let i=0;i<N;i++){const p=curve.getPointAt(i/N),t=curve.getTangentAt(i/N),m=Math.hypot(t.x,t.z);C.P.push({x:p.x,y:p.y,z:p.z,tx:t.x/m,tz:t.z/m,sl:t.y/m})}
@@ -484,10 +496,13 @@ function roads(){const[ro,tk,ru,ed]=C.road,flat=t=>new T.MeshBasicMaterial({map:
 
 // 湿地の地形。低い所は池になる
 const WATER=-2.6;
+// 坂の大きいコース：道の近くは道の高さにぴったり合わせ、はなれるほど まわりの道の高さをならしていく
+function high(x,z){let a=0,b=0;for(let i=0;i<N;i+=4){const p=P[i],q=(p.x-x)**2+(p.z-z)**2+30,w=1/(q*q*q);a+=p.y*w;b+=w}return a/b}
 function ground(x,z){const[d,j]=near(x,z),hill=.4+C.hill*Math.sin(x*.024+1)*Math.cos(z*.027)+2.5*Math.sin(x*.05+z*.04);
- let h=lerp(P[j].y-1.6,hill,smooth(26,56,d));return[lerp(h,-14,smooth(70,130,d)),d]}
-function land(){const S=880,K=150,g=new T.PlaneGeometry(S,S,K,K);g.rotateX(-Math.PI/2);const p=g.attributes.position,col=[],c=new T.Color(),[mud,g1,g2]=C.land.map(q=>new T.Color(q));
- for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),[h]=ground(x,z);p.setY(i,h);c.copy(g1).lerp(g2,smooth(3,9,h)).lerp(mud,1-smooth(-2.2,-1,h));col.push(c.r,c.g,c.b)}
+ let y=P[j].y,far=56;if(C.steep){const p=P[j];y+=p.sl*clamp((x-p.x)*p.tx+(z-p.z)*p.tz,-SEG*1.5,SEG*1.5);if(d>20)y=lerp(y,high(x,z),smooth(20,34,d));far+=Math.max(0,y)*.7}
+ let h=lerp(y-1.6,hill,smooth(26,far,d));return[lerp(h,-14,smooth(70,130,d)),d]}
+function land(){const S=880,K=150,g=new T.PlaneGeometry(S,S,K,K);g.rotateX(-Math.PI/2);const p=g.attributes.position,col=[],c=new T.Color(),[mud,g1,g2]=C.land.map(q=>new T.Color(q)),top=C.peak&&new T.Color(C.peak[0]);
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),[h]=ground(x,z);p.setY(i,h);c.copy(g1).lerp(g2,smooth(3,9,h)).lerp(mud,1-smooth(-2.2,-1,h));if(top)c.lerp(top,smooth(C.peak[1],C.peak[2],h));col.push(c.r,c.g,c.b)}
  g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.computeVertexNormals();const m=new T.Mesh(g,M('#ffffff',{vertexColors:true},11));world().add(m);
  sea()}
 function sea(){const seaT=C.seaT=tex(480,480,g=>{fillTile(g,C.sea[0],480,480);g.strokeStyle=C.sea[1];g.lineWidth=5;g.lineCap='round';for(let i=0;i<13;i++){const x=20+(ART.rnd(i,1)+.5)*340,y=30+i*34;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+17,y-15,x+34,y);g.quadraticCurveTo(x+51,y-15,x+68,y);g.stroke()}});seaT.repeat.set(70,70);
@@ -506,12 +521,13 @@ function scenery(){const put={},add=(k,x,y,z,s)=>(put[k]??=[]).push({x,y,z,s}),s
  for(let i=0;i<2600;i++){const x=rnd()*760-380,z=rnd()*760-380,[h,d]=ground(x,z);if(d<27)continue;
   if(h<WATER-.9&&d<115){const u=rnd()<.3,k=C.water[u?1:0],r=u?34:C.wr||(C.water[0]==='floe'?26:9);if(far(k,x,z,r))add(k,x,WATER+.1,z,u?.085:.07);continue}
   if(h<WATER+.5){if(d<115&&h>WATER-.9&&far(C.shore,x,z,C.shore==='papyrus'?7:13))add(C.shore,x,h,z,C.shore==='papyrus'?.055:.075);continue}
-  const[k,s]=land[Math.floor(rnd()*land.length)],big=wild.test(k);if(!far(k,x,z,big?70:k==='tuft'||k==='flower'?7:15))continue;add(k,x,h-.05,z,s*(.85+rnd()*.35));if(s>.055&&!/tuft|flower/.test(k))shade.push({x,y:h+.12,z,s:k==='acacia'||big?3.4:2})}
+  const[k,s]=land[Math.floor(rnd()*land.length)],big=wild.test(k);if(!far(k,x,z,big?70:k==='tuft'||k==='flower'?7:15))continue;add(k,x,h-.05,z,s*(.85+rnd()*.35));if(s>.055&&!C.steep&&!/tuft|flower/.test(k))shade.push({x,y:h+.12,z,s:k==='acacia'||big?3.4:2})}
  // 道のわきの小さな絵
  for(let i=0;i<N;i+=13){const s=i%2?1:-1,p=at(i,s*(WALL+3.4+rnd()*1.6));add(p.y<WATER-2?['weed','coral','fish','weed'][Math.floor(rnd()*4)]:C.side[Math.floor(rnd()*6)],p.x,p.y-.75,p.z,.055)}
  const bt=[at(12,36),at(12,-36)].sort((a,b)=>near(b.x,b.z)[0]-near(a.x,a.z)[0])[0];add(C.big,bt.x,ground(bt.x,bt.z)[0]-.4,bt.z,C.bigS||(C.big==='fir'?.36:.085));
  for(const[k,a,r,s]of[.5,1.6,2.6,3.7,5.1].map((a,i)=>[C.far[i],a,485,C.far[i]==='planet'?1.7:/kili|fuji|volcano|cake/.test(C.far[i])?1.28:.97]))add(k,Math.cos(a)*r,WATER-2,Math.sin(a)*r,s);
- for(const k in put){const q=paper(k,k==='bigTree'?1.4:1.6,!/kili|egypt|eiffel|taj|fuji|volcano|cake|planet/.test(k));many(q.geo,q.mat,put[k])}
+ if(C.mist)for(let i=0;i<700;i++){const x=rnd()*620-310,z=rnd()*620-310,y=C.mist+rnd()*9,[h,d]=ground(x,z);if(d>36&&h<y-3&&far('cloud',x,z,30))add('cloud',x,y,z,.15+rnd()*.12)}
+ for(const k in put){const q=paper(k,k==='bigTree'||k==='wheel'?1.4:1.6,!/kili|egypt|eiffel|taj|fuji|volcano|cake|planet|wheel|cloud/.test(k));many(q.geo,q.mat,put[k])}
  const disc=new T.CircleGeometry(1,14);disc.rotateX(-Math.PI/2);many(disc,new T.MeshBasicMaterial({color:'#5b4a26',transparent:true,opacity:.2,depthWrite:false}),shade);
  const cl=[];for(let i=0;i<16;i++){const a=i/16*6.2832+rnd()*.2,r=640+rnd()*160;cl.push({x:Math.cos(a)*r,y:120+rnd()*170,z:Math.sin(a)*r,s:.9+rnd()*.7})}const c=paper(C.puff,1.8,false);many(c.geo,c.mat,cl);
  const sp=paper(C.orb,2.4,false);many(sp.geo,sp.mat,[{x:560,y:300,z:-480,s:1.7},{x:-700,y:300,z:380,s:1.7}].slice(0,1))}
@@ -528,9 +544,10 @@ const gate=new T.Group();
 const ROWS=[110,290,460,640,840];
 // 仕掛けの場所を、道の曲がりぐあいから さがす（bend:その先でまがる角度のめやす）
 const AHEAD=()=>Math.ceil(80*(C.g||1)/SEG);
-function spots(n,bend,taken){const w=AHEAD(),o=[],all=[];for(let f=40;f<870-w;f+=3){if(ROWS.some(r=>r>f-8&&r<f+w-6))continue;let c=0,wet=false;for(let q=-6;q<w;q+=3){c+=Math.abs(wrapA(at(f+q+3).h-at(f+q).h));wet=wet||P[mod(f+q)].y<WATER+1.5}if(!wet)all.push([Math.abs(c-bend),f])}
+function spots(n,bend,taken){const w=AHEAD(),o=[],all=[];for(let f=40;f<870-w;f+=3){if(ROWS.some(r=>r>f-8&&r<f+w-6))continue;let c=0,wet=false;for(let q=-6;q<w;q+=3){c+=Math.abs(wrapA(at(f+q+3).h-at(f+q).h))+Math.abs(P[mod(f+q)].sl)*(C.steep?.12:0);wet=wet||P[mod(f+q)].y<WATER+1.5}if(!wet)all.push([Math.abs(c-bend),f])}
  all.sort((a,b)=>a[0]-b[0]);for(const[,f]of all){if(o.length>=n)break;if([...o,...taken].every(q=>Math.abs(q-f)>w+18))o.push(f)}return o.sort((a,b)=>a-b)}
-function plan(){C.jump=[];C.icy=[];C.bounce=[];C.jump=spots(C.ramps||0,0,[]);C.icy=spots(C.ice||0,.5,C.jump);C.bounce=spots(C.hops||0,.1,C.jump).flatMap((f,i)=>[[f,i%2?-5:5],[f+5,i%2?4:-4]])}
+function plan(){C.jump=[];C.icy=[];C.bounce=[];C.jump=spots(C.ramps||0,0,[]);C.icy=spots(C.ice||0,.5,C.jump);C.bounce=spots(C.hops||0,.1,C.jump).flatMap((f,i)=>[[f,i%2?-5:5],[f+5,i%2?4:-4]]);
+ C.crest=[];if(C.steep){const w=Math.round(16/SEG);for(let i=30;i<880;i++)if(P[i].sl>0&&P[i+1].sl<=0&&P[mod(i-w)].sl>.09&&P[mod(i+w)].sl<-.09&&!C.jump.some(f=>i>f-14&&i<f+AHEAD()))C.crest.push(i)}}
 // 道の一部だけの帯。y0→y1 へ高さが変わる
 function strip(f0,len,half,y0,y1,mat,u,v){const n=Math.max(2,Math.ceil(len/2)),p=[],uv=[],ix=[];for(let i=0;i<=n;i++){const t=i/n,a=at(f0+len*t/SEG,half),b=at(f0+len*t/SEG,-half),y=lerp(y0,y1,t);p.push(a.x,a.y+y,a.z,b.x,b.y+y,b.z);uv.push(0,len*t/v,half*2/u,len*t/v);if(i<n){const q=i*2;ix.push(q+1,q+3,q,q,q+3,q+2)}}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);world().add(new T.Mesh(g,mat))}
@@ -546,7 +563,7 @@ function tricks(){const flat=(map,o={})=>new T.MeshBasicMaterial({map,...o}),woo
 const ICE=52;
 const marshM=new T.MeshBasicMaterial({alphaTest:.4,map:tex(256,256,g=>{const ring=(r,c,w,o)=>{g.beginPath();for(let i=0;i<=30;i++){const a=i/30*6.2832,q=r+(i%30?ART.rnd(i,r)*7:0);g.lineTo(128+Math.cos(a)*q,128+Math.sin(a)*q)}g.fillStyle=g.createPattern(ART.tileCv(c,.35),'repeat');g.fill();g.strokeStyle=o;g.lineWidth=w;g.stroke()};ring(114,'#ff9dbf',9,OUT);ring(82,'#fffdf6',6,OUT);ring(44,'#ff9dbf',5,OUT)})});marshM.keep=true;
 // まっすぐな所をさがして置く
-function findPads(){return[50,230,380,560,750].map((a,i)=>{let b=a,w=1e9;for(let f=a;f<a+110;f+=5){if(ROWS.some(r=>Math.abs(r-f)<14)||[...C.jump,...C.icy,...C.bounce.map(q=>q[0])].some(r=>f>r-14&&f<r+AHEAD()))continue;let s=0;for(let q=0;q<50;q+=5)s+=Math.abs(wrapA(at(f+(q+5)/SEG).h-at(f+q/SEG).h));if(s<w){w=s;b=f}}return[b,[4,-4,0,-4,4][i]]})}
+function findPads(){return[50,230,380,560,750].map((a,i)=>{let b=a,w=1e9;for(let f=a;f<a+110;f+=5){if(ROWS.some(r=>Math.abs(r-f)<14)||[...C.jump,...C.icy,...C.crest,...C.bounce.map(q=>q[0])].some(r=>f>r-14&&f<r+AHEAD()))continue;let s=0;for(let q=0;q<50;q+=5)s+=Math.abs(wrapA(at(f+(q+5)/SEG).h-at(f+q/SEG).h));if(s<w){w=s;b=f}}return[b,[4,-4,0,-4,4][i]]})}
 const padT=tex(160,160,g=>{fillTile(g,'#ff9d1c',160,160);for(const[w,c]of[[34,OUT],[20,'#ffe14a']]){g.strokeStyle=c;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(24,112);g.lineTo(80,48);g.lineTo(136,112);g.stroke()}});padT.repeat.set(1,2);
 function layPads(){tricks();for(const[f,l]of C.pads??=findPads()){const p=at(f,l),m=new T.Mesh(new T.PlaneGeometry(5,9),new T.MeshBasicMaterial({map:padT})),e=new T.Mesh(new T.PlaneGeometry(5.5,9.5),new T.MeshBasicMaterial({color:OUT})),g=new T.Group();g.rotation.order='YXZ';m.rotation.set(-Math.PI/2,0,Math.PI);e.rotation.copy(m.rotation);e.position.y=-.05;g.rotation.set(-Math.atan(p.sl),p.h,0);g.position.set(p.x,p.y+.16,p.z);g.add(m,e);world().add(g)}}
 // アイテム箱
@@ -592,7 +609,7 @@ function model(c){const g=new T.Group(),b=new T.Mesh(kartGeo,new T.MeshBasicMate
 // カメラから見た角度で絵を選ぶ
 function stand(m,x,y,z,h,hop=0,tilt=0,slope=0){const dx=x-cam.position.x,dz=z-cam.position.z,l=Math.hypot(dx,dz)||1,a=wrapA(Math.atan2(dx,dz)-h),t=Math.abs(a);
  if(t>.12&&t<3)m.flip=a>0?1:-1;let i=0;while(i<5&&t>TURN[i])i++;m.c.tex.offset.set(i/6,(2-boil)/3);
- m.b.position.set(x-dx/l*1.3,y+.16+hop,z-dz/l*1.3);m.b.rotation.set(0,Math.atan2(-dx,-dz),tilt);m.b.scale.x=m.flip;
+ m.b.position.set(x-dx/l*1.3,y+.16+hop-slope*1.3*Math.cos(a),z-dz/l*1.3);m.b.rotation.set(0,Math.atan2(-dx,-dz),tilt);m.b.scale.x=m.flip;
  m.sh.position.set(x,y+.14,z);m.sh.rotation.set(-Math.atan(slope),h,0)}
 
 /* ---------- 粒子 ---------- */
@@ -618,7 +635,9 @@ const SONGS=[
  {st:.09,k:4,w:'square',l:.09,b:'hop',d:'pop',ch:'C Am Dm G C Am F G',mel:'gjgecege lgcgl.g. h9ehl.h. j.j.j... gjgeo.j. l.jgc.e. h.l.o.l. j.n.j...'},
  {st:.112,k:0,w:'triangle',l:.26,b:'clave',d:'steel',ch:'F C G C F C G C',mel:'l..h.hc. g..e.c7. b..e.eh. g...j... l..h.ho. g..j.gc. e.eh.e.b c..c....'},
  {st:.086,k:-1,w:'square',l:.14,b:'oct',d:'rock',ch:'F G Am Am F G C G',mel:'c.cl.j.h e.ej.h.e g.eg.j.l l...j.g. h.hl.o.l j.jn.l.j g.jo.j.g j.e.b.e.'},
- {st:.094,k:1,w:'square',l:.18,b:'oct',d:'space',ch:'C D F C Am D F G',mel:'c.gj.g.c e.il.i.e h.lo.l.h j.g.e.c. l.go.l.g i.l.e.i. h.o.l.h. j.n.e.j.'}];
+ {st:.094,k:1,w:'square',l:.18,b:'oct',d:'space',ch:'C D F C Am D F G',mel:'c.gj.g.c e.il.i.e h.lo.l.h j.g.e.c. l.go.l.g i.l.e.i. h.o.l.h. j.n.e.j.'},
+ {st:.096,k:2,w:'square',l:.17,b:'hop',d:'pop',ch:'C F C G Am F G C',mel:'c.gcg.j. h.l.h.c. c.gcg.j. j.n.l.j. l.jlo.l. h.hlo.l. j.hjn.j. o.j.g.c.'},
+ {st:.084,k:0,w:'square',l:.1,b:'hop',d:'rock',ch:'C C G G C Am D G',mel:'gjojgjo. ljgejgec b.eb7beh j.hje.b. gjojgjo. l.jlo.l. i.eil.i. j.n.j...'}];
 for(const q of SONGS){q.mel=q.mel.replaceAll(' ','');q.r=q.ch.split(' ').map(c=>({C:0,D:-10,E:-8,F:-7,G:-5,A:-3,B:-2})[c[0]]);q.m=q.ch.split(' ').map(c=>c.endsWith('m')?3:4)}
 // 低音：[何きざみめ, 和音の根っこからの高さ]
 const BASSES={oct:[0,2,4,6,8,10,12,14].map((i,n)=>[i,n%2?12:0]),hop:[[0,0],[4,7],[8,0],[12,7],[14,12]],clave:[[0,0],[3,7],[6,12],[8,0],[11,7],[14,12]]};
@@ -705,6 +724,7 @@ function tricksFor(k,dt){if(k.fly>0){k.air=1;return}
   else if(d>=RL&&k.onR){k.onR=0;if(k.v>14){leap(k,clamp(k.v/42,.55,1.25),RH,1.9);if(k.me)tone(280,.5,'triangle',.2,900)}}
   else if(!C.deep&&d>RL+2&&d<RL+2+RIVER&&!tough(k)){k.slow=Math.max(k.slow,.3);if(Math.random()<.4)puff(k.x+Math.random()*3-1.5,k.y+.4,k.z+Math.random()*3-1.5,C.sea[0],.4,5,.4)}}
  C.bounce.forEach(([f,l],i)=>{if(k.v>8&&Math.abs(l-k.lat)<3.5&&Math.abs(wrapF(f-k.f))*SEG<3){leap(k,.75,0,2);C.puffs[i].hit=.5;k.boost=Math.max(k.boost,.35);if(k.me)tone(220,.35,'sine',.3,760)}});
+ for(const f of C.crest)if(k.v>26&&Math.abs(wrapF(f-k.f))*SEG<2.4){leap(k,clamp(k.v/44,.6,1.3)*.72,0,1.7);if(k.me)tone(330,.4,'sine',.2,880)}
  k.ice=C.icy.some(f=>{const d=wrapF(k.f-f)*SEG;return d>0&&d<ICE})&&Math.abs(k.lat)<HALF}
 function control(k){ // 戻り値 [アクセル, ハンドル(左+), ドリフト]
  if(k.me&&!k.done){return[(keys.up||(isTouch&&!keys.down)?1:0)-(keys.down?1:0),clamp((keys.left?1:0)-(keys.right?1:0)+(keys.ax||0),-1,1),!!keys.drift]}
@@ -720,7 +740,7 @@ function moveKart(k,dt,rank){
  if(!k.me||k.done){const gap=(G.me.prog-k.prog)*SEG;max=(44.6+k.c.sp*.25)*k.skill*LEVELS[level][1]*(1+clamp(gap/900,-.07,.07));if(k.done)max=30;
   k.laneT-=dt;if(k.laneT<0){k.laneT=1.5+Math.random()*3;k.lane=(Math.random()*2-1)*7}
   if(k.item&&k.roll<=0&&G.t>0&&!k.done){k.wait-=dt;if(k.wait<0)use(k)}}
- if(off&&k.boost<=0&&k.shield<=0&&k.star<=0&&k.fly<=0)max*=mine0?.68:.52;if(k.slow>0&&!tough(k)&&k.fly<=0)max*=.6;if(C.dip&&wetK(k))max*=.93;if(k.star>0){max+=9;acc=60}if(k.boost>0){max+=17;acc=75}
+ if(off&&k.boost<=0&&k.shield<=0&&k.star<=0&&k.fly<=0)max*=mine0?.68:.52;if(k.slow>0&&!tough(k)&&k.fly<=0)max*=.6;if(C.dip&&wetK(k))max*=.93;if(C.steep){const p=at(k.f),q=p.sl*Math.cos(wrapA(p.h-k.h));max*=1-clamp(q,-.5,.5)*(q>0?.4:.55)}if(k.star>0){max+=9;acc=60}if(k.boost>0){max+=17;acc=75}
  if(gas>0)k.v<max?k.v=Math.min(max,k.v+acc*(1.15-k.v/max*.8)*dt):k.v=Math.max(max,k.v-34*dt);
  else if(gas<0)k.v=Math.max(-11,k.v-(k.v>0?46:18)*dt);else k.v-=Math.sign(k.v)*Math.min(Math.abs(k.v),13*dt);
  // ハンドル：押した瞬間に start まで切れ、押し続けるとゆっくり大きくなる。離すとすぐ戻る
@@ -764,7 +784,7 @@ function step(dt){G.t+=dt;
  if(msgT>0&&(msgT-=dt)<=0)$('msg').textContent=''}
 
 const fmt=t=>`${Math.floor(t/60)}:${(t%60).toFixed(2).padStart(5,'0')}`;
-function finish(){const r=rankAll().indexOf(G.me)+1,bk='best'+(course||''),old=store.get(bk,null);G.newBest=old===null||G.me.done<old;if(G.newBest)store.set(bk,G.me.done);G.best=G.newBest?G.me.done:old;
+function finish(){const r=rankAll().indexOf(G.me)+1,bk='best'+(course||'')+(C.steep&&course<10?'h':''),old=store.get(bk,null);G.newBest=old===null||G.me.done<old;if(G.newBest)store.set(bk,G.me.done);G.best=G.newBest?G.me.done:old;
  say(r===1?'ゆうしょう！':'ゴール！',2.4);[0,4,7,12,7,12].forEach((n,i)=>tone(note(n+7),.25,'square',.11,note(n+7),ac?ac.currentTime+i*.14:0));
  const race=G.me;setTimeout(()=>{if(G.me!==race||G.mode!=='race')return;G.mode='result';$('hud').hidden=$('pause').hidden=$('touch').hidden=true;overlay()},2600)}
 function face(m){const c=ART.still('bird',2.6,m,[-46,-130,92,92]),g=$('face').getContext('2d');g.clearRect(0,0,240,240);g.drawImage(c,0,0,240,240)}
@@ -801,11 +821,12 @@ function pose(k,dt){const m=k.m,p=at(k.f);if(k.hop>0)k.hop-=dt;const hop=k.fly>0
  if(k.d)for(const s of[1,-1])puff(bx+Math.cos(k.h)*s*1.2,k.y+.3,bz-Math.sin(k.h)*s*1.2,k.ch>1.7?'#ff5a2e':k.ch>.75?'#3fc4ff':'#fff',k.ch>.75?.26:.2,3,.25);
  else if(Math.abs(k.lat)>HALF+1.2&&k.v>12&&Math.random()<.4)puff(bx,k.y+.4,bz,'#f0d494',.45,2,.45)}
 const V=new T.Vector3();
-let camA=0,camY=0;
-function chase(dt){const k=G.me,ky=k.y+(calm?0:lift(k)*.45),cel=k.done,to=k.h+(cel?Math.PI*.8:k.d*.12);if(!camP){camP=V;camA=to;camY=ky}
- camA+=wrapA(to-camA)*(1-Math.exp(-dt*(cel?2.5:7.5)));camY+=(ky-camY)*(1-Math.exp(-dt*9));
- const D=(cel?9:10.2)+(calm?0:clamp(k.v-44,0,17)*.07),lk=cel?0:7;cam.position.set(k.x-Math.sin(camA)*D,camY+(cel?3.6:5),k.z-Math.cos(camA)*D);
- cam.lookAt(k.x+Math.sin(camA)*lk,camY+1.7,k.z+Math.cos(camA)*lk);
+let camA=0,camY=0,camS=0;
+function chase(dt){const k=G.me,ky=k.y+(calm?0:lift(k)*.45),cel=k.done,to=k.h+(cel?Math.PI*.8:k.d*.12);if(!camP){camP=V;camA=to;camY=ky;camS=0}
+ const sl=C.steep?(at(k.f-4/SEG).sl+at(k.f+7/SEG).sl)/2*Math.cos(camA-at(k.f).h):0;camS+=(sl-camS)*(1-Math.exp(-dt*7));
+ camA+=wrapA(to-camA)*(1-Math.exp(-dt*(cel?2.5:7.5)));camY+=(ky-camY)*(1-Math.exp(-dt*(C.steep?20:9)));
+ const D=(cel?9:10.2)+(calm?0:clamp(k.v-44,0,17)*.07),lk=cel?0:7;cam.position.set(k.x-Math.sin(camA)*D,camY+(cel?3.6:5)-camS*D*(camS>0?.55:.9),k.z-Math.cos(camA)*D);
+ cam.lookAt(k.x+Math.sin(camA)*lk,camY+1.7+camS*lk,k.z+Math.cos(camA)*lk);
  const w=(cam.aspect<.8?72:56)+(calm?0:clamp(k.v-44,0,17)*.6);cam.fov+=(w-cam.fov)*Math.min(1,dt*5);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
 const mc=$('map').getContext('2d'),mx=x=>130+(x-C.box[0])*C.box[2],mz=z=>130+(z-C.box[1])*C.box[2];
 function hud(){const r=rankAll(),me=G.me,i=r.indexOf(me)+1;$('place').innerHTML=`${i}<small>い</small>`;$('lap').innerHTML=`${clamp(Math.floor(me.prog/N)+1,1,LAPS)} / ${LAPS} しゅう<span>${fmt(Math.max(0,me.done||G.t))}</span>`;
@@ -879,7 +900,7 @@ function blip(n){if(!ac)return;const t=ac.currentTime;BLIPS[n].forEach(([h,d],i)
  const play=b=>blip(b.classList.contains('go')||b.classList.contains('mode')?'go':b.classList.contains('sub')||b.id==='pause'?'back':'pick');
  addEventListener('pointerdown',e=>{done=null;const b=kind(e);if(b&&!e.button&&ac?.state==='running'){play(b);done=b}},true);
  addEventListener('click',e=>{const b=kind(e);if(b&&(b!==done||!e.detail))play(b);done=null},true)}
-const VER='21';
+const VER='22';
 if(location.hostname.endsWith('github.io'))(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v)||+v<=+VER||sessionStorage.getItem('ver')===v)return;sessionStorage.setItem('ver',v);await fetch(location.href,{cache:'reload'});if(G.mode==='menu')location.reload()}catch{}})();
 // 開いたらすぐ鳴らしてみる。ブラウザに止められたら、タイトル画面を1回おしてもらう
 {const T=$('title'),shut=()=>{if(T.hidden)return;audio();blip('go');T.hidden=true;focusStep()};T.onclick=shut;
