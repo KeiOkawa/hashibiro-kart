@@ -162,7 +162,7 @@ body.touch #place{bottom:118px;font-size:56px}
       <div class="row gtop"><span id="pt"></span><div id="tabs" role="group" aria-label="そうびの しゅるい"></div><button class="go" id="spin"></button></div>
       <div id="gear" role="group" aria-label="そうび"></div>
       <p id="gtip" role="status"></p>
-      <div class="row nav"><button class="sub" data-go="0">もどる</button><span id="odds"></span></div>
+      <div class="row nav"><button class="sub" data-go="0">もどる</button><button class="sub" id="try"></button><span id="odds"></span></div>
     </div>
   </div>
 </section>
@@ -462,8 +462,10 @@ const EFF={sp:['さいこうそく',.06],ac:['かそく',.3],ha:['まがりや�
 const COST=100,LVMAX=5,BACK=50,GPPT=[100,70,50,40,30,20,15,10],ODDS=[60,30,10],CAPC=['#49a8f5','#ff7fb0','#ffd21f'];
 for(const id in GEAR)GEAR[id].cv=ART.still(GEAR[id].k||'g_'+id,2);
 const bag=(()=>{const o=store.get('bag',null)||{},own={},on={};for(const id in GEAR){const l=Math.floor(+o.own?.[id]);if(l>0)own[id]=Math.min(LVMAX,l)}for(const[s]of SLOTS){const id=o.on?.[s];if(own[id]&&GEAR[id].s===s)on[s]=id}return{pt:Math.max(0,Math.floor(+o.pt)||0),own,on}})();
-// ?gacha を付けて開くと「おためし」：3000ポイントで始まり、ポイント・そうび・じこベストは保存しない
-const TRY=new URLSearchParams(location.search).has('gacha');if(TRY)bag.pt=3000;
+// おためし：3000ポイントで始まり、ポイント・そうび・じこベストは保存しない。やめると元のポイントとそうびに戻る
+let TRY=false,real='';
+function trial(on){if(on===TRY)return;if(on)real=JSON.stringify(bag);TRY=on;if(on)bag.pt=3000;else Object.assign(bag,JSON.parse(real))}
+if(new URLSearchParams(location.search).has('gacha'))trial(true);
 const keep=()=>{if(!TRY)store.set('bag',bag)};
 const power=(id,l=bag.own[id]||1)=>Object.entries(GEAR[id].e).map(([k,v])=>[k,v*(1+.15*(l-1))]);
 const bonus=()=>{const o={};for(const k in EFF)o[k]=0;for(const[s]of SLOTS)if(bag.on[s])for(const[k,v]of power(bag.on[s]))o[k]=Math.min(EFF[k][1],o[k]+v);return o};
@@ -937,7 +939,7 @@ function preview(){if(show)scene.remove(show.g);show=model(CAST[pick],true);show
 // ガチャと そうびの画面
 let tab=0,tipId=null;
 function shelf(){const can=bag.pt>=COST;$('mxs').textContent=can?`${bag.pt}ポイント。ガチャが まわせるよ！`:`${bag.pt}ポイント。グランプリで ためて まわそう`;if(menuStep!==3)return;
- $('pt').textContent=bag.pt+' ポイント';$('spin').disabled=!can;$('spin').textContent=can?'ガチャを まわす':`あと ${COST-bag.pt}ポイント`;
+ $('pt').textContent=bag.pt+' ポイント';$('try').textContent=TRY?'おためしを やめる':'おためしで まわす';$('spin').disabled=!can;$('spin').textContent=can?'ガチャを まわす':`あと ${COST-bag.pt}ポイント`;
  SLOTS.forEach((q,i)=>$('tab'+i).setAttribute('aria-pressed',i===tab));const s=SLOTS[tab][0];
  for(const b of $('gear').children){const id=b.dataset.id,l=bag.own[id],on=bag.on[s]===id;b.hidden=GEAR[id].s!==s;b.className=l?'':'no';b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=l?GEAR[id].n:'？？？';b.querySelector('small').textContent='★'.repeat(GEAR[id].r)+(l?' レベル'+l:'');b.querySelector('em').hidden=!on}
  const id=tipId&&GEAR[tipId].s===s?tipId:bag.on[s];$('gtip').textContent=!id?'もっている ものを おすと、つけたり はずしたり できるよ':bag.own[id]?GEAR[id].n+'　'+tell(id):'まだ もっていないよ。ガチャで でるかも！'}
@@ -1007,7 +1009,7 @@ CAST.forEach((c,i)=>$('c'+i).onclick=()=>{pick=i;store.set('pick',i);preview()})
 SLOTS.forEach((q,i)=>{const b=document.createElement('button');b.id='tab'+i;b.textContent=q[1];b.onclick=()=>{tab=i;tipId=null;shelf()};$('tabs').append(b)});
 for(const id in GEAR){const b=document.createElement('button');b.dataset.id=id;b.append(GEAR[id].cv,document.createElement('span'),document.createElement('small'),Object.assign(document.createElement('em'),{textContent:'つけてる'}));b.onclick=()=>{tipId=id;if(bag.own[id])wear(id,bag.on[GEAR[id].s]!==id);else shelf()};$('gear').append(b)}
 $('odds').textContent='でやすさ '+ODDS.map((o,i)=>'★'.repeat(i+1)+' '+o+'%').join('　');
-$('mx').onclick=()=>goStep(3);$('ogacha').onclick=()=>toMenu(3);$('spin').onclick=$('pagain').onclick=gacha;$('pclose').onclick=shutPon;$('pwear').onclick=()=>{wear(ponId);shutPon()};
+$('mx').onclick=()=>goStep(3);$('try').onclick=()=>{trial(!TRY);tipId=null;preview()};$('ogacha').onclick=()=>toMenu(3);$('spin').onclick=$('pagain').onclick=gacha;$('pclose').onclick=shutPon;$('pwear').onclick=()=>{wear(ponId);shutPon()};
 addEventListener('keydown',e=>{if(e.code==='Escape'&&!$('pon').hidden&&!$('pbtn').hidden)shutPon()});
 const start=()=>{if(gpOn)GP={i:0,list:cup,pts:CAST.map(()=>0),end:false};newRace()};
 // 音は、画面にさわった時から鳴らせる（ブラウザのきまり）
@@ -1021,7 +1023,7 @@ function blip(n){if(!ac)return;const t=ac.currentTime;BLIPS[n].forEach(([h,d],i)
  const play=b=>blip(b.classList.contains('go')||b.classList.contains('mode')?'go':b.classList.contains('sub')||b.id==='pause'?'back':'pick');
  addEventListener('pointerdown',e=>{done=null;const b=kind(e);if(b&&!e.button&&ac?.state==='running'){play(b);done=b}},true);
  addEventListener('click',e=>{const b=kind(e);if(b&&(b!==done||!e.detail))play(b);done=null},true)}
-const VER='28';
+const VER='29';
 if(location.hostname.endsWith('github.io'))(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v)||+v<=+VER||sessionStorage.getItem('ver')===v)return;sessionStorage.setItem('ver',v);await fetch(location.href,{cache:'reload'});if(G.mode==='menu')location.reload()}catch{}})();
 // 開いたらすぐ鳴らしてみる。ブラウザに止められたら、タイトル画面を1回おしてもらう
 {const T=$('title'),shut=()=>{if(T.hidden)return;audio();blip('go');T.hidden=true;focusStep()};T.onclick=shut;
