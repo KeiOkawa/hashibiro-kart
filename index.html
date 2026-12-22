@@ -882,9 +882,9 @@ const SONGS=[
  {st:.094,k:1,w:'square',l:.18,b:'oct',d:'space',ch:'C D F C Am D F G',mel:'c.gj.g.c e.il.i.e h.lo.l.h j.g.e.c. l.go.l.g i.l.e.i. h.o.l.h. j.n.e.j.'},
  {st:.096,k:2,w:'square',l:.17,b:'hop',d:'pop',ch:'C F C G Am F G C',mel:'c.gcg.j. h.l.h.c. c.gcg.j. j.n.l.j. l.jlo.l. h.hlo.l. j.hjn.j. o.j.g.c.'},
  {st:.084,k:0,w:'square',l:.1,b:'hop',d:'rock',ch:'C C G G C Am D G',mel:'gjojgjo. ljgejgec b.eb7beh j.hje.b. gjojgjo. l.jlo.l. i.eil.i. j.n.j...'},
- // むずかしい コース：ボスせんの曲。短調で16小節、mel は 1文字=16分音符。g:低音の きざみ（x=ならす o=1オクターブ上）
- {boss:1,st:.084,k:0,g:'xxoxxxoxxxoxxoxo',ch:'Am F G Am Am F G E Dm G C F Dm Bdim E E',mel:'l...s...q.o.n.o. o.n.l.h.......o. n...q...o.n.j.n. o.n.l.g.l....... l...s...q.o.n.o. q.o.l.o.h...l.o. n.j.n.q.s.q.n.q. s...n.k.g.k.n.q. t...q.t.s...q... n...q...s.q.o.n. s...o.s.q...o... l...o...q.o.n.l. h.l.q.l.o.l.h.l. n.q.h.q.n.q.t.q. k.n.q.n.s.q.n.k. nknqnqsqkgknqsqn'},
- {boss:1,st:.08,k:0,g:'x.xxx.xxx.xxx.oo',ch:'Dm Dm Bb A Dm C Bb A Gm C F Bb Gm A Dm A',mel:'ehlqlhehlqlhlqtq ehlqlhehq.p.q.l. ehmqmhehmqmhm.q. dglplgdgp.q.s.p. q...l.q.t...s.q. s...o.j.o...q.s. q...m.h.m...o.q. p...l.g.l.p.s.p. m...q...m.l.j.l. o...s...o.m.l.m. l...o...t.s.q.o. q...m...h.j.l.m. jmqmjmqmjmqsqmjm glplglplgplsplgp q.qql.qqt.s.q.l. p.l.g.l.psp.lplg'},
+ // むずかしい コース：16小節、mel は 1文字=16分音符。rush:かろやかに かけぬける曲（sky は ふわっと のびる音とこだま）、ほかは 重い ボスせんの曲。g:低音の きざみ（x=ならす o=1オクターブ上）
+ {boss:1,rush:'sky',st:.078,k:0,ch:'F G Em Am F G C C Dm Em F G F G Am G',mel:'o.....s...q.o... q.....n...j.n... s.....n...q.s... o.....l.......j. l.....o...s.t... v.....t...s.q... s...........o.q. s.....j.......l. q..q..t...s.q... n..n..s...q.n... o..o..v...t.s... q.......t...s.q. s.....t...s.o... q.....s...q.n... o...s...x...v.s. t...s...q...n...'},
+ {boss:1,rush:'ice',st:.076,k:0,ch:'Am F C G Am F G Em F G Em Am F G E E',mel:'l.os..q.o.l.o.q. o.l.h...l.o.q.o. s.os..q.o.j.o.q. n.q.j...n.q.s.q. l.os..x.s.o.s.v. t.s.o...t.s.q.o. q.n.q.t.s.q.n.q. s.......n.q.s.n. o.oo.q.s...q.o.. q.qq.s.t...s.q.. s.ss.q.n...q.s.. o.l.o.s.x...s... t.tt.s.o...s.t.. v.vv.t.q...t.v.. w.s.n.k.n.s.w.s. s.q.n.k.s.q.n.q.'},
  {boss:1,st:.092,k:0,g:'x.xx..x.x.xx.xox',ch:'Cm Cm Ab G Cm Db G Cm Fm Cm Ab G Fm Gbdim G G',mel:'c...j...i.j.f.c. c...j...o.n.j.f. k...o...k.j.f.c. b...e...j.h.e.b. c.f.j.o.r...q.o. p...k.h.d.h.k.p. n...j.e.b.e.j.n. o.j.f.j.c....... k...h.k.o...k... j...f.j.o...j... f.k.o.k.r.o.k.f. e.j.n.j.q.n.j.e. hkokhkokhkokoqok ilolilolilorolil j.n.q.n.t.q.n.j. jnqnjnqntqnqnjeb'}];
 for(const q of SONGS){q.mel=q.mel.replaceAll(' ','');const l=q.ch.split(' ');q.r=l.map(c=>({C:0,D:-10,E:-8,F:-7,G:-5,A:-3,B:q.boss?-1:-2})[c[0]]-(q.boss&&c[1]==='b'?1:0));q.m=l.map(c=>c.endsWith('m')?3:4);q.f=l.map(c=>c.endsWith('dim')?6:7)}
 // 低音：[何きざみめ, 和音の根っこからの高さ]
@@ -922,6 +922,18 @@ function starMusic(){if(tune!=='star')left=beat;swap('star');const st=.072;if(ne
   if(q===0||q===6||q===12)for(const h of[0,HTHIRD[bar],7,12]){const n=note(r+3+h);tone(n,.13,'square',.012,n,t)}                                       // 力強い和音
   if(q%4===0)kick(t,.3);if(q%8===4||fill)snare(t,1.2);if(q%2===0)hat(t,.014);if(i%64===0){tone(6200,.5,'square',.014,2600,t);tone(5100,.45,'square',.012,2100,t)}
   beat++;nextBeat+=st}}
+// かけぬける曲：軽い低音、とぎれない きざみ、よくひびく高い音
+const ARP={sky:[0,7,12,14,19,14,12,7],ice:[12,0,7,12,15,12,7,0]};
+function rushMusic(s){const st=s.st*(G.lastLap?.9:1),air=s.rush==='sky';if(nextBeat<ac.currentTime)nextBeat=ac.currentTime+.03;
+ while(nextBeat<ac.currentTime+.12){const i=beat%256,q=i%16,bar=i>>4,t=nextBeat,r=s.r[bar]+s.k,c=parseInt(s.mel[i],36),fill=bar%8===7&&q>=12;
+  if(c>=0){let e=1;while(e<8&&s.mel[i+e]==='.')e++;const n=note(c+3+s.k),d=st*e;
+   if(air){tone(n,d*1.7+.15,'triangle',.11,n,t);tone(n,d*1.3,'square',.016,n,t);tone(n*1.004,d*1.7+.15,'sine',.05,n*1.004,t);for(const[w,v]of[[3,.04],[6,.018]])tone(n,.3,'sine',v,n,t+st*w)}  // のびる音と こだま
+   else{tone(n,d*.95+.04,'square',.034,n,t);tone(n,d*1.1+.05,'triangle',.09,n,t);tone(n*2,.09,'sine',.03,n*2,t)}}
+  let a=ARP[s.rush][q%8];if(a===15)a=12+s.m[bar];const an=note(r+3+a+(air?12:0));tone(an,air?.22:.09,air?'sine':'triangle',air?.036:.04,an,t);                                   // きらきらした きざみ
+  if(air&&q===0)for(const h of[0,7,12+s.m[bar],14]){const n=note(r+3+h);tone(n,st*22,'triangle',.026,n,t)}                                            // ふわっと広がる和音
+  if(q%4!==0){const n=note(r-(q%4===2?9:21));tone(n,st*.95,'triangle',q%4===2?.15:.1,n,t)}                                                           // うらで はずむ低音
+  if(q%4===0)kick(t,air?.17:.22);if(q%8===4||fill)snare(t,air?.6:.85);if(q%4===2)hat(t,.018);else if(q%2)hat(t,.006);
+  if(i%128===0)tone(6200,.5,'triangle',.02,3800,t);beat++;nextBeat+=st}}
 // ボスせんの曲：重い低音の きざみ、するどい和音、たいこの れんだ
 function bossMusic(s){const st=s.st*(G.lastLap?.88:1);if(nextBeat<ac.currentTime)nextBeat=ac.currentTime+.03;
  while(nextBeat<ac.currentTime+.12){const i=beat%256,q=i%16,bar=i>>4,t=nextBeat,r=s.r[bar]+s.k,c=parseInt(s.mel[i],36),low2=s.g[q],second=bar>=8,fill=bar%8===7&&q>=8;
@@ -932,7 +944,7 @@ function bossMusic(s){const st=s.st*(G.lastLap?.88:1);if(nextBeat<ac.currentTime
   if(q===0||q===3||(bar%4===3&&q>=12))tone(98,.24,'sine',.2,55,t);                                        // ティンパニー
   if(i%128===0){tone(6200,.6,'square',.016,2400,t);tone(4700,.5,'square',.013,1900,t)}                     // シンバル
   beat++;nextBeat+=st}}
-function music(){if(!ac||ac.state!=='running')return;if(G.me?.star>0){starMusic();return}const s=SONGS[course],back=tune==='star';swap('race'+course);if(back)beat=left-left%16;if(s.boss){bossMusic(s);return} // 元の曲は、とぎれた小節から続ける
+function music(){if(!ac||ac.state!=='running')return;if(G.me?.star>0){starMusic();return}const s=SONGS[course],back=tune==='star';swap('race'+course);if(back)beat=left-left%16;if(s.rush){rushMusic(s);return}if(s.boss){bossMusic(s);return} // 元の曲は、とぎれた小節から続ける
  const st=s.st*(G.lastLap?.86:1);if(nextBeat<ac.currentTime)nextBeat=ac.currentTime+.03;
  while(nextBeat<ac.currentTime+.12){const i=beat%128,q=i%16,bar=i>>4,t=nextBeat,r=s.r[bar]+s.k,m=i%2?NaN:parseInt(s.mel[i>>1],36);
   if(m>=0){const n=note(m+3+s.k);if(s.w==='square'){tone(n,s.l,'square',.036,n,t);tone(n,s.l*1.2,'triangle',.08,n,t)}else{tone(n,s.l,'triangle',.13,n,t);tone(n*2,s.l*.5,'sine',.035,n*2,t)}
@@ -1410,7 +1422,7 @@ addEventListener('keydown',e=>{if(G.mode==='menu'&&/^([0-9]|Backspace)$/.test(e.
 $('mv').onclick=()=>{gpOn=false;vcode='';goStep(4);vsShow(0)};$('vmake').onclick=makeRoom;$('vjoin').onclick=()=>{vcode='';vsShow(2,'あいての がめんに でている 4つの すうじを おしてね')};
 $('vback').onclick=()=>{const s=vstage;stopNet();vcode='';if(s)vsShow(0);else goStep(0)};
 addEventListener('pagehide',()=>{if(VS)send({m:'bye'})});
-const VER='44';
+const VER='45';
 if(location.hostname.endsWith('github.io'))(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v)||+v<=+VER||sessionStorage.getItem('ver')===v)return;sessionStorage.setItem('ver',v);await fetch(location.href,{cache:'reload'});if(G.mode==='menu')location.reload()}catch{}})();
 // 開いたらすぐ鳴らしてみる。ブラウザに止められたら、タイトル画面を1回おしてもらう
 {const T=$('title'),shut=()=>{if(T.hidden)return;audio();blip('go');T.hidden=true;focusStep()};T.onclick=shut;
