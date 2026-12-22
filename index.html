@@ -750,7 +750,18 @@ function menuMusic(){if(!ac||ac.state!=='running')return;swap('menu');const st=.
   if(q%8===4||fill){tone(1100,.07,'square',.03,180,t);tone(240,.08,'triangle',.1,120,t)}                 // タン
   if(q%4===2)tone(7000,.04,'square',.016,5000,t);else if(q%2)tone(8000,.015,'square',.007,6000,t);       // チッ
   beat++;nextBeat+=st}}
-function music(){if(!ac||ac.state!=='running')return;const s=SONGS[course];swap('race'+course);const st=s.st*(G.lastLap?.86:1);if(nextBeat<ac.currentTime)nextBeat=ac.currentTime+.03;
+// 「にじの たまご」で むてきの間だけ流れる、力強くて速い曲（1文字=16分音符。書き方は THEME と同じ）
+const HERO=['l.ll.l.jl.o.n.l.','h.hh.h.jl.h.j.l.','j.jj.j.ln.j.l.n.','o.n.l.g.l...lnoq','o.oo.l.ho.n.o.q.','n.nn.j.en.o.q.n.','o.j.g.j.o.q.s.q.','n.n.k.n.s...snkg'].join(''),
+ HROOT=[-3,-7,-5,-3,-7,-5,0,-8],HTHIRD=[3,4,4,3,4,4,4,4];let left=0;
+function starMusic(){if(tune!=='star')left=beat;swap('star');const st=.072;if(nextBeat<ac.currentTime){nextBeat=ac.currentTime+.03}
+ while(nextBeat<ac.currentTime+.12){const i=beat%128,q=i%16,bar=i>>4,t=nextBeat,r=HROOT[bar],m=parseInt(HERO[i],36),fill=i%64>=60;
+  if(m>=0){const n=note(m+3),d=HERO[i+1]==='.'?.15:.085;tone(n,d,'square',.05,n,t);tone(n,d*1.2,'triangle',.085,n,t);tone(n/2,d,'sawtooth',.026,n/2,t)}   // 下の高さも重ねて太くする
+  if(q%4!==1){const n=note(r-(q%8===6?9:21));tone(n,.09,'triangle',.2,n,t);tone(n*2,.06,'sawtooth',.022,n*2,t)}                                         // ダッダダと かけぬける低音
+  if(q===0||q===6||q===12)for(const h of[0,HTHIRD[bar],7,12]){const n=note(r+3+h);tone(n,.13,'square',.012,n,t)}                                       // 力強い和音
+  if(q%4===0)kick(t,.3);if(q%8===4||fill)snare(t,1.2);if(q%2===0)hat(t,.014);if(i%64===0){tone(6200,.5,'square',.014,2600,t);tone(5100,.45,'square',.012,2100,t)}
+  beat++;nextBeat+=st}}
+function music(){if(!ac||ac.state!=='running')return;if(G.me?.star>0){starMusic();return}const s=SONGS[course],back=tune==='star';swap('race'+course);if(back)beat=left-left%16; // 元の曲は、とぎれた小節から続ける
+ const st=s.st*(G.lastLap?.86:1);if(nextBeat<ac.currentTime)nextBeat=ac.currentTime+.03;
  while(nextBeat<ac.currentTime+.12){const i=beat%128,q=i%16,bar=i>>4,t=nextBeat,r=s.r[bar]+s.k,m=i%2?NaN:parseInt(s.mel[i>>1],36);
   if(m>=0){const n=note(m+3+s.k);if(s.w==='square'){tone(n,s.l,'square',.036,n,t);tone(n,s.l*1.2,'triangle',.08,n,t)}else{tone(n,s.l,'triangle',.13,n,t);tone(n*2,s.l*.5,'sine',.035,n*2,t)}
    if(beat%256>=128)tone(n*2,s.l*.7,'triangle',.03,n*2,t)}                                              // 2回めは高い音も重ねる
@@ -793,7 +804,7 @@ function use(k){if(!k.item||k.roll>0||k.spin>0)return;const it=k.item,all=rankAl
  if(it==='coco'){shoot(k,it,i>0&&!all[i-1].done?all[i-1]:null);if(k.me)tone(700,.2,'square',.1,300)}
  if(it==='lung'){const t=all.find(o=>!o.done);shoot(k,it,t&&t!==k?t:null);if(k.me)tone(120,.5,'sawtooth',.14,420)}
  if(it==='feather'){leap(k,1.1,0,2.2);k.boost=Math.max(k.boost,.9);if(k.me)for(const q of[0,1,2])tone(500+q*150,.12,'triangle',.18,900+q*150,ac?ac.currentTime+q*.1:0)}
- if(it==='egg'){k.star=6;k.slow=k.wet=0;if(k.me)[0,4,7,12,16].forEach((n,q)=>tone(note(n+12),.18,'triangle',.16,note(n+12),ac?ac.currentTime+q*.08:0))}
+ if(it==='egg'){k.star=6;k.slow=k.wet=0;if(k.me)[0,4,7,12,16].forEach((n,q)=>tone(note(n+15),.18,'triangle',.16,note(n+15),ac?ac.currentTime+q*.08:0))}
  if(it==='rain'){let hit=0;for(const o of all.slice(0,i))if(!o.done&&!tough(o)){o.slow=o.wet=3.2;hit=hit||o.me}if(k.me||hit)tone(90,.7,'sawtooth',.16,45);if(hit)say('どしゃぶり！',1)}
  if(it==='clatter'){G.fx.push({m:lay(ringM,k.f,k.lat,2,.2),k,t:0});for(const o of G.karts)if(o!==k&&!o.done&&Math.hypot(o.x-k.x,o.z-k.z)<20)hurt(o);
   for(const j of G.jellies)if(Math.abs(wrapF(j.f-k.f))*SEG<20)j.dead=1;for(const q of G.shots)if(q.own!==k&&Math.abs(wrapF(mod(q.prog)-k.f))*SEG<20)q.dead=1;
@@ -1002,7 +1013,7 @@ function blip(n){if(!ac)return;const t=ac.currentTime;BLIPS[n].forEach(([h,d],i)
  const play=b=>blip(b.classList.contains('go')||b.classList.contains('mode')?'go':b.classList.contains('sub')||b.id==='pause'?'back':'pick');
  addEventListener('pointerdown',e=>{done=null;const b=kind(e);if(b&&!e.button&&ac?.state==='running'){play(b);done=b}},true);
  addEventListener('click',e=>{const b=kind(e);if(b&&(b!==done||!e.detail))play(b);done=null},true)}
-const VER='25';
+const VER='26';
 if(location.hostname.endsWith('github.io'))(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v)||+v<=+VER||sessionStorage.getItem('ver')===v)return;sessionStorage.setItem('ver',v);await fetch(location.href,{cache:'reload'});if(G.mode==='menu')location.reload()}catch{}})();
 // 開いたらすぐ鳴らしてみる。ブラウザに止められたら、タイトル画面を1回おしてもらう
 {const T=$('title'),shut=()=>{if(T.hidden)return;audio();blip('go');T.hidden=true;focusStep()};T.onclick=shut;
