@@ -10,7 +10,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<meta name="claude:search" content="子供の落書きのようなハシビロコウがカートに乗り、湿地、砂漠、星空、雪山、桜、ジャングル、お菓子、海の底、火山、宇宙、雲の山、遊園地の12コース。練習と3コースのグランプリがあるレースゲーム。カバ、カメ、カエル、ワニ、ペンギン、パンダ、ゾウの7ひきと競走し、坂やジャンプを越え、アイテムを使って1位をめざす。グランプリでもらえるポイントでガチャを回し、ぼうしやタイヤを付けられる。クレヨン画の景色に、ハスやパピルス、世界の名所が並ぶ。スマホとキーボードに対応。マリオカート風のカートレース。">
+<meta name="claude:search" content="子供の落書きのようなハシビロコウがカートに乗り、湿地、砂漠、星空、雪山、桜、ジャングル、お菓子、海の底、火山、宇宙、雲の山、遊園地の12コース。練習と3コースのグランプリがあるレースゲーム。カバ、カメ、カピバラ、メンダコ、ペンギン、コツメカワウソ、ゾウの7ひきと競走し、坂やジャンプを越え、アイテムを使って1位をめざす。グランプリでもらえるポイントでガチャを回し、ぼうしやタイヤを付けられる。クレヨン画の景色に、ハスやパピルス、世界の名所が並ぶ。スマホとキーボードに対応。マリオカート風のカートレース。">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hachi+Maru+Pop&family=Yomogi&display=swap">
 <style>
@@ -33,6 +33,7 @@ button:focus-visible{outline:3px solid #1f5fc4;outline-offset:2px}
 #cast{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
 #cast button{padding:2px 0 4px;font-size:15px;line-height:1.1}
 #cast canvas{display:block;width:100%;height:58px;object-fit:contain}
+#cast button.long{font-size:12.5px;line-height:1.05;white-space:normal;word-break:keep-all}#cast .long canvas{height:48px}
 #cast button[aria-pressed=true]{background:#ff9db8;transform:rotate(-2deg)}
 #s0{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:6px 0}
 .mode{white-space:normal;padding:16px 18px;text-align:center}
@@ -128,8 +129,8 @@ body.touch #place{bottom:118px;font-size:56px}
 .card .row{justify-content:center}
 .sub{padding:8px 16px}
 #load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#ffdb57;padding:20px}
-@media(max-width:640px){#s0{grid-template-columns:1fr;gap:10px}.mode{padding:10px 14px}.mode b{font-size:22px}#gear{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 6px;margin-top:4px}#gear button{padding:4px 2px;font-size:14px;line-height:1.12}#gear canvas{height:36px}#gear em{font-size:12px;padding:3px 5px}.gtop{gap:8px}#pt{font-size:19px}#tabs{order:3;width:100%}#tabs button{flex:1}.gtop .go{flex:none;font-size:17px;padding:8px 18px}#courses{gap:7px 6px;grid-template-columns:repeat(3,minmax(0,1fr))}#courses button{font-size:14px;padding:2px 2px 4px}#courses canvas{width:46px;height:35px}#courses.gp button{font-size:14px}#courses.gp canvas{width:72px;height:55px}#iname small{font-size:12px}#cast{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#cast canvas{height:46px}.go{flex:1}#slot{left:16px;top:78px;margin:0;width:72px;height:72px}#iname{left:16px;top:153px;text-align:left;font-size:14px}#map{width:100px;height:100px}#menu header{margin:12px 112px 0 12px;padding:6px 10px;gap:8px}#menu h1{font-size:18px}#menu header p{font-size:14px;margin-top:2px}}
-@media(max-height:480px){#courses button{flex-direction:row;gap:5px;min-height:40px;padding:2px 4px;font-size:14px}#courses canvas{width:36px;height:28px}#tip{margin-top:5px}.panel{padding-top:7px;padding-bottom:8px}.keys{display:none}.panel{max-height:74%}#gear{margin-top:7px;grid-template-columns:repeat(6,minmax(0,1fr))}#gear canvas{height:32px}#gear button{padding:2px;font-size:14px;line-height:1.1}.gbot{display:flex;flex-direction:row-reverse;align-items:center;gap:12px}.gbot #gtip{flex:1;margin:0;font-size:15px;line-height:1.25}.gbot .row{margin:0;flex-wrap:nowrap}#odds{display:none}.gtop{padding:2px 0 4px}.gtop .go{padding:4px 16px;font-size:17px}#tabs{order:0;width:auto}.mode{padding:8px 12px}.mode b{font-size:21px}#cast canvas{height:38px}#cast{grid-template-columns:repeat(8,minmax(0,1fr))}#face{display:none}}
+@media(max-width:640px){#s0{grid-template-columns:1fr;gap:10px}.mode{padding:10px 14px}.mode b{font-size:22px}#gear{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 6px;margin-top:4px}#gear button{padding:4px 2px;font-size:14px;line-height:1.12}#gear canvas{height:36px}#gear em{font-size:12px;padding:3px 5px}.gtop{gap:8px}#pt{font-size:19px}#tabs{order:3;width:100%}#tabs button{flex:1}.gtop .go{flex:none;font-size:17px;padding:8px 18px}#courses{gap:7px 6px;grid-template-columns:repeat(3,minmax(0,1fr))}#courses button{font-size:14px;padding:2px 2px 4px}#courses canvas{width:46px;height:35px}#courses.gp button{font-size:14px}#courses.gp canvas{width:72px;height:55px}#iname small{font-size:12px}#cast{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#cast canvas{height:46px}#cast .long canvas{height:36px}.go{flex:1}#slot{left:16px;top:78px;margin:0;width:72px;height:72px}#iname{left:16px;top:153px;text-align:left;font-size:14px}#map{width:100px;height:100px}#menu header{margin:12px 112px 0 12px;padding:6px 10px;gap:8px}#menu h1{font-size:18px}#menu header p{font-size:14px;margin-top:2px}}
+@media(max-height:480px){#courses button{flex-direction:row;gap:5px;min-height:40px;padding:2px 4px;font-size:14px}#courses canvas{width:36px;height:28px}#tip{margin-top:5px}.panel{padding-top:7px;padding-bottom:8px}.keys{display:none}.panel{max-height:74%}#gear{margin-top:7px;grid-template-columns:repeat(6,minmax(0,1fr))}#gear canvas{height:32px}#gear button{padding:2px;font-size:14px;line-height:1.1}#cast .long canvas{height:28px}.gbot{display:flex;flex-direction:row-reverse;align-items:center;gap:12px}.gbot #gtip{flex:1;margin:0;font-size:15px;line-height:1.25}.gbot .row{margin:0;flex-wrap:nowrap}#odds{display:none}.gtop{padding:2px 0 4px}.gtop .go{padding:4px 16px;font-size:17px}#tabs{order:0;width:auto}.mode{padding:8px 12px}.mode b{font-size:21px}#cast canvas{height:38px}#cast{grid-template-columns:repeat(8,minmax(0,1fr))}#face{display:none}}
 </style>
 </head>
 <body>
@@ -258,6 +259,9 @@ const ART=(()=>{
   for(const x of[-8,6,20,34,47])ink('#357a40',()=>{c.moveTo(x-6,-25+Math.max(0,x-20)*.15);c.lineTo(x,-36+Math.max(0,x-20)*.25);c.lineTo(x+6,-24+Math.max(0,x-20)*.2)},2,K);for(const x of[-60,-52,-44])ink('#ffffff',()=>{c.moveTo(x,-13);c.lineTo(x+3,-5);c.lineTo(x+6,-12)},1.6);for(const x of[-14,32])line(K,7,x,-6,x-5,2);oval(-27,-31,5.5,5.5,'#ffe14a',0,2.2);el(-28,-31,2,3,OUT)}],
  peng:[-20,-40,40,48,()=>{for(const q of[-1,1])oval(q*7,0,7,3.4,'#ff9d1c',0,2);oval(0,-17,14,17,'#3d4a63');oval(0,-13,9,12,'#ffffff',0,0);el(-5,-25,2.2,2.6,'#fff');el(4,-25,2.2,2.6,'#fff');pg('#ff9d1c',-5,-21,4,-21,-1,-16)}],
  panda:[-44,-44,88,52,()=>{oval(8,-15,29,16,'#ffffff');for(const x of[22,34])oval(x,-5,8,7,OUT,0,0);for(const q of[-33,-11])oval(q,-32,6,6,OUT,0,0);oval(-22,-19,16,14,'#ffffff');for(const q of[-28,-16])oval(q,-20,4.6,5.4,OUT,.2,0);el(-22,-13,2.6,2,OUT);line('#3f9a3c',4,-12,-4,6,-16)}],
+ capy:[-58,-62,112,72,()=>{for(const x of[-16,-4,22,34])oval(x,-3,6,8,'#94683f',0,2.6);oval(14,-26,34,22,'#b98550');oval(-15,-53,5,5.5,'#94683f',0,2.4);oval(-2,-53,5,5.5,'#94683f',0,2.4);ink('#b98550',()=>{c.moveTo(4,-48);c.quadraticCurveTo(-14,-56,-28,-46);c.quadraticCurveTo(-50,-44,-50,-32);c.quadraticCurveTo(-50,-18,-34,-18);c.quadraticCurveTo(-10,-14,4,-22)});oval(-45,-33,6,9,'#94683f',0,0);el(-47,-37,2.2,2,OUT);curve(OUT,2.4,-48,-25,-42,-21,-35,-25);line(OUT,3.2,-24,-41,-17,-41)}],
+ mendako:[-46,-60,92,68,()=>{for(const q of[-1,1])oval(q*24,-47,7,10,'#ff9486',q*.5);for(const x of[-28,-14,0,14,28])oval(x,-5,9,8,'#ff9486',0,2.6);ink('#ff9486',()=>{c.moveTo(-38,-8);c.bezierCurveTo(-40,-60,40,-60,38,-8);c.quadraticCurveTo(0,2,-38,-8)});for(const q of[-1,1]){oval(q*15,-24,5.5,7,OUT,0,0);el(q*15-1.5,-27,1.8,2.2,'#ffffff');oval(q*26,-15,5,3.4,'#ff5f74',0,0)}oval(0,-15,5,4,'#ffd3c8',0,2.2)}],
+ otter:[-40,-84,84,92,()=>{curve(OUT,15,14,-8,34,0,36,-22);curve('#8a6244',10,14,-8,34,0,36,-22);oval(0,-25,19,26,'#8a6244');oval(0,-22,12,19,'#f3e0c6',0,0);for(const q of[-1,1]){oval(q*10,0,9,5,'#8a6244',0,2.4);oval(q*22,-70,5.5,5.5,'#8a6244',0,2.4)}oval(0,-62,25,19,'#8a6244');oval(0,-55,17,10,'#f3e0c6',0,0);for(const q of[-1,1]){oval(q*9,-32,6,5,'#8a6244',0,2.4);el(q*11,-66,3,3.6,OUT);line(OUT,1.8,q*12,-56,q*29,-58);line(OUT,1.8,q*12,-53,q*28,-50)}oval(0,-61,5,3.6,OUT,0,0);curve(OUT,2.2,-6,-53,0,-49,6,-53)}],
  elephant:[-60,-104,154,114,()=>{for(const x of[-34,-18,16,30])bx('#93a3b5',x-7,-34,14,38);oval(-4,-58,48,32,'#a3b3c5');oval(48,-70,24,24,'#a3b3c5');oval(34,-70,15,20,'#8a9aad');curve(OUT,17,66,-62,82,-34,70,-8);curve('#a3b3c5',12,66,-62,82,-34,70,-8);el(56,-76,2.8,3.2,OUT);pg('#e0352b',-28,-92,14,-92,18,-60,-32,-60);for(const x of[-24,-8,8])oval(x,-60,3.6,3.6,'#ffd21f',0,0)}],
  // 湿地
  papyrus:[-85,-205,180,222,()=>{const q=(boil-1)*4;for(const[x,h,b]of[[-30,115,-16],[-4,160,-2],[28,125,18]]){curve('#2f9a3c',6,x*.5,8,x*.6,-h*.5,x+b+q,-h);const X=x+b+q;for(let j=0;j<7;j++){const t=-Math.PI*j/6;line(j%2?'#57c23c':'#2f9a3c',3.6,X,-h,X+Math.cos(t)*27,-h+Math.sin(t)*25)}}}],
@@ -331,15 +335,15 @@ const ART=(()=>{
  const on=(ctx,fn)=>{const r=c;c=ctx;c.save();seq=0;fn();c.restore();c=r};
  // ---- カートに乗った動物。向きごとに1まいずつ描く（0=うしろ 90=よこ 180=まえ） ----
  const VIEWS=[0,22,45,90,135,180],U=30,CELL=[-88,-172,176,186];
- // 顔の部品 [形, 色, x, y, z, はば, たかさ, おくゆき]   o=まる b=しかく v=とがり(下) A=とがり(上)
+ // 顔の部品 [形, 色, x, y, z, はば, たかさ, おくゆき]   o=まる w=ひげ b=しかく v=とがり(下) A=とがり(上)
  const two=(k,f,x,...r)=>[[k,f,x,...r],[k,f,-x,...r]];
  const FACE={
   hippo:[['o','#b48be0',0,.1,0,.88,.72,.74],['o','#d3b5f2',0,-.24,.5,.92,.46,.5],...two('o','#b48be0',.6,.74,-.05,.24,.24,.14),...two('o',OUT,.28,.02,.98,.1,.08,.06),...two('o','#ffffff',.34,.44,.6,.21,.22,.12),...two('o',OUT,.33,.42,.74,.09,.11,.05),...two('b','#ffffff',.26,-.6,.92,.2,.26,.12)],
   turtle:[['o','#c6ee72',0,.05,.05,.68,.64,.66],...two('o',OUT,.27,.18,.64,.1,.14,.06),['o',OUT,0,-.18,.68,.2,.05,.06],...two('o','#ff9db8',.44,-.08,.55,.13,.09,.06)],
-  frog:[...two('o','#6fd957',.46,.52,.05,.34,.34,.3),['o','#6fd957',0,0,0,.92,.6,.74],['o','#e4f7b4',0,-.24,.34,.7,.32,.46],...two('o','#ffffff',.46,.56,.36,.24,.24,.14),...two('o',OUT,.45,.55,.5,.11,.13,.05),['o',OUT,0,-.06,.8,.36,.05,.06]],
-  croc:[['o','#4c9b52',0,.05,-.05,.7,.54,.66],['o','#4c9b52',0,-.05,.95,.42,.26,.8],['o','#357a40',0,-.3,.86,.34,.14,.66],...two('o','#ffe14a',.36,.5,.28,.22,.24,.18),...two('o',OUT,.35,.5,.45,.08,.15,.05),...two('o','#23532f',.16,.1,1.6,.09,.07,.08),...[.8,1.15,1.5].flatMap(z=>two('v','#ffffff',.3,-.2,z,.16,.22,.16)),['A','#357a40',0,.62,-.3,.32,.34,.3],['A','#357a40',0,.38,-.62,.32,.34,.3]],
+  capy:[...two('o','#94683f',.48,.62,-.3,.16,.16,.11),['o','#b98550',0,.08,-.12,.74,.64,.68],['o','#c4935e',0,-.1,.6,.62,.5,.76],['o','#8a5f3a',0,.06,1.24,.26,.14,.12],...two('o',OUT,.12,.08,1.36,.055,.05,.05),['o',OUT,0,-.3,1.3,.24,.035,.06],...two('o',OUT,.47,.43,.32,.13,.07,.15)],
+  mendako:[...two('o','#ff9486',.82,.62,-.05,.22,.3,.16),...[0,1,2,3,4,5,6,7,8,9].map(i=>['o','#ff9486',Math.cos((i+.5)/5*Math.PI)*.86,-.52,Math.sin((i+.5)/5*Math.PI)*.74,.3,.25,.3]),['o','#ff9486',0,.06,0,1.08,.7,.92],...two('o',OUT,.46,-.06,.82,.15,.19,.08),...two('o','#ffffff',.42,.02,.93,.055,.065,.04),...two('o','#ff5f74',.78,-.28,.64,.13,.08,.07),['o','#ffd3c8',0,-.26,.94,.15,.12,.08]],
   peng:[['o','#3d4a63',0,.05,0,.76,.74,.72],['o','#ffffff',0,-.06,.3,.58,.52,.5],['o','#ff9d1c',0,-.12,.88,.22,.13,.26],...two('o',OUT,.28,.14,.74,.1,.13,.06)],
-  panda:[...two('o',OUT,.62,.68,-.05,.29,.29,.17),['o','#ffffff',0,.05,0,.88,.78,.76],...two('o',OUT,.35,.12,.64,.22,.28,.14),...two('o','#ffffff',.33,.16,.8,.08,.09,.05),['o',OUT,0,-.14,.8,.14,.1,.07],['o',OUT,0,-.38,.76,.16,.04,.05]],
+  otter:[...two('o','#8a6244',.74,.36,-.08,.17,.17,.12),['o','#8a6244',0,.05,0,.84,.64,.74],['o','#f3e0c6',0,-.24,.42,.66,.34,.42],...two('o',OUT,.36,.16,.66,.1,.13,.06),...two('o','#ffffff',.34,.21,.73,.035,.045,.03),['o',OUT,0,-.03,.86,.17,.11,.08],['o',OUT,0,-.2,.87,.035,.1,.04],...[-.04,.1].flatMap(d=>two('w',OUT,.36,-.2,.72,.5,d,0))],
   elephant:[...two('o','#8a9aad',.98,.1,-.12,.54,.66,.16),['o','#a3b3c5',0,.1,0,.78,.74,.72],...[[-.12,.74,.3],[-.38,.94,.26],[-.62,1.12,.23],[-.76,1.36,.2]].map(([y,z,r])=>['o','#a3b3c5',0,y,z,r,r,r]),...two('o',OUT,.34,.26,.66,.1,.13,.06),...two('v','#ffffff',.38,-.42,.8,.2,.42,.2)]};
  // 主役の頭は「湿地のハシビロコウ」「ぼうけん」の絵をそのまま使う。頭の中心は (0,-93)
  const crest=a=>{for(const[x,y,p,q]of a)line(WG,4.4,x,y,p,q)};
@@ -399,7 +403,7 @@ const ART=(()=>{
  D.beans=[-46,-32,92,64,()=>{ink('#57c23c',()=>{c.moveTo(-40,-8);c.quadraticCurveTo(0,-26,40,-8);c.quadraticCurveTo(26,24,0,23);c.quadraticCurveTo(-26,24,-40,-8)});for(const x of[-19,0,19])oval(x,1,9.5,9.5,'#c6ee72',0,2.6);line('#23752c',4,39,-8,43,-17)}];
  D.magnet=[-42,-44,84,86,()=>{ink('#f0432f',()=>{c.moveTo(-32,32);c.lineTo(-32,-6);c.bezierCurveTo(-32,-46,32,-46,32,-6);c.lineTo(32,32);c.lineTo(13,32);c.lineTo(13,-4);c.bezierCurveTo(13,-20,-13,-20,-13,-4);c.lineTo(-13,32)});for(const q of[-1,1])bx('#d5dbe3',q*22.5-9.5,17,19,15)}];
  D.cherry=[-42,-46,84,88,()=>{curve('#23752c',4.5,-17,10,-10,-18,8,-34);curve('#23752c',4.5,17,14,16,-14,8,-34);oval(-17,19,16,16,'#f0432f');oval(18,22,16,16,'#f0432f');ink('#57c23c',()=>{c.moveTo(8,-34);c.quadraticCurveTo(24,-44,36,-30);c.quadraticCurveTo(22,-20,8,-34)},2.4);line('#ffffff',3,-23,12,-20,9);line('#ffffff',3,12,15,15,12)}];
- const TOP={bird:[11,21],hippo:[18,22],turtle:[15,18],frog:[22,19],croc:[20,18],peng:[18,20],panda:[19,22],elephant:[19,21]};
+ const TOP={bird:[11,21],hippo:[18,22],turtle:[15,18],capy:[17,19],mendako:[18,24],peng:[18,20],otter:[16,21],elephant:[19,21]};
  for(const k in HAT)D['g_'+k]=[-40,-50,80,66,()=>{HAT[k](22,-.8,.35)}];
  for(const k in TIRE)D['g_'+k]=[-40,-40,80,80,()=>TIRE[k](0,0,27,27,{x:0,k:1})];
  D.clover=[-40,-44,80,88,()=>{curve('#23752c',5,2,6,4,24,-8,36);for(const[x,y]of[[-13,-17],[13,-17],[-13,7],[13,7]])oval(x,y,14,13,'#57c23c');for(const[x,y]of[[-15,-19],[15,-19],[-15,9],[15,9]])line('#23752c',2.4,0,-5,x,y)}];
@@ -417,7 +421,7 @@ const ART=(()=>{
   for(const s of[-1,1])put(dep(s*.7,-1.75)+.02,()=>line('#7a4f24',5,X(s*.7,-1.75),Y(s*.7,1.25,-1.75),X(s*.7,-1.75),Y(s*.7,1.95,-1.75)));
   Q(q.car,0,[-1.2,2.2,-1.5],[1.2,2.2,-1.5],[1.2,1.88,-2.1],[-1.2,1.88,-2.1]);
   // からだ
-  const z=-.3,b=q.k==='bird',skin=q.k==='panda'?OUT:b?WG:q.fur,light={bird:'#a9b6c2',hippo:'#d3b5f2',frog:'#e4f7b4',peng:'#ffffff',croc:'#c6ee72'}[q.k];
+  const z=-.3,b=q.k==='bird',skin=b?WG:q.fur,light={bird:'#a9b6c2',hippo:'#d3b5f2',capy:'#dcb183',peng:'#ffffff',mendako:'#ffd3c8',otter:'#f3e0c6'}[q.k];
   E(q.fur,0,1.55,z,.64,.74,.54);if(light)E(light,0,1.5,z+.3,.44,.5,.3);for(const s of[-1,1])E(skin,s*.56,1.5,z+.3,b?.26:.2,b?.44:.24,.46);
   if(q.k==='turtle')E('#3fae49',0,1.6,z-.45,.92,.88,.5);
   if(v>90)put(dep(0,.75),()=>oval(X(0,.75),Y(0,1.45,.75),13,9,null,0,4));
@@ -428,6 +432,7 @@ const ART=(()=>{
    const F=FACE[q.k].map(f=>[dep(f[2],f[4]),f]).sort((m,n)=>n[0]-m[0]);
    for(const[,[k,f,px,py,pz,sx,sy,sz]]of F){const fx=x+X(px,pz),fy=y-py*U-dep(px,pz)*U*.12,rx=U*Math.hypot(sx*C,sz*S),ry=U*sy;
     if(k==='o'){if(f===OUT||Math.min(rx,ry)<4.5){c.fillStyle=f;c.beginPath();c.ellipse(fx,fy,Math.max(rx,1.6),Math.max(ry,1.6),0,0,TAU);c.fill()}else oval(fx,fy,rx,ry,f)}
+    else if(k==='w')line(OUT,1.8,fx,fy,x+X(px+Math.sign(px)*sx,pz-.15),fy-sy*U);
     else if(k==='b')ink(f,()=>{c.moveTo(fx-rx/2,fy-ry/2);c.lineTo(fx+rx/2,fy-ry/2);c.lineTo(fx+rx/2,fy+ry/2);c.lineTo(fx-rx/2,fy+ry/2)},2,OUT,1);
     else{const d=k==='v'?1:-1;ink(f,()=>{c.moveTo(fx-rx/2,fy-d*ry/2);c.lineTo(fx,fy+d*ry/2);c.lineTo(fx+rx/2,fy-d*ry/2)},2.2,OUT,1)}}
    if(q.k==='turtle'&&v<90)for(const[px,py]of[[0,30],[15,42],[-15,42],[13,18],[-13,18]])oval(x+px*Math.max(.6,C)-S*12,y+py+20,6.5,6,'#2f8a3c',0,2);hat()};
@@ -451,10 +456,10 @@ const CAST=[
  {n:'ハシビロ',k:'bird',fur:'#8c9cab',car:'#ffd21f',sp:3,ac:3,ha:4},
  {n:'カバ',k:'hippo',fur:'#b48be0',car:'#ff7fb0',sp:5,ac:1,ha:2},
  {n:'カメ',k:'turtle',fur:'#c6ee72',car:'#f0432f',sp:1,ac:5,ha:4},
- {n:'カエル',k:'frog',fur:'#6fd957',car:'#ff9d1c',sp:2,ac:3,ha:5},
- {n:'ワニ',k:'croc',fur:'#4c9b52',car:'#49a8f5',sp:4,ac:3,ha:2},
+ {n:'カピバラ',k:'capy',fur:'#b98550',car:'#ff9d1c',sp:2,ac:3,ha:5},
+ {n:'メンダコ',k:'mendako',fur:'#ff9486',car:'#49a8f5',sp:4,ac:3,ha:2},
  {n:'ペンギン',k:'peng',fur:'#3d4a63',car:'#8fe0ff',sp:3,ac:2,ha:4},
- {n:'パンダ',k:'panda',fur:'#ffffff',car:'#57c23c',sp:2,ac:4,ha:3},
+ {n:'コツメ カワウソ',k:'otter',fur:'#8a6244',car:'#57c23c',sp:2,ac:4,ha:3},
  {n:'ゾウ',k:'elephant',fur:'#a3b3c5',car:'#e0352b',sp:4,ac:2,ha:3}];
 const LEVELS=[['やさしい',.9],['ふつう',.965],['つよい',1.015]];
 // w:でやすさ [1い の時, 8い の時]
@@ -1034,7 +1039,7 @@ addEventListener('contextmenu',e=>{if(G.mode==='race')e.preventDefault()});
  document.addEventListener('touchmove',e=>{if(e.touches.length>1)stop(e)},opt);
  document.addEventListener('touchend',e=>{const n=e.timeStamp;if(n-was<400&&!e.target.closest?.('button'))stop(e);was=n},opt);
  for(const n of['gesturestart','gesturechange','dblclick'])document.addEventListener(n,stop,opt)}
-CAST.forEach((c,i)=>{const b=document.createElement('button');b.id='c'+i;b.append(ART.still(c.k,2,'',i?null:[-36,-128,72,82]),c.n);$('cast').append(b)});$('levels').innerHTML=LEVELS.map((l,i)=>`<button id="l${i}">${l[0]}</button>`).join('');
+CAST.forEach((c,i)=>{const b=document.createElement('button');b.id='c'+i;if(c.n.length>6)b.className='long';b.append(ART.still(c.k,2,'',i?null:[-36,-128,72,82]),c.n);$('cast').append(b)});$('levels').innerHTML=LEVELS.map((l,i)=>`<button id="l${i}">${l[0]}</button>`).join('');
 COURSES.forEach((q,i)=>{const b=document.createElement('button'),v=document.createElement('canvas'),g=v.getContext('2d');v.width=156;v.height=120;const l=new T.CatmullRomCurve3(q.pts.map(p=>new T.Vector3(...p)),true,'centripetal').getPoints(90);g.lineJoin='round';for(const[w,c]of[[20,'#3b3540'],[12,q.road[0]]]){g.lineWidth=w;g.strokeStyle=c;g.beginPath();for(const p of l)g.lineTo(78+p.x*.225,60+p.z*.2);g.closePath();g.stroke()}b.id='m'+i;b.append(v,q.n,document.createElement('b'));b.onclick=()=>{if(gpOn)return;home=i;setCourse(i);store.set('course',i);preview()};$('courses').append(b)});
 CAST.forEach((c,i)=>$('c'+i).onclick=()=>{pick=i;store.set('pick',i);preview()});LEVELS.forEach((l,i)=>$('l'+i).onclick=()=>{level=i;store.set('level',i);preview()});
 SLOTS.forEach((q,i)=>{const b=document.createElement('button');b.id='tab'+i;b.textContent=q[1];b.onclick=()=>{tab=i;tipId=null;shelf()};$('tabs').append(b)});
@@ -1054,7 +1059,7 @@ function blip(n){if(!ac)return;const t=ac.currentTime;BLIPS[n].forEach(([h,d],i)
  const play=b=>blip(b.classList.contains('go')||b.classList.contains('mode')?'go':b.classList.contains('sub')||b.id==='pause'?'back':'pick');
  addEventListener('pointerdown',e=>{done=null;const b=kind(e);if(b&&!e.button&&ac?.state==='running'){play(b);done=b}},true);
  addEventListener('click',e=>{const b=kind(e);if(b&&(b!==done||!e.detail))play(b);done=null},true)}
-const VER='34';
+const VER='35';
 if(location.hostname.endsWith('github.io'))(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v)||+v<=+VER||sessionStorage.getItem('ver')===v)return;sessionStorage.setItem('ver',v);await fetch(location.href,{cache:'reload'});if(G.mode==='menu')location.reload()}catch{}})();
 // 開いたらすぐ鳴らしてみる。ブラウザに止められたら、タイトル画面を1回おしてもらう
 {const T=$('title'),shut=()=>{if(T.hidden)return;audio();blip('go');T.hidden=true;focusStep()};T.onclick=shut;
