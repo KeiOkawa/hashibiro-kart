@@ -1079,16 +1079,18 @@ function step(dt){G.t+=dt;
  if(msgT>0&&(msgT-=dt)<=0)$('msg').textContent=''}
 
 const fmt=t=>`${Math.floor(t/60)}:${(t%60).toFixed(2).padStart(5,'0')}`;
-function finish(){const r=rankAll().indexOf(G.me)+1,bk='best'+(course||'')+(C.steep&&course<10?'h':''),old=store.get(bk,null);G.newBest=old===null||G.me.done<old;if(G.newBest)store.set(bk,G.me.done);G.best=G.newBest?G.me.done:old;if(!GP&&!G.duo){G.won=ONEPT[r-1];bag.pt+=G.won;keep()} // れんしゅうは1レースごと、グランプリは3コースの さいごに ポイント
+// グランプリのポイント：3つめの ゴールで すぐ入れる。あとから順位が動いた時は差だけ直すので、何度よんでも二重には入らない
+const gpPay=()=>{if(!GP||GP.i<GPN-1)return;const w=GPPT[standing().indexOf(G.me)];bag.pt+=w-(GP.won||0);GP.won=w;keep()};
+function finish(){const r=rankAll().indexOf(G.me)+1,bk='best'+(course||'')+(C.steep&&course<10?'h':''),old=store.get(bk,null);G.newBest=old===null||G.me.done<old;if(G.newBest)store.set(bk,G.me.done);G.best=G.newBest?G.me.done:old;if(!GP&&!G.duo){G.won=ONEPT[r-1];bag.pt+=G.won;keep()}gpPay(); // れんしゅうは1レースごと、グランプリは3つめの ゴールで ポイント
  say(r===1?'ゆうしょう！':'ゴール！',2.4);[0,4,7,12,7,12].forEach((n,i)=>tone(note(n+7),.25,'square',.11,note(n+7),ac?ac.currentTime+i*.14:0));
- const race=G.me;setTimeout(()=>{if(G.me!==race||G.mode!=='race')return;G.mode='result';if(G.duo){G.won=ONEPT[rankAll().indexOf(G.me)];bag.pt+=G.won;keep()}$('hud').hidden=$('pause').hidden=$('touch').hidden=true;overlay()},2600)}
+ const race=G.me;setTimeout(()=>{if(G.me!==race||G.mode!=='race')return;G.mode='result';gpPay();if(G.duo){G.won=ONEPT[rankAll().indexOf(G.me)];bag.pt+=G.won;keep()}$('hud').hidden=$('pause').hidden=$('touch').hidden=true;overlay()},2600)}
 function face(m){const c=ART.still('bird',2.6,m,[-46,-130,92,92]),g=$('face').getContext('2d');g.clearRect(0,0,240,240);g.drawImage(c,0,0,240,240)}
 const total=k=>GP.pts[k.ci]+(GP.end?0:PTS[rankAll().indexOf(k)]);
 const standing=()=>[...G.karts].sort((a,b)=>total(b)-total(a)||rankAll().indexOf(a)-rankAll().indexOf(b));
 function next(){if(GP.end){drawCup();toMenu(1);return}const add=rankAll().map(k=>k.ci);add.forEach((ci,i)=>GP.pts[ci]+=PTS[i]);
- if(GP.i<GPN-1){GP.i++;setCourse(GP.list[GP.i]);newRace()}else{GP.end=true;const r=standing().indexOf(G.me);GP.won=GPPT[r];bag.pt+=GP.won;keep();party()}}
+ if(GP.i<GPN-1){GP.i++;setCourse(GP.list[GP.i]);newRace()}else{GP.end=true;gpPay();party()}}
 function overlay(){face(G.mode==='pause'?'':rankAll().indexOf(G.me)<3?'joy':'hit');const pause=G.mode==='pause';$('over').hidden=false;$('ogacha').hidden=pause||!!GP&&!GP.end||!!VS;$('oagain').disabled=false;$('olist').hidden=pause;$('oagain').textContent=pause?VS&&!VS.mine?'ひとりで つづける':'つづける':VS?'つぎの しょうぶ':!GP?'もう いっかい':GP.end?'つぎの グランプリ':GP.i<GPN-1?'つぎの コースへ':'そうごう けっか';
- if(pause){$('otitle').textContent=!VS||VS.mine?'ひとやすみ':VS.theirs?'あいてが とめているよ':'つうしんを まっているよ';$('osub').textContent=VS?.mine?'あいての がめんも とまっているよ':''}else{$('otitle').textContent=`${rankAll().indexOf(G.me)+1}い で ゴール！`;if(G.duo)$('otitle').textContent=rankAll().indexOf(G.me)<rankAll().indexOf(G.rival)?'しょうぶに かった！':'しょうぶに まけた…';if(GP&&GP.end){const r=standing().indexOf(G.me)+1;$('otitle').textContent=r===1?'グランプリ ゆうしょう！':`そうごう ${r}い！`;$('osub').textContent=`3コースで ${total(G.me)}てん\nポイント +${GP.won}（ぜんぶで ${bag.pt}）`}else $('osub').textContent=(G.duo?`${rankAll().indexOf(G.me)+1}い で ゴール！　`:'')+(GP?`${GP.i+1}/${GPN} `:'')+C.n+(G.duo?'':'　')+(G.duo?'':G.newBest?'じこベスト こうしん！':`じこベスト ${fmt(G.best)}`)+(GP?'':`\nポイント +${G.won}（ぜんぶで ${bag.pt}）`);list()}$('oagain').focus()}
+ if(pause){$('otitle').textContent=!VS||VS.mine?'ひとやすみ':VS.theirs?'あいてが とめているよ':'つうしんを まっているよ';$('osub').textContent=VS?.mine?'あいての がめんも とまっているよ':''}else{$('otitle').textContent=`${rankAll().indexOf(G.me)+1}い で ゴール！`;if(G.duo)$('otitle').textContent=rankAll().indexOf(G.me)<rankAll().indexOf(G.rival)?'しょうぶに かった！':'しょうぶに まけた…';if(GP&&GP.end){const r=standing().indexOf(G.me)+1;$('otitle').textContent=r===1?'グランプリ ゆうしょう！':`そうごう ${r}い！`;$('osub').textContent=`3コースで ${total(G.me)}てん\nポイント +${GP.won}（ぜんぶで ${bag.pt}）`}else $('osub').textContent=(G.duo?`${rankAll().indexOf(G.me)+1}い で ゴール！　`:'')+(GP?`${GP.i+1}/${GPN} `:'')+C.n+(G.duo?'':'　')+(G.duo?'':G.newBest?'じこベスト こうしん！':`じこベスト ${fmt(G.best)}`)+(GP?GP.i===GPN-1?'\nグランプリの ポイントが はいったよ':'':`\nポイント +${G.won}（ぜんぶで ${bag.pt}）`);list()}$('oagain').focus()}
 function list(){if(GP){$('olist').innerHTML=(GP.end?standing():rankAll()).map((k,i)=>`<li class="${k.me?'me':''}"><span>${i+1}い</span><span>${k.c.n}${k.me?'（きみ）':k.pal?'（あいて）':''}</span><span>${GP.end?'':`+${PTS[i]}　`}${total(k)}てん</span></li>`).join('');return}
  $('olist').innerHTML=rankAll().map((k,i)=>`<li class="${k.me?'me':k.pal?'pal':''}"><span>${i+1}い</span><span>${k.c.n}${k.me?'（きみ）':k.pal?'（あいて）':''}</span><span>${k.done?fmt(k.done):'はしってる'}</span></li>`).join('');if(VS&&G.duo){const w=!G.rival.done;$('oagain').disabled=w;$('oagain').textContent=w?'あいてを まっているよ':'つぎの しょうぶ'}}
 function toMenu(to=0){clear();GP=null;if(course!==home)setCourse(home);G.mode='menu';menuStep=to;$('menu').hidden=false;$('over').hidden=$('hud').hidden=$('touch').hidden=$('pause').hidden=true;$('mute').hidden=false;preview();focusStep()}
@@ -1422,7 +1424,7 @@ addEventListener('keydown',e=>{if(G.mode==='menu'&&/^([0-9]|Backspace)$/.test(e.
 $('mv').onclick=()=>{gpOn=false;vcode='';goStep(4);vsShow(0)};$('vmake').onclick=makeRoom;$('vjoin').onclick=()=>{vcode='';vsShow(2,'あいての がめんに でている 4つの すうじを おしてね')};
 $('vback').onclick=()=>{const s=vstage;stopNet();vcode='';if(s)vsShow(0);else goStep(0)};
 addEventListener('pagehide',()=>{if(VS)send({m:'bye'})});
-const VER='46';
+const VER='47';
 if(location.hostname.endsWith('github.io'))(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v)||+v<=+VER||sessionStorage.getItem('ver')===v)return;sessionStorage.setItem('ver',v);await fetch(location.href,{cache:'reload'});if(G.mode==='menu')location.reload()}catch{}})();
 // 開いたらすぐ鳴らしてみる。ブラウザに止められたら、タイトル画面を1回おしてもらう
 {const T=$('title'),shut=()=>{if(T.hidden)return;audio();blip('go');T.hidden=true;focusStep()};T.onclick=shut;
