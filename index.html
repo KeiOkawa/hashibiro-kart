@@ -128,6 +128,8 @@ button:disabled{opacity:.55;cursor:default}
 #stats i{display:block;height:12px;border:2px solid var(--ink);border-radius:var(--wob);background:var(--paper);overflow:hidden}
 #stats b{display:block;height:100%;background:#49a8f5}
 #levels{display:flex;gap:6px}
+#tilt{display:none;white-space:nowrap;align-items:center;gap:6px}body.touch #tilt{display:flex;flex:1 1 auto}.ptop{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-bottom:6px}.ptop .whos{margin:0}#tilt button{padding:0 14px}#tilt button[aria-pressed=true]{background:#d5f0a8}#tmsg{margin-top:4px;font-size:15px}
+#tbar{position:relative;flex:1;min-width:50px;max-width:150px;height:16px;background:var(--paper);border:3px solid var(--ink);border-radius:10px}#tbar::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink)}#tbar b{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--red);border:3px solid var(--ink)}
 #levels button{padding:0 12px}
 #levels button[aria-pressed=true]{background:#d5f0a8}
 .go{min-width:max-content;background:var(--red);color:#fff;font-family:"Hachi Maru Pop","Yomogi",cursive;font-size:20px;padding:8px 30px;transform:rotate(-1deg)}
@@ -153,7 +155,7 @@ kbd{font:inherit;background:var(--paper);border:2px solid var(--ink);border-radi
 #iband{position:relative;padding:26px 0;text-align:center;background:repeating-linear-gradient(115deg,rgba(255,253,246,.26) 0 14px,transparent 14px 60px) var(--cx,0) 0,var(--col,#d93127);border:5px solid var(--ink);border-width:5px 0}
 #iband::before,#iband::after{content:'';position:absolute;left:0;right:0;height:16px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--paper) 0 50%) var(--cx,0) 0/16px 16px}#iband::before{top:0;border-bottom:3px solid var(--ink)}#iband::after{bottom:0;border-top:3px solid var(--ink)}
 #hud #icn{display:inline-block;white-space:nowrap;line-height:1.15;-webkit-text-stroke-width:10px}
-#ilab{position:absolute;left:50%;bottom:100%;z-index:1;width:max-content;margin-bottom:-13px;padding:3px 20px;background:var(--paper);border:4px solid var(--ink);border-radius:var(--wob);font:700 18px/1.4 "Hachi Maru Pop","Yomogi",cursive;white-space:nowrap}#ilab em{font-style:normal;margin-left:10px;padding:1px 10px;color:#fff;background:var(--red);border-radius:var(--wob)}
+#ilab{position:absolute;left:50%;bottom:100%;z-index:1;width:max-content;margin-bottom:-13px;padding:3px 20px;background:var(--paper);border:4px solid var(--ink);border-radius:var(--wob);font:700 18px/1.4 "Hachi Maru Pop","Yomogi",cursive;white-space:nowrap}#ilab em.t{background:#2f7a3c!important}#ilab em{font-style:normal;margin-left:10px;padding:1px 10px;color:#fff;background:var(--red);border-radius:var(--wob)}
 #lamps{position:absolute;top:84px;left:50%;transform:translateX(-50%);display:flex;gap:7px;padding:6px 10px;background:var(--ink);border-radius:18px 14px 20px 12px}#lamps i{width:32px;height:32px;border-radius:50%;background:#6b6470;border:3px solid #1f1b24}#lamps i.r{background:#ff4a36;box-shadow:0 0 14px #ff4a36}#lamps i.g{background:#5fe04a;box-shadow:0 0 18px #5fe04a}
 @media(orientation:landscape){#lamps{top:12px}#intro{top:50%}}#hud:has(#intro:not([hidden]))~#touch,#intro:not([hidden])~#place{opacity:0}
 #flash{position:absolute;inset:0;background:#fffdf6;opacity:0}
@@ -224,7 +226,7 @@ body.touch #place{bottom:118px;font-size:56px}
       <div class="row nav"><button class="sub" data-go="0">もどる</button><button class="go" id="next1">つぎへ</button></div>
     </div>
     <div id="s2" class="step" hidden>
-      <div class="fit"><p id="picked" class="whos"></p>
+      <div class="fit"><div class="ptop"><p id="picked" class="whos"></p><div id="tilt" role="group" aria-label="そうさ"><span>そうさ</span><button id="tf">ゆび</button><button id="tg">かたむける</button><i id="tbar" aria-hidden="true" hidden><b></b></i></div></div><p id="tmsg" role="status" hidden></p>
       <div id="cast" role="group" aria-label="キャラクター"></div>
       <div class="row">
         <div id="stats"></div>
@@ -267,7 +269,7 @@ body.touch #place{bottom:118px;font-size:56px}
 <section id="over" class="screen" hidden><div class="card">
   <canvas id="face" width="240" height="240" aria-hidden="true"></canvas>
   <h2 id="otitle"></h2><p id="osub"></p><ol id="olist"></ol>
-  <div class="row"><button class="go" id="oagain"></button><button class="sub" id="ogacha" hidden>ガチャへ</button><button class="sub" id="omenu">メニューへ</button></div>
+  <div class="row"><button class="go" id="oagain"></button><button class="sub" id="otilt" hidden></button><button class="sub" id="ogacha" hidden>ガチャへ</button><button class="sub" id="omenu">メニューへ</button></div>
 </div></section>
 <section id="pon" role="dialog" aria-modal="true" aria-labelledby="pname" tabindex="-1" hidden>
   <canvas id="cap" aria-hidden="true"></canvas>
@@ -993,7 +995,7 @@ function fit1(e,max){e.style.fontSize='';const r=document.createRange();r.select
 function fitMsg(){const m=$('msg');for(const a of m.getAnimations?.()||[])a.cancel();fit1(m,m.classList.contains("n")?innerWidth*.76:innerWidth-28)}
 // スタート前：コースの帯が すべりこみ、信号とカウントダウンで スタート
 const introOn=()=>G.t<-3&&!!G.me&&/race|pause/.test(G.mode);
-function introSet(){const q=$('intro');say('',0);q.style.setProperty('--col',C.hard?'#7b3fb0':C.curb[0]==='#fffdf6'||C.curb[0]==='#ffffff'?C.curb[1]:C.curb[0]);$('ilab').textContent=GP?`グランプリ　${GP.i+1}コースめ`:G.duo?'みんなで たいせん':'れんしゅう';if(C.hard)$('ilab').append(Object.assign(document.createElement('em'),{textContent:'むずかしい'}));$('icn').textContent=C.n;q.hidden=false;introFit();q.hidden=true;$('lamps').hidden=true;G.snd=0}
+function introSet(){const q=$('intro');say('',0);q.style.setProperty('--col',C.hard?'#7b3fb0':C.curb[0]==='#fffdf6'||C.curb[0]==='#ffffff'?C.curb[1]:C.curb[0]);$('ilab').textContent=GP?`グランプリ　${GP.i+1}コースめ`:G.duo?'みんなで たいせん':'れんしゅう';if(C.hard)$('ilab').append(Object.assign(document.createElement('em'),{textContent:'むずかしい'}));if(tiltLive())$('ilab').append(Object.assign(document.createElement('em'),{textContent:'まっすぐ もってね',className:'t'}));$('icn').textContent=C.n;q.hidden=false;introFit();q.hidden=true;$('lamps').hidden=true;G.snd=0}
 function introFit(){const e=$('icn');e.style.fontSize=Math.min(innerWidth*.15,innerHeight*.2,92)+'px';const w=e.offsetWidth,max=innerWidth*.86;if(w>max)e.style.fontSize=Math.floor(parseFloat(e.style.fontSize)*max/w)+'px'}
 const pop=(u,k=1.9)=>{u=clamp(u,0,1)-1;return 1+(k+1)*u*u*u+k*u*u}; // 少し行きすぎて もどる動き
 function introDraw(){const q=$('intro'),on=introOn(),t=G.t+5;if(q.hidden===on)q.hidden=!on;if(on){const out=Math.max(0,(t-1.68)/.32)**2*120;
@@ -1058,7 +1060,7 @@ function tricksFor(k,dt){
  for(const f of C.crest)if(k.v>26&&Math.abs(wrapF(f-k.f))*SEG<2.4){leap(k,clamp(k.v/44,.6,1.3)*.72,0,1.7);if(k.me)tone(330,.4,'sine',.2,880)}
  k.ice=C.icy.some(f=>{const d=wrapF(k.f-f)*SEG;return d>0&&d<ICE})&&Math.abs(k.lat)<HALF}
 function control(k){ // 戻り値 [アクセル, ハンドル(左+)]
- if(k.me&&!k.done){return[(keys.up||(isTouch&&!keys.down)?1:0)-(keys.down?1:0),clamp((keys.left?1:0)-(keys.right?1:0)+(keys.ax||0),-1,1)]}
+ if(k.me&&!k.done){return[(keys.up||(isTouch&&!keys.down)?1:0)-(keys.down?1:0),clamp((keys.left?1:0)-(keys.right?1:0)+(tiltLive()?tiltAx():keys.ax||0),-1,1)]}
  let lane=k.lane;for(const j of G.jellies){const d=mod(j.f-k.f)*SEG;if(d<28&&Math.abs(j.lat-k.lat)<2.6)lane=j.lat>0?j.lat-5:j.lat+5}
  for(const q of C.ghosts){const d=mod(q.f-k.f)*SEG;if(d<42){const g=ghostLat(q,G.t+d/Math.max(15,k.v));if(Math.abs(g-k.lat)<5)lane=g>0?g-6.5:g+6.5}}
  const p=at(k.f+(9+k.v*.32)/SEG,lane),e=wrapA(Math.atan2(p.x-k.x,p.z-k.z)-k.h);return[1,clamp(e*3.2,-1,1)]}
@@ -1123,7 +1125,7 @@ const total=k=>GP.pts[k.ci]+(GP.end?0:PTS[rankAll().indexOf(k)]);
 const standing=()=>[...G.karts].sort((a,b)=>total(b)-total(a)||rankAll().indexOf(a)-rankAll().indexOf(b));
 function next(){if(GP.end){drawCup();toMenu(1);return}const add=rankAll().map(k=>k.ci);add.forEach((ci,i)=>GP.pts[ci]+=PTS[i]);
  if(GP.i<GPN-1){GP.i++;setCourse(GP.list[GP.i]);newRace()}else{GP.end=true;gpPay();party()}}
-function overlay(){face(G.mode==='pause'?'':rankAll().indexOf(G.me)<3?'joy':'hit');const pause=G.mode==='pause';$('over').hidden=false;$('ogacha').hidden=pause||!!GP&&!GP.end||!!VS;$('oagain').disabled=pause&&VS?.side===1&&!VS.mine&&performance.now()-VS.since<10000;$('olist').hidden=pause;$('oagain').textContent=pause?VS&&!VS.mine?VS.side===1?'ぬいて つづける':'ひとりで つづける':'つづける':VS?'つぎの しょうぶ':!GP?'もう いっかい':GP.end?'つぎの グランプリ':GP.i<GPN-1?'つぎの コースへ':'そうごう けっか';
+function overlay(){face(G.mode==='pause'?'':rankAll().indexOf(G.me)<3?'joy':'hit');const pause=G.mode==='pause';$('over').hidden=false;$('ogacha').hidden=pause||!!GP&&!GP.end||!!VS;$('oagain').disabled=pause&&VS?.side===1&&!VS.mine&&performance.now()-VS.since<10000;$('olist').hidden=pause;$('otilt').hidden=!pause||!isTouch;$('oagain').textContent=pause?VS&&!VS.mine?VS.side===1?'ぬいて つづける':'ひとりで つづける':'つづける':VS?'つぎの しょうぶ':!GP?'もう いっかい':GP.end?'つぎの グランプリ':GP.i<GPN-1?'つぎの コースへ':'そうごう けっか';
  if(pause){$('otitle').textContent=!VS||VS.mine?'ひとやすみ':VS.held.length?VS.held.join('ばんと ')+'ばんが とめているよ':'つうしんを まっているよ';$('osub').textContent=VS?.mine?'みんなの がめんも とまっているよ':VS?.side===1?'10びょう まつと、その ひとを ぬいて つづけられるよ':''}else{$('otitle').textContent=`${rankAll().indexOf(G.me)+1}い で ゴール！`;{const h=rankAll().filter(k=>k.me||k.pal),r=h.indexOf(G.me);if(h.length===2)$('otitle').textContent=r?'しょうぶに まけた…':'しょうぶに かった！';else if(h.length>2)$('otitle').textContent=`${h.length}にんの なかで ${r+1}い！`}if(GP&&GP.end){const r=standing().indexOf(G.me)+1;$('otitle').textContent=r===1?'グランプリ ゆうしょう！':`そうごう ${r}い！`;$('osub').textContent=`3コースで ${total(G.me)}てん\nポイント +${GP.won}（ぜんぶで ${bag.pt}）`}else $('osub').textContent=(G.duo?`${rankAll().indexOf(G.me)+1}い で ゴール！　`:'')+(GP?`${GP.i+1}/${GPN} `:'')+C.n+(G.duo?'':'　')+(G.duo?'':G.newBest?'じこベスト こうしん！':`じこベスト ${fmt(G.best)}`)+(GP?GP.i===GPN-1?'\nグランプリの ポイントが はいったよ':'':`\nポイント +${G.won}（ぜんぶで ${bag.pt}）`);list()}$('oagain').focus()}
 function list(){if(GP){$('olist').innerHTML=(GP.end?standing():rankAll()).map((k,i)=>`<li class="${k.me?'me':''}"><span>${i+1}い</span><span>${k.c.n}${k.me?'（きみ）':k.pal?`（${k.pal}ばん）`:''}</span><span>${GP.end?'':`+${PTS[i]}　`}${total(k)}てん</span></li>`).join('');return}
  $('olist').innerHTML=rankAll().map((k,i)=>`<li class="${k.me?'me':k.pal?'pal p'+k.pal:''}"><span>${i+1}い</span><span>${k.c.n}${k.me?'（きみ）':k.pal?`（${k.pal}ばん）`:''}</span><span>${k.done?fmt(k.done):'はしってる'}</span></li>`).join('');if(VS&&G.duo){const w=G.karts.some(k=>k.pal&&!k.done);$('oagain').disabled=w;$('oagain').textContent=w?'みんなを まっているよ':'つぎの しょうぶ'}}
@@ -1352,6 +1354,26 @@ document.querySelectorAll('#touch button').forEach(b=>{const k=b.dataset.k,off=(
   const v=d/R;keys.ax=Math.abs(v)<.1?0:-v;});
  for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(e.pointerId===id)off()});addEventListener('blur',off);
  padOff=off}
+// かたむけて曲がる：重力の向きから、画面の左右の傾きを出す。スタート前（と再開した時）の持ち方を「まっすぐ」とする
+const TILT0=2.5,TILT1=27;let tiltOn=store.get('tilt',false)===true,tiltSeen=false,tiltAsked=false,roll=0,ref=null,turnWas=null; // TILT0 度までは まっすぐ、TILT1 度で いっぱい
+const tiltLive=()=>tiltOn&&tiltSeen,tiltCurve=d=>Math.sign(d)*clamp((Math.abs(d)-TILT0)/(TILT1-TILT0),0,1)**1.15,tiltAx=()=>ref===null?0:tiltCurve(roll-ref);
+function onTilt(e){if(e.beta===null||e.gamma===null||e.beta===undefined)return;const R=Math.PI/180,b=e.beta*R,g=e.gamma*R,o=window.orientation??screen.orientation?.angle??0,a=o*R;
+ const ux=-Math.cos(b)*Math.sin(g),uy=Math.sin(b),sx=ux*Math.cos(a)-uy*Math.sin(a),sy=ux*Math.sin(a)+uy*Math.cos(a);
+ roll=Math.asin(clamp(sx/Math.max(.7,Math.hypot(sx,sy)),-1,1))/R; // 左が下がると ＋。ねかせぎみに持っても、同じくらい曲がる
+ if(!tiltSeen){tiltSeen=true;keys.ax=0;tiltShow()}
+ if(G.mode!=='race')ref=null;else if(turnWas!==null&&turnWas!==o)ref=0;else if(ref===null)ref=clamp(roll,-35,35);else if(G.t<0)ref+=(clamp(roll,-35,35)-ref)*.2;
+ turnWas=o;if(G.mode==='menu'&&menuStep===2)$('tbar').firstChild.style.left=50-tiltCurve(roll)*42+'%'}
+function tiltShow(msg=''){$('tf').setAttribute('aria-pressed',!tiltOn);$('tg').setAttribute('aria-pressed',tiltOn);$('tbar').hidden=!tiltLive();$('tmsg').textContent=msg;$('tmsg').hidden=!msg;$('otilt').textContent=msg?'かたむきは つかえないよ':'そうさ：'+(tiltOn?'かたむける':'ゆび');touchHelp();more()}
+function tiltListen(){removeEventListener('deviceorientation',onTilt);if(tiltOn)addEventListener('deviceorientation',onTilt)}
+// iPhone は、ボタンを押した時にだけ きょかを たずねられる
+async function tiltAsk(){const D=window.DeviceOrientationEvent;if(!D)return'no';if(!D.requestPermission)return'granted';try{return await D.requestPermission()}catch{return'later'}}
+let tiltN=0;async function setTilt(v){const n=++tiltN;tiltOn=v;tiltSeen=false;ref=null;keys.ax=0;if(!v){store.set('tilt',false);tiltListen();tiltShow();return}
+ tiltAsked=true;const p=tiltAsk();tiltShow();const r=await p;if(n!==tiltN)return;const fail=m=>{tiltOn=false;store.set('tilt',false);tiltListen();tiltShow(m)};
+ if(r!=='granted'){fail(r==='denied'?'センサーの「きょか」が いるよ。ページを ひらきなおして、もういちど えらんでね。':'この がめんでは かたむきを つかえないよ。ゆびで あそんでね。');return}
+ store.set('tilt',true);tiltListen();setTimeout(()=>{if(n===tiltN&&tiltOn&&!tiltSeen)fail('かたむきが とどかないよ。ゆびで あそんでね。')},2500)}
+$('tf').onclick=()=>{if(tiltOn)setTilt(false)};$('tg').onclick=()=>{if(!tiltLive())setTilt(true)};$('otilt').onclick=()=>setTilt(!tiltOn);
+// 前に「かたむける」を選んでいた時は、さいしょに画面を押した時に もういちど きょかを もらう
+addEventListener('click',e=>{if(!tiltOn||tiltAsked||e.target.closest?.('#tilt,#otilt'))return;tiltAsked=true;tiltAsk().then(r=>{if(r==='later')tiltAsked=false;else if(r==='granted')tiltListen()})},true);
 addEventListener('contextmenu',e=>{if(G.mode==='race')e.preventDefault()});
 // 指で押した時のボタン：レース中と2本目の指では、ブラウザが click を出さないことがあるので、指の位置を見て自分で出す。
 // ハンドルを持ったままでも「おと」「とめる」「アイテム」がきく。アイテムは、左上の絵をさわっても使える
@@ -1506,7 +1528,7 @@ addEventListener('keydown',e=>{if(G.mode==='menu'&&/^([0-9]|Backspace)$/.test(e.
 $('mv').onclick=()=>{gpOn=false;vcode='';goStep(4);vsShow(0)};$('vmake').onclick=makeRoom;$('vjoin').onclick=()=>{vcode='';vsShow(2,'あいての がめんに でている 4つの すうじを おしてね')};
 $('vgo').onclick=()=>{if(heads()>1){setCourse(course);goStep(1)}};$('vback').onclick=()=>{const s=vstage;leave();vcode='';if(s)vsShow(0);else goStep(0)};
 addEventListener('pagehide',()=>{if(VS)send({m:'bye'})});
-const VER='50';
+const VER='51';
 if(location.hostname.endsWith('github.io'))(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v)||+v<=+VER||sessionStorage.getItem('ver')===v)return;sessionStorage.setItem('ver',v);await fetch(location.href,{cache:'reload'});if(G.mode==='menu')location.reload()}catch{}})();
 // 開いたらすぐ鳴らしてみる。ブラウザに止められたら、タイトル画面を1回おしてもらう
 {const T=$('title'),shut=()=>{if(T.hidden)return;audio();blip('go');T.hidden=true;focusStep()};T.onclick=shut;
@@ -1519,13 +1541,13 @@ $('start').onclick=()=>VS?begin():goStep(1); // ひとりの時は キャラク�
  $('oagain').onclick=()=>G.mode==='pause'?!VS||VS.mine?setPause(false):VS.side===1?[...new Set([...VS.held,...VS.lost])].forEach(n=>VS&&quit(n,true)):(send({m:'bye'}),drop()):begin();$('omenu').onclick=()=>{if(VS)leave();toMenu()};
 $('zskip').onclick=partyEnd;addEventListener('keydown',e=>{if(Z&&e.code==='Escape')partyEnd()});$('pause').onclick=()=>setPause(true);const mt=()=>$('mute').textContent=muted?'おと オフ':'おと オン';mt();
 $('mute').onclick=()=>{muted=!muted;store.set('mute',muted);if(master)master.gain.value=muted?0:.5;mt();blip('pick');$('mute').blur()};
-const touchHelp=()=>{document.body.classList.toggle('touch',isTouch);if(isTouch)$('help').textContent='アクセルは じどうだよ。がめんの どこでも ゆびを おいて、よこに すべらせると まがるよ。アイテムは したの ボタン。みぎでも ひだりでも おなじだよ！'};touchHelp();
+const touchHelp=()=>{document.body.classList.toggle('touch',isTouch);if(isTouch)$('help').textContent=tiltOn?'アクセルは じどうだよ。スマホを ハンドルみたいに かたむけると まがるよ。スタートの ときの もちかたが まっすぐ。アイテムは したの ボタン。がめんの むきは ロックしてね！':'アクセルは じどうだよ。がめんの どこでも ゆびを おいて、よこに すべらせると まがるよ。アイテムは したの ボタン。みぎでも ひだりでも おなじだよ！'};tiltListen();tiltShow();
 // 画面を回したあとにページが少しずれると、見えている場所と押せる場所が合わなくなるので、もとの位置にもどす
 addEventListener('resize',()=>{const flip=innerWidth>innerHeight!==seenW>seenH;resize();if(flip)relay();for(const n of[0,350])setTimeout(()=>{if(scrollX||scrollY)scrollTo(0,0)},n)});addEventListener('orientationchange',()=>{padOff();for(const n of[350,900])setTimeout(()=>{resize();relay();unzoom()},n)});
 // 回したあとに拡大されたままになった時は、もとの大きさにもどす
 function unzoom(){if((visualViewport?.scale||1)<1.01)return;const m=document.querySelector('meta[name=viewport]'),c=m.content;m.content='width=device-width,initial-scale=1.001,minimum-scale=1,maximum-scale=1.001';setTimeout(()=>{m.content=c;scrollTo(0,0);resize()},60)}
 resize();setCourse(course);toMenu(0);$('load').hidden=true;requestAnimationFrame(loop);
-window.kart={drawCup,get cup(){return cup},setHard,glideU,ghostLat,rankAll,get Z(){return Z},party,partyEnd,PIN,PWIN,get ac(){return ac},SONGS,get tune(){return[tune,beat]},ART,CAST,at,HANDLE,ren,scene,cam,G,get VS(){return VS},get P(){return P},get SEG(){return SEG},get LEN(){return LEN},COURSES,ITEMS,get GP(){return GP},setCourse,give,keys,step,draw,hud,control,use,bag,GEAR,bonus,pull,wear,preview,next,lift}; // 動作確認用
+window.kart={drawCup,get cup(){return cup},setHard,glideU,ghostLat,rankAll,get Z(){return Z},party,partyEnd,PIN,PWIN,get ac(){return ac},SONGS,get tune(){return[tune,beat]},ART,CAST,at,HANDLE,ren,scene,cam,G,get VS(){return VS},get P(){return P},get SEG(){return SEG},get LEN(){return LEN},COURSES,ITEMS,get GP(){return GP},setCourse,give,keys,step,draw,hud,control,use,bag,GEAR,bonus,pull,wear,preview,next,lift,setTilt,tiltAx,get tilt(){return{on:tiltOn,seen:tiltSeen,roll,ref}}}; // 動作確認用
 }
 </script>
 </body>
