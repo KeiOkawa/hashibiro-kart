@@ -11,12 +11,13 @@
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="claude:search" content="子供の落書きのようなハシビロコウがカートに乗り、湿地、砂漠、星空、雪山、桜、ジャングル、お菓子、海の底、火山、宇宙、雲の山、遊園地の12コース。練習と3コースのグランプリがあるレースゲーム。カバ、カメ、カピバラ、ウーパールーパー、ペンギン、コツメカワウソ、ゾウの7ひきと競走し、坂やジャンプを越え、アイテムを使って1位をめざす。グランプリでもらえるポイントでガチャを回し、ぼうしやタイヤを付けられる。クレヨン画の景色に、ハスやパピルス、世界の名所が並ぶ。スマホとキーボードに対応。マリオカート風のカートレース。">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hachi+Maru+Pop&family=Yomogi&display=swap">
 <style>
 :root{color-scheme:light;--ink:#3b3540;--red:#d93127;--sun:#ffd21f;--paper:#fffdf6;--wob:255px 18px 225px 18px/18px 225px 18px 255px}
 *{box-sizing:border-box;min-width:0;touch-action:manipulation}
 html,body{height:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%} /* 横にした時に、文字だけ大きくされるのを止める */
 body{margin:0;overflow:hidden;background:#ffdb57;color:var(--ink);font:700 17px/1.45 "Yomogi","UD デジタル 教科書体 NP-R","Yu Gothic UI",sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
 #view{touch-action:none;position:fixed;inset:0;width:100%;height:100%;display:block}
 #wet{position:fixed;inset:0;pointer-events:none;background:linear-gradient(rgba(60,160,230,.2),rgba(20,80,170,.42))}
@@ -52,8 +53,8 @@ button:focus-visible{outline:3px solid #1f5fc4;outline-offset:2px}
 #mp{background:#d5f0a8}
 #mx{background:#ffc2d6}
 button:disabled{opacity:.55;cursor:default}
-.gtop{position:sticky;top:-12px;z-index:3;background:#ffdb57;margin:0 -4px;padding:4px 4px 10px}
-.gbot{position:sticky;bottom:-14px;z-index:2;background:#ffdb57;padding:8px 0 10px}
+.gtop{flex:none;background:#ffdb57;margin:0 -4px;padding:4px 4px 10px}
+.gbot{flex:none;padding:8px 0 0}#gear{padding-top:8px}
 .gbot .row{margin-top:8px}
 #pt small{font-size:.55em;margin-left:.3em}
 #pt{white-space:nowrap;margin:0;font:700 34px/1.2 "Hachi Maru Pop","Yomogi",cursive;font-variant-numeric:tabular-nums}
@@ -104,8 +105,9 @@ button:disabled{opacity:.55;cursor:default}
 .card h2{word-break:keep-all;overflow-wrap:anywhere}
 #stats i{display:flex}
 #stats b.plus{background:#57c23c}
-.nav{justify-content:space-between}#s1 .nav,#s2 .nav{position:sticky;bottom:-14px;background:#ffdb57;padding-bottom:6px;margin-bottom:-6px}
-#tip{margin:10px 0 0;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+.nav{justify-content:space-between}.nav{flex:none}.fit.more{border-bottom:3px dotted var(--ink)}
+.panel{display:flex;flex-direction:column}.step{flex:none}#s1,#s2,#s3,#s4{flex:0 1 auto;min-height:0;display:flex;flex-direction:column}.fit{flex:0 1 auto;min-height:0;overflow:auto;touch-action:pan-y;margin:0 -8px;padding:0 8px 4px}#s1 .nav,#s2 .nav,#s4 .nav{margin-top:8px}
+#tip{flex:none;margin:10px 0 0;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
 #tip:empty{display:none}
 .whos{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;margin:0}#vlist{justify-content:center;margin-top:8px}.who{background:var(--paper);border:3px solid var(--ink);border-radius:var(--wob);padding:0 9px 0 3px;font-size:15px;line-height:1.55;white-space:nowrap}.who.ok{background:#d5f0a8}.who b{display:inline-block;width:1.5em;margin-right:5px;text-align:center;color:#fff;border-radius:50%;line-height:1.5}
 #picked{margin:0 0 8px;word-break:keep-all;overflow-wrap:anywhere}
@@ -172,8 +174,8 @@ body.touch #place{bottom:118px;font-size:56px}
 .card .row{justify-content:center}
 .sub{padding:8px 16px}
 #load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#ffdb57;padding:20px}
-@media(max-width:640px){@media(orientation:portrait){.panel:has(#s1:not([hidden])){max-height:72%}}#courses:not(.gp) button{padding:2px 2px 4px;font-size:14px}#courses:not(.gp) canvas{width:40px;height:29px}#s0{grid-template-columns:1fr;gap:10px}.mode{padding:10px 14px}.mode b{font-size:22px}#gear{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 8px}#gear button{padding:6px 3px;font-size:15px}#gear canvas{height:50px}#gear em{font-size:12px;padding:3px 5px}#tabs{gap:6px}#tabs button{font-size:16px;padding:0 2px}#gach{grid-template-columns:auto minmax(0,1fr);gap:12px 16px}#mach{width:122px}#pt{font-size:30px}#spin{grid-column:1/-1}#courses{gap:7px 6px;grid-template-columns:repeat(3,minmax(0,1fr))}#courses button{font-size:14px;padding:2px 2px 4px}#courses canvas{width:46px;height:35px}#courses.gp button{font-size:14px}#courses.gp canvas{width:72px;height:55px}#iname small{font-size:12px}#cast{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#cast canvas{height:46px}#cast .long canvas{height:36px}.go{flex:1}#slot{left:16px;top:78px;margin:0;width:72px;height:72px}#iname{left:16px;top:153px;text-align:left;font-size:14px}#map{width:100px;height:100px}#menu header{margin:12px 112px 0 12px;padding:6px 10px;gap:8px}#menu h1{font-size:18px}#menu header p{font-size:14px;margin-top:2px}}
-@media(max-height:480px){#s0,#v0{gap:7px 12px;padding:2px 0}.mode span{font-size:14px;line-height:1.25;display:block}.code{font-size:48px}#v2 .code{font-size:34px}#pad button{min-height:44px}#vmsg{margin-top:4px}#courses button{flex-direction:row;gap:5px;min-height:40px;padding:2px 4px;font-size:14px}#courses canvas{width:36px;height:28px}#tip{margin-top:5px}#hard{margin-top:5px}#s1 .nav,#s2 .nav,#s4 .nav{position:sticky;bottom:-8px;background:#ffdb57;margin-bottom:-6px;padding-bottom:6px}#v1 p{margin:0}#v1 #vlist{margin-top:3px}#courses em{right:auto;left:-6px;font-size:11px}#courses:not(.gp){gap:7px 8px;padding-top:4px}#courses.gp canvas{width:68px;height:52px}.panel{padding-top:7px;padding-bottom:8px}.keys{display:none}.panel{max-height:74%}#gear{grid-template-columns:repeat(6,minmax(0,1fr))}#gear canvas{height:36px}#gear button{padding:3px 2px;font-size:14px;line-height:1.1}#gach{grid-template-columns:auto minmax(0,230px) minmax(0,260px);gap:4px 22px}#mach{width:104px}#pt{font-size:24px}#odds{margin:3px 0;gap:1px}#odds li{font-size:14px}#odds i{height:11px}.ginfo p{font-size:14px;line-height:1.25}.ginfo #pt{font-size:24px}#spin{grid-column:auto;font-size:21px;padding:10px 12px}#pcard{left:auto;right:3vw;bottom:50%;width:48vw;transform:translateY(50%);padding:8px 16px 12px}#pcard h2{font-size:25px}#pstar i{font-size:30px}#pcard p{margin-top:3px}#pcard .row{margin-top:8px}#pcard.show{animation-name:up2}@keyframes up2{from{transform:translate(60px,50%);opacity:0}}#cast .long canvas{height:28px}.gbot{display:flex;flex-direction:row-reverse;align-items:center;gap:12px;padding:5px 0 9px}.gbot #gtip{flex:1;padding:3px 10px;font-size:15px;line-height:1.2}#gtip b{font-size:16px}#gtip span{display:inline}.gbot .row{margin:0 auto 0 0;flex-wrap:nowrap}.gtop{top:-7px;padding:2px 4px 6px}.mode{padding:8px 12px}.mode b{font-size:21px}#cast canvas{height:38px}#cast{grid-template-columns:repeat(8,minmax(0,1fr))}#face{display:none}}
+@media(max-width:640px){@media(orientation:portrait){.panel:has(#s2:not([hidden])){max-height:73%}.panel:has(#s1:not([hidden])){max-height:75%}#tip{margin-top:5px;font-size:15px;line-height:1.35}}#courses:not(.gp) button{padding:1px 2px 3px;font-size:14px;line-height:1.08}#courses:not(.gp) canvas{width:36px;height:26px}#s0{grid-template-columns:1fr;gap:10px}.mode{padding:10px 14px}.mode b{font-size:22px}#gear{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 8px}#gear button{padding:6px 3px;font-size:15px}#gear canvas{height:50px}#gear em{font-size:12px;padding:3px 5px}#tabs{gap:6px}#tabs button{font-size:16px;padding:0 2px}#gach{grid-template-columns:auto minmax(0,1fr);gap:12px 16px}#mach{width:122px}#pt{font-size:30px}#spin{grid-column:1/-1}#courses{gap:7px 6px;grid-template-columns:repeat(3,minmax(0,1fr))}#courses button{font-size:14px;padding:2px 2px 4px}#courses canvas{width:46px;height:35px}#courses.gp button{font-size:14px}#courses.gp canvas{width:72px;height:55px}#iname small{font-size:12px}#cast{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#cast canvas{height:46px}#cast .long canvas{height:36px}.go{flex:1}.keys{font-size:14px;line-height:1.35;margin-top:6px}#s2 .row{gap:8px;margin-top:8px}#slot{left:16px;top:78px;margin:0;width:72px;height:72px}#iname{left:16px;right:130px;top:153px;text-align:left;font-size:14px}#map{width:100px;height:100px}#menu header{margin:12px 112px 0 12px;padding:6px 10px;gap:8px}#menu h1{font-size:18px}#menu header p{font-size:14px;margin-top:2px}}
+@media(max-height:480px){#s0,#v0{gap:7px 12px;padding:2px 0}.mode span{font-size:14px;line-height:1.25;display:block}.code{font-size:48px}#v2 .code{font-size:34px}#pad button{min-height:44px}#vmsg{margin-top:4px}#courses button{flex-direction:row;gap:5px;min-height:40px;padding:2px 4px;font-size:14px}#courses canvas{width:36px;height:28px}#tip{margin-top:5px}#hard{margin-top:5px}#s1 .nav,#s2 .nav,#s4 .nav{margin-top:4px}#menu header{margin:8px 12px;padding:4px 16px;gap:10px}#menu header img{width:40px}#menu h1{font-size:24px}#menu header p{margin:1px 0 0;font-size:15px;line-height:1.3}#v1 p{margin:0}#v1 #vlist{margin-top:3px}#courses em{right:auto;left:-6px;font-size:11px}#courses:not(.gp){gap:7px 8px;padding-top:4px}#courses.gp canvas{width:68px;height:52px}.panel{padding-top:7px;padding-bottom:8px}.keys{display:none}.panel{max-height:calc(100% - 78px)}#gear{grid-template-columns:repeat(6,minmax(0,1fr))}#gear canvas{height:36px}#gear button{padding:3px 2px;font-size:14px;line-height:1.1}#gach{grid-template-columns:auto minmax(0,230px) minmax(0,260px);gap:4px 22px}#mach{width:104px}#pt{font-size:24px}#odds{margin:3px 0;gap:1px}#odds li{font-size:14px}#odds i{height:11px}.ginfo p{font-size:14px;line-height:1.25}.ginfo #pt{font-size:24px}#spin{grid-column:auto;font-size:21px;padding:10px 12px}#pcard{left:auto;right:3vw;bottom:50%;width:48vw;transform:translateY(50%);padding:8px 16px 12px}#pcard h2{font-size:25px}#pstar i{font-size:30px}#pcard p{margin-top:3px}#pcard .row{margin-top:8px}#pcard.show{animation-name:up2}@keyframes up2{from{transform:translate(60px,50%);opacity:0}}#cast .long canvas{height:28px}.gbot{display:flex;flex-direction:row-reverse;align-items:center;gap:12px;padding:5px 0 0}.gbot #gtip{flex:1;padding:3px 10px;font-size:15px;line-height:1.2}#gtip b{font-size:16px}#gtip span{display:inline}.gbot .row{margin:0 auto 0 0;flex-wrap:nowrap}.gtop{padding:2px 4px 6px}.mode{padding:8px 12px}.mode b{font-size:21px}#cast canvas{height:38px}#cast{grid-template-columns:repeat(8,minmax(0,1fr))}#face{display:none}}
 #party{position:fixed;inset:0;overflow:hidden;background:#8fd3ff}
 #zcv{position:absolute;inset:0;width:100%;height:100%}
 #zcap{position:absolute;left:10px;right:10px;top:58px;text-align:center;font:700 clamp(16px,2.6vh,24px)/1.25 "Hachi Maru Pop","Yomogi",cursive;color:var(--paper);paint-order:stroke;-webkit-text-stroke:6px var(--ink);word-break:keep-all;overflow-wrap:anywhere;pointer-events:none}
@@ -206,32 +208,32 @@ body.touch #place{bottom:118px;font-size:56px}
       <button id="mx" class="mode"><b>ガチャと そうび</b><span id="mxs"></span></button>
     </div>
     <div id="s1" class="step" hidden>
-      <div id="courses" role="group" aria-label="コース"></div>
+      <div class="fit"><div id="courses" role="group" aria-label="コース"></div>
+      <div id="hard" role="group" aria-label="むずかしい コース" hidden><span>むずかしい コース</span><button id="hy">でる</button><button id="hn">でない</button></div></div>
       <p id="tip"></p>
-      <div id="hard" role="group" aria-label="むずかしい コース" hidden><span>むずかしい コース</span><button id="hy">でる</button><button id="hn">でない</button></div>
       <div class="row nav"><button class="sub" data-go="0">もどる</button><button class="go" id="next1">つぎへ</button></div>
     </div>
     <div id="s2" class="step" hidden>
-      <p id="picked" class="whos"></p>
+      <div class="fit"><p id="picked" class="whos"></p>
       <div id="cast" role="group" aria-label="キャラクター"></div>
       <div class="row">
         <div id="stats"></div>
         <div id="levels" role="group" aria-label="つよさ"></div>
       </div>
+      <p class="keys" id="help"><kbd>↑</kbd> アクセル　<kbd>↓</kbd> ブレーキ　<kbd>←</kbd> <kbd>→</kbd> ハンドル　<kbd>Space</kbd> アイテム　<kbd>P</kbd> とめる</p></div>
       <div class="row nav"><button class="sub" data-go="1">もどる</button><button class="go" id="start">スタート</button></div>
-      <p class="keys" id="help"><kbd>↑</kbd> アクセル　<kbd>↓</kbd> ブレーキ　<kbd>←</kbd> <kbd>→</kbd> ハンドル　<kbd>Space</kbd> アイテム　<kbd>P</kbd> とめる</p>
     </div>
     <div id="s4" class="step" hidden>
-      <div id="v0"><button id="vmake" class="mode"><b>へやを つくる</b><span>4つの すうじが でるよ</span></button><button id="vjoin" class="mode"><b>へやに はいる</b><span>あいての すうじを いれるよ</span></button></div>
+      <div class="fit"><div id="v0"><button id="vmake" class="mode"><b>へやを つくる</b><span>4つの すうじが でるよ</span></button><button id="vjoin" class="mode"><b>へやに はいる</b><span>あいての すうじを いれるよ</span></button></div>
       <div id="v1" hidden><p>へやの ばんごう</p><p id="vnum" class="code"></p><p id="vlist" class="whos"></p></div>
       <div id="v2" hidden><p id="vin" class="code"></p><div id="pad" role="group" aria-label="すうじ"></div></div>
-      <p id="vmsg" role="status"></p>
+      <p id="vmsg" role="status"></p></div>
       <div class="row nav"><button class="sub" id="vback">もどる</button><button class="go" id="vgo" hidden></button></div>
     </div>
     <div id="s3" class="step" hidden>
       <div class="gtop"><div id="tabs" role="group" aria-label="ガチャと そうび"></div></div>
-      <div id="gach"><canvas id="mach" width="264" height="324" aria-hidden="true"></canvas><div class="ginfo"><p>もっている ポイント</p><p id="pt"></p><ul id="odds" aria-label="でやすさ"></ul><p id="got"></p></div><button class="go" id="spin"></button></div>
-      <div id="gear" role="group" aria-label="そうび"></div>
+      <div class="fit"><div id="gach"><canvas id="mach" width="264" height="324" aria-hidden="true"></canvas><div class="ginfo"><p>もっている ポイント</p><p id="pt"></p><ul id="odds" aria-label="でやすさ"></ul><p id="got"></p></div><button class="go" id="spin"></button></div>
+      <div id="gear" role="group" aria-label="そうび"></div></div>
       <div class="gbot"><div id="gtip" role="status"></div>
       <div class="row nav"><button class="sub" data-go="0">もどる</button></div></div>
     </div>
@@ -1095,8 +1097,9 @@ function overlay(){face(G.mode==='pause'?'':rankAll().indexOf(G.me)<3?'joy':'hit
 function list(){if(GP){$('olist').innerHTML=(GP.end?standing():rankAll()).map((k,i)=>`<li class="${k.me?'me':''}"><span>${i+1}い</span><span>${k.c.n}${k.me?'（きみ）':k.pal?`（${k.pal}ばん）`:''}</span><span>${GP.end?'':`+${PTS[i]}　`}${total(k)}てん</span></li>`).join('');return}
  $('olist').innerHTML=rankAll().map((k,i)=>`<li class="${k.me?'me':k.pal?'pal p'+k.pal:''}"><span>${i+1}い</span><span>${k.c.n}${k.me?'（きみ）':k.pal?`（${k.pal}ばん）`:''}</span><span>${k.done?fmt(k.done):'はしってる'}</span></li>`).join('');if(VS&&G.duo){const w=G.karts.some(k=>k.pal&&!k.done);$('oagain').disabled=w;$('oagain').textContent=w?'みんなを まっているよ':'つぎの しょうぶ'}}
 function toMenu(to=0){clear();GP=null;if(course!==home)setCourse(home);G.mode='menu';menuStep=to;$('menu').hidden=false;$('over').hidden=$('hud').hidden=$('touch').hidden=$('pause').hidden=true;$('mute').hidden=false;preview();focusStep()}
+const more=()=>{for(const q of document.querySelectorAll('.fit'))q.classList.toggle('more',q.scrollHeight>q.clientHeight+6)};
 const focusStep=()=>$(['mg','next1','start','tab'+tab,'vmake'][menuStep]).focus({preventScroll:true});
-function goStep(n){menuStep=n;if(n===0&&gpOn){home=clamp(store.get('course',0)|0,0,COURSES.length-1);setCourse(home)}preview();document.querySelector('.panel').scrollTop=0;focusStep()}
+function goStep(n){menuStep=n;if(n===0&&gpOn){home=clamp(store.get('course',0)|0,0,COURSES.length-1);setCourse(home)}preview();for(const q of document.querySelectorAll('.panel,.fit'))q.scrollTop=0;focusStep()}
 function setPause(on){if(VS&&G.duo){vsPause(on);return}if(on&&G.mode==='race'){G.mode='pause';if(engG)engG.gain.value=0;overlay()}else if(!on&&G.mode==='pause'){G.mode='race';$('over').hidden=true;document.activeElement?.blur()}}
 
 /* ---------- 描画 ---------- */
@@ -1137,7 +1140,7 @@ function preview(){if(show)scene.remove(show.g);show=model(CAST[pick],true);show
  $('lead').textContent=['あそびかたを えらんでね',gpOn?'この 3コースで しょうぶ！':'コースを えらんでね','キャラクターを えらんでね','ガチャと そうび','みんなで たいせん'][menuStep];
  $('tip').textContent=gpOn?'':C.n+'　'+C.tip;$('hard').hidden=!gpOn;$('hy').setAttribute('aria-pressed',hardOn);$('hn').setAttribute('aria-pressed',!hardOn);
  $('picked').textContent=gpOn?'グランプリ':'れんしゅう';
- const c=CAST[pick],e=bonus();$('stats').innerHTML=[['スピード',c.sp,(43+c.sp*.75)*e.sp/.75],['かそく',c.ac,(19+c.ac*2.2)*e.ac/2.2],['ハンドル',c.ha,(1.58+c.ha*.06)*e.ha/.06]].map(([n,v,p])=>`<span>${n}</span><i><b style="width:${v*18}%"></b><b class="plus" style="width:${Math.min(100-v*18,p*18)}%"></b></i>`).join('');vsUi()}
+ setTimeout(more);const c=CAST[pick],e=bonus();$('stats').innerHTML=[['スピード',c.sp,(43+c.sp*.75)*e.sp/.75],['かそく',c.ac,(19+c.ac*2.2)*e.ac/2.2],['ハンドル',c.ha,(1.58+c.ha*.06)*e.ha/.06]].map(([n,v,p])=>`<span>${n}</span><i><b style="width:${v*18}%"></b><b class="plus" style="width:${Math.min(100-v*18,p*18)}%"></b></i>`).join('');vsUi()}
 // ガチャと そうびの画面
 let tab=-1,tipId=null; // tab：-1=ガチャ 0〜2=そうび
 function shelf(){const can=bag.pt>=COST;$('mxs').textContent=can?`${bag.pt}ポイント。ガチャが まわせるよ！`:`${bag.pt}ポイント。はしって ためて まわそう`;if(menuStep!==3)return;
@@ -1264,7 +1267,7 @@ function partyDraw(){const now=performance.now(),dt=Math.min(.25,(now-Z.at)/1000
  Z.dark=calm?0:clamp((Z.dark||0)+(Z.roll!==null?dt*4:-dt*7),0,1);if(Z.dark>0&&a){const e=t-(Z.roll??t),end=Z.look?BAR:BAR*2,amp=Z.roll===null?0:(1-smooth(end*.6,end,e))*w*.24,X=ax*w+(a[0]-cx)*q*z+Math.sin(e*5.2)*amp,Y=ay*h+(a[1]-55-cy)*q*z+Math.sin(e*3.7)*amp*.35,R=105*q*z;x.fillStyle=`rgba(30,22,60,${.72*Z.dark})`;x.beginPath();x.rect(0,0,w,h);x.arc(X,Y,R,0,Math.PI*2,true);x.fill();x.lineWidth=5;x.strokeStyle=`rgba(255,236,120,${Z.dark})`;x.beginPath();x.arc(X,Y,R,0,7);x.stroke()}
  // ゆうしょうの あとは、紙ふぶきが ふりつづける
  if(won&&!calm){const e=t-Z.into[0];for(let i=0;i<54;i++){const sp=70+i%7*16,y=e*sp-20-(i*97%h);if(y<-20)continue;const Y=y%(h+40)-20,X=(i*131.7%w)+Math.sin(e*1.6+i)*22,f=Math.abs(Math.cos(e*4+i));x.save();x.translate(X,Y);x.rotate(e*1.3+i);x.fillStyle=COLS[i%6];x.strokeStyle='#3b3540';x.lineWidth=1.2;x.beginPath();x.rect(-5,-4*f-1,10,8*f+2);x.fill();x.stroke();x.restore()}}}
-function resize(){const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/Math.max(1,h);cam.updateProjectionMatrix()}
+let seenW=0,seenH=0;function resize(){const w=seenW=innerWidth,h=seenH=innerHeight;ren.setSize(w,h,false);more();cam.aspect=w/Math.max(1,h);cam.updateProjectionMatrix()}
 let flipT=0;
 function draw(dt){time+=dt;if(!calm&&(flipT-=dt)<0){flipT=.2;boil=(boil+1)%3;for(const t of flips)t.offset.x=boil/3}
  C.seaT.offset.set(time*.01,time*.006);padT.offset.y=-time*1.6;
@@ -1275,7 +1278,7 @@ function draw(dt){time+=dt;if(!calm&&(flipT-=dt)<0){flipT=.2;boil=(boil+1)%3;for
  // 箱は向きを変えず、上下にだけゆれる。となりの箱とは少しずらす
  for(const b of boxes)b.m.position.y=b.y+(calm?0:Math.sin(time*3+b.i*1.7)*.28)
  for(const p of parts)if(p.t>0){p.t-=dt;p.m.position.x+=p.vx*dt;p.m.position.y+=p.vy*dt;p.m.position.z+=p.vz*dt;p.m.scale.setScalar(Math.max(.001,p.s*p.t/p.l));p.m.quaternion.copy(cam.quaternion);if(p.t<=0)p.m.visible=false}
- if(G.mode==='menu'){const p=at(8);show.t+=dt;show.h=p.h+(calm?0:Math.max(0,Math.sin(show.t*.45-.6))*Math.PI*1.1);const h=at(8).h+.45,tall=cam.aspect<.8,flat=innerHeight<480&&cam.aspect>1.5,D=tall?(menuStep?24:19):flat?18:14,dy=tall?(menuStep?2.7:.4):flat?2.1:.9,sx=flat?-7:0,cx=p.x+Math.cos(h)*sx,cz=p.z-Math.sin(h)*sx;cam.fov=50;cam.updateProjectionMatrix();cam.position.set(cx+Math.sin(h)*D,p.y+3.4,cz+Math.cos(h)*D);cam.lookAt(cx,p.y-dy,cz);stand(show,p.x,p.y,p.z,show.h)}
+ if(G.mode==='menu'){const p=at(8);show.t+=dt;show.h=p.h+(calm?0:Math.max(0,Math.sin(show.t*.45-.6))*Math.PI*1.1);const h=at(8).h+.45,tall=cam.aspect<.8,flat=innerHeight<480&&cam.aspect>1.5,D=tall?(menuStep?24:19):flat?18:14,dy=tall?(menuStep===2||(menuStep===1&&!gpOn)?4.2:menuStep?2.7:.4):flat?2.1:.9,sx=flat?-7:0,cx=p.x+Math.cos(h)*sx,cz=p.z-Math.sin(h)*sx;cam.fov=50;cam.updateProjectionMatrix();cam.position.set(cx+Math.sin(h)*D,p.y+3.4,cz+Math.cos(h)*D);cam.lookAt(cx,p.y-dy,cz);stand(show,p.x,p.y,p.z,show.h)}
  else{chase(dt);G.karts.forEach(k=>pose(k,dt));}
  for(const r of C.rings){r.t=Math.max(0,r.t-dt);r.m.scale.setScalar(1+(calm?0:Math.sin(time*4+r.f)*.04)+r.t*.8)}
  for(const q of C.ghosts){const t=G.mode==='menu'?time:G.t,l=ghostLat(q,t);level3(q.m,q.f,l,.5+(calm?0:Math.abs(Math.sin(time*2.6+q.p))*.9));q.m.scale.x=(Math.cos(t*q.w+q.p)>0?-1:1)*.062}
@@ -1287,7 +1290,7 @@ function draw(dt){time+=dt;if(!calm&&(flipT-=dt)<0){flipT=.2;boil=(boil+1)%3;for
 let slow=0,seen=0;
 function adapt(ms){if(ms>200)return;slow+=ms;if(++seen<40)return;const avg=slow/seen;slow=seen=0;if(avg>21&&ratio>1){ratio=Math.max(1,ratio*.85);ren.setPixelRatio(ratio);resize()}}
 let last=0,resT=0;
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000||0);if(G.mode==='race'&&last)adapt(now-last);last=now;
+function loop(now){if(innerWidth!==seenW||innerHeight!==seenH)resize();requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000||0);if(G.mode==='race'&&last)adapt(now-last);last=now;
  if(G.mode==='pause'){draw(0);return}
  if(Z){partyMusic();partyDraw();return}
  if((G.mode==='menu'||G.mode==='result')&&(!F||F.done))menuMusic();if(F)return;
@@ -1467,7 +1470,7 @@ addEventListener('keydown',e=>{if(G.mode==='menu'&&/^([0-9]|Backspace)$/.test(e.
 $('mv').onclick=()=>{gpOn=false;vcode='';goStep(4);vsShow(0)};$('vmake').onclick=makeRoom;$('vjoin').onclick=()=>{vcode='';vsShow(2,'あいての がめんに でている 4つの すうじを おしてね')};
 $('vgo').onclick=()=>{if(heads()>1){setCourse(course);goStep(1)}};$('vback').onclick=()=>{const s=vstage;leave();vcode='';if(s)vsShow(0);else goStep(0)};
 addEventListener('pagehide',()=>{if(VS)send({m:'bye'})});
-const VER='48';
+const VER='49';
 if(location.hostname.endsWith('github.io'))(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v)||+v<=+VER||sessionStorage.getItem('ver')===v)return;sessionStorage.setItem('ver',v);await fetch(location.href,{cache:'reload'});if(G.mode==='menu')location.reload()}catch{}})();
 // 開いたらすぐ鳴らしてみる。ブラウザに止められたら、タイトル画面を1回おしてもらう
 {const T=$('title'),shut=()=>{if(T.hidden)return;audio();blip('go');T.hidden=true;focusStep()};T.onclick=shut;
@@ -1482,7 +1485,10 @@ $('zskip').onclick=partyEnd;addEventListener('keydown',e=>{if(Z&&e.code==='Escap
 $('mute').onclick=()=>{muted=!muted;store.set('mute',muted);if(master)master.gain.value=muted?0:.5;mt();blip('pick');$('mute').blur()};
 const touchHelp=()=>{document.body.classList.toggle('touch',isTouch);if(isTouch)$('help').textContent='アクセルは じどうだよ。がめんの どこでも ゆびを おいて、よこに すべらせると まがるよ。アイテムは したの ボタン。みぎでも ひだりでも おなじだよ！'};touchHelp();
 // 画面を回したあとにページが少しずれると、見えている場所と押せる場所が合わなくなるので、もとの位置にもどす
-addEventListener('resize',()=>{resize();for(const n of[0,350])setTimeout(()=>{if(scrollX||scrollY)scrollTo(0,0)},n)});addEventListener('orientationchange',()=>{padOff();setTimeout(resize,350)});resize();setCourse(course);toMenu(0);$('load').hidden=true;requestAnimationFrame(loop);
+addEventListener('resize',()=>{resize();for(const n of[0,350])setTimeout(()=>{if(scrollX||scrollY)scrollTo(0,0)},n)});addEventListener('orientationchange',()=>{padOff();for(const n of[350,900])setTimeout(()=>{resize();unzoom()},n)});
+// 回したあとに拡大されたままになった時は、もとの大きさにもどす
+function unzoom(){if((visualViewport?.scale||1)<1.01)return;const m=document.querySelector('meta[name=viewport]'),c=m.content;m.content='width=device-width,initial-scale=1.001,minimum-scale=1,maximum-scale=1.001';setTimeout(()=>{m.content=c;scrollTo(0,0);resize()},60)}
+resize();setCourse(course);toMenu(0);$('load').hidden=true;requestAnimationFrame(loop);
 window.kart={drawCup,get cup(){return cup},setHard,glideU,ghostLat,rankAll,get Z(){return Z},party,partyEnd,PIN,PWIN,get ac(){return ac},SONGS,get tune(){return[tune,beat]},ART,CAST,at,HANDLE,ren,scene,cam,G,get VS(){return VS},get P(){return P},get SEG(){return SEG},get LEN(){return LEN},COURSES,ITEMS,get GP(){return GP},setCourse,give,keys,step,draw,hud,control,use,bag,GEAR,bonus,pull,wear,preview,next,lift}; // 動作確認用
 }
 </script>
