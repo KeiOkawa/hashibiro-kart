@@ -127,6 +127,7 @@ button:disabled{opacity:.55;cursor:default}
 #stats{flex:1 1 230px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:15px;align-items:center}
 #stats i{display:block;height:12px;border:2px solid var(--ink);border-radius:var(--wob);background:var(--paper);overflow:hidden}
 #stats b{display:block;height:100%;background:#49a8f5}
+#toast{position:fixed;left:50%;top:104px;transform:translateX(-50%);z-index:30;width:max-content;max-width:calc(100vw - 32px);padding:8px 18px;text-align:center;background:var(--paper);border:4px solid var(--ink);border-radius:var(--wob);font-size:16px;pointer-events:none}
 #levels{display:flex;gap:6px}
 #tilt{display:none;white-space:nowrap;align-items:center;gap:6px}body.touch #tilt{display:flex;flex:1 1 auto}.ptop{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-bottom:6px}.ptop .whos{margin:0}#tilt button{padding:0 14px}#tilt button[aria-pressed=true]{background:#d5f0a8}#tmsg{margin-top:4px;font-size:15px}
 #tbar{position:relative;flex:1;min-width:50px;max-width:150px;height:16px;background:var(--paper);border:3px solid var(--ink);border-radius:10px}#tbar::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink)}#tbar b{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--red);border:3px solid var(--ink)}
@@ -265,6 +266,7 @@ body.touch #place{bottom:118px;font-size:56px}
   <div><button data-k="item">アイテム</button></div><div><button data-k="item">アイテム</button></div>
 </div>
 <section id="party" aria-label="ひょうしょうしき" hidden><canvas id="zcv" aria-hidden="true"></canvas><div id="zcap" role="status"><p id="zrank"></p><h2 id="zname"></h2><p id="zpt"></p></div><button id="zskip" class="sub">とばす</button></section>
+<p id="toast" role="status" hidden></p>
 <div id="tools"><button id="mute" hidden></button><button id="pause" hidden>とめる</button></div>
 <section id="over" class="screen" hidden><div class="card">
   <canvas id="face" width="240" height="240" aria-hidden="true"></canvas>
@@ -1175,7 +1177,7 @@ function hud(){const r=rankAll(),me=G.me,i=r.indexOf(me)+1;$('place').innerHTML=
 function preview(){if(show)scene.remove(show.g);show=model(CAST[pick],true);show.h=at(8).h;show.t=0;scene.add(show.g);
  document.querySelectorAll('#cast button').forEach((b,i)=>b.setAttribute('aria-pressed',i===pick));document.querySelectorAll('#levels button').forEach((b,i)=>b.setAttribute('aria-pressed',i===level));document.querySelectorAll('#courses button').forEach((b,i)=>{const o=gpOn?cup.indexOf(i):-1;b.hidden=gpOn&&o<0;b.style.order=gpOn?o:0;b.setAttribute('aria-pressed',i===course||o>=0);b.querySelector('b').textContent=o>=0?o+1:''});
  $('courses').classList.toggle('gp',gpOn);for(let i=0;i<5;i++)$('s'+i).hidden=i!==menuStep;shelf();
- $('lead').textContent=['あそびかたを えらんでね',gpOn?'この 3コースで しょうぶ！':'コースを えらんでね','キャラクターを えらんでね','ガチャと そうび','みんなで たいせん'][menuStep];
+ $('lead').textContent=[navigator.onLine===false?'オフラインで あそべるよ':'あそびかたを えらんでね',gpOn?'この 3コースで しょうぶ！':'コースを えらんでね','キャラクターを えらんでね','ガチャと そうび','みんなで たいせん'][menuStep];
  $('tip').textContent=gpOn?'':C.n+'　'+C.tip;$('hard').hidden=!gpOn;$('hy').setAttribute('aria-pressed',hardOn);$('hn').setAttribute('aria-pressed',!hardOn);
  $('picked').textContent=gpOn?'グランプリ':'れんしゅう';
  setTimeout(more);const c=CAST[pick],e=bonus();$('stats').innerHTML=[['スピード',c.sp,(43+c.sp*.75)*e.sp/.75],['かそく',c.ac,(19+c.ac*2.2)*e.ac/2.2],['ハンドル',c.ha,(1.58+c.ha*.06)*e.ha/.06]].map(([n,v,p])=>`<span>${n}</span><i><b style="width:${v*18}%"></b><b class="plus" style="width:${Math.min(100-v*18,p*18)}%"></b></i>`).join('');vsUi()}
@@ -1528,7 +1530,17 @@ addEventListener('keydown',e=>{if(G.mode==='menu'&&/^([0-9]|Backspace)$/.test(e.
 $('mv').onclick=()=>{gpOn=false;vcode='';goStep(4);vsShow(0)};$('vmake').onclick=makeRoom;$('vjoin').onclick=()=>{vcode='';vsShow(2,'あいての がめんに でている 4つの すうじを おしてね')};
 $('vgo').onclick=()=>{if(heads()>1){setCourse(course);goStep(1)}};$('vback').onclick=()=>{const s=vstage;leave();vcode='';if(s)vsShow(0);else goStep(0)};
 addEventListener('pagehide',()=>{if(VS)send({m:'bye'})});
-const VER='51';
+const VER='52';
+for(const n of['online','offline'])addEventListener(n,()=>{if(G.mode==='menu'&&!VS&&!F)preview()});
+// 電波がなくても開けるように、スマホの中に保存する（sw.js）。GitHub のページだけ
+if('serviceWorker'in navigator&&(location.hostname.endsWith('github.io')||/[?&]sw\b/.test(location.search)))(async()=>{try{
+ await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});const reg=await navigator.serviceWorker.ready;
+ // ゲームに出てくる文字の形を、ぜんぶ先にもらっておく（漢字は画面に出ないので のぞく）
+ const cs=[...new Set(document.documentElement.innerHTML)].map(c=>c.codePointAt(0)).filter(c=>c>31&&!(c>=0x3400&&c<=0x9fff)),css=await(await fetch(document.querySelector('link[href*="fonts.googleapis"]').href)).text();
+ const fonts=css.split('@font-face').slice(1).filter(f=>{const m=f.match(/unicode-range:([^;}]+)/);return!m||m[1].split(',').some(r=>{const[x,y=x]=r.trim().slice(2).split('-').map(h=>parseInt(h,16));return cs.some(c=>c>=x&&c<=y)})}).map(f=>f.match(/url\(([^)]+)\)/)[1]),ch=new MessageChannel();
+ const ok=await new Promise(r=>{ch.port1.onmessage=e=>r(e.data);reg.active.postMessage({fonts},[ch.port2]);setTimeout(()=>r(false),60000)});kart.saved=ok;if(!ok||store.get('off',false))return;
+ if(!/Firefox/.test(navigator.userAgent))navigator.storage?.persist?.().catch(()=>{});
+ const q=setInterval(()=>{if(!$('title').hidden||G.mode!=='menu'||F)return;clearInterval(q);store.set('off',true);$('toast').textContent='でんぱが なくても あそべるように なったよ！';$('toast').hidden=false;setTimeout(()=>$('toast').hidden=true,5000)},400)}catch{}})();
 if(location.hostname.endsWith('github.io'))(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v)||+v<=+VER||sessionStorage.getItem('ver')===v)return;sessionStorage.setItem('ver',v);await fetch(location.href,{cache:'reload'});if(G.mode==='menu')location.reload()}catch{}})();
 // 開いたらすぐ鳴らしてみる。ブラウザに止められたら、タイトル画面を1回おしてもらう
 {const T=$('title'),shut=()=>{if(T.hidden)return;audio();blip('go');T.hidden=true;focusStep()};T.onclick=shut;
