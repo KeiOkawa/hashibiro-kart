@@ -10,6 +10,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ハシビロカート">
 <meta name="claude:search" content="子供の落書きのようなハシビロコウがカートに乗り、湿地、砂漠、星空、雪山、桜、ジャングル、お菓子、海の底、火山、宇宙、雲の山、遊園地の12コース。練習と3コースのグランプリがあるレースゲーム。カバ、カメ、カピバラ、ウーパールーパー、ペンギン、コツメカワウソ、ゾウの7ひきと競走し、坂やジャンプを越え、アイテムを使って1位をめざす。グランプリでもらえるポイントでガチャを回し、ぼうしやタイヤを付けられる。クレヨン画の景色に、ハスやパピルス、世界の名所が並ぶ。スマホとキーボードに対応。マリオカート風のカートレース。">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hachi+Maru+Pop&family=Yomogi&display=swap">
@@ -127,10 +129,6 @@ button:disabled{opacity:.55;cursor:default}
 #stats{flex:1 1 230px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:15px;align-items:center}
 #stats i{display:block;height:12px;border:2px solid var(--ink);border-radius:var(--wob);background:var(--paper);overflow:hidden}
 #stats b{display:block;height:100%;background:#49a8f5}
-#bk{z-index:19;background:rgba(255,253,246,.7);align-items:center;justify-content:center;padding:12px}#bk h2{margin:0;font-size:25px}#bk .card{padding:14px 20px}#bk p{font-size:16px;word-break:keep-all;overflow-wrap:anywhere}#bk .row{margin-top:8px}
-#bk #bkcode{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin:8px 0 0;padding:8px 6px;background:#fff3b8;border:3px dashed var(--ink);border-radius:var(--wob);font-size:23px;letter-spacing:.08em;user-select:text;-webkit-user-select:text}
-#bk hr{margin:12px 0 0;border:0;border-top:3px dotted var(--ink)}#bkin{display:block;width:100%;margin-top:6px;padding:8px 10px;font:700 18px/1.4 "Yomogi",sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:var(--wob);resize:none;user-select:text;-webkit-user-select:text;touch-action:manipulation}
-#bkgo{position:relative}#bkgo.new::after{content:'';position:absolute;right:-7px;top:-7px;width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid var(--ink)}
 #toast{position:fixed;left:50%;top:104px;transform:translateX(-50%);z-index:30;width:max-content;max-width:calc(100vw - 32px);padding:8px 18px;text-align:center;background:var(--paper);border:4px solid var(--ink);border-radius:var(--wob);font-size:16px;pointer-events:none}
 #levels{display:flex;gap:6px}
 #tilt{display:none;white-space:nowrap;align-items:center;gap:6px}body.touch #tilt{display:flex;flex:1 1 auto}.ptop{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-bottom:6px}.ptop .whos{margin:0}#tilt button{padding:0 14px}#tilt button[aria-pressed=true]{background:#d5f0a8}#tmsg{margin-top:4px;font-size:15px}
@@ -252,7 +250,7 @@ body.touch #place{bottom:118px;font-size:56px}
       <div class="fit"><div id="gach"><canvas id="mach" width="264" height="324" aria-hidden="true"></canvas><div class="ginfo"><p>もっている ポイント</p><p id="pt"></p><ul id="odds" aria-label="でやすさ"></ul><p id="got"></p></div><button class="go" id="spin"></button></div>
       <div id="gear" role="group" aria-label="そうび"></div></div>
       <div class="gbot"><div id="gtip" role="status"></div>
-      <div class="row nav"><button class="sub" data-go="0">もどる</button><button class="sub" id="bkgo">あいことばで ほぞん</button></div></div>
+      <div class="row nav"><button class="sub" data-go="0">もどる</button></div></div>
     </div>
   </div>
 </section>
@@ -270,17 +268,6 @@ body.touch #place{bottom:118px;font-size:56px}
   <div><button data-k="item">アイテム</button></div><div><button data-k="item">アイテム</button></div>
 </div>
 <section id="party" aria-label="ひょうしょうしき" hidden><canvas id="zcv" aria-hidden="true"></canvas><div id="zcap" role="status"><p id="zrank"></p><h2 id="zname"></h2><p id="zpt"></p></div><button id="zskip" class="sub">とばす</button></section>
-<section id="bk" class="screen" role="dialog" aria-modal="true" aria-labelledby="bkt" hidden><div class="card">
-  <h2 id="bkt">あいことばで ほぞん</h2>
-  <p>これを うつして おけば、データが きえても ポイントと そうびを もとに もどせるよ</p>
-  <p id="bkcode"></p>
-  <div class="row"><button class="go" id="bkcopy">コピーする</button></div>
-  <p id="bkhow" role="status">メモや LINEに はって おこう。がめんの しゃしんでも いいよ</p>
-  <hr><p>あいことばで もとに もどす</p>
-  <textarea id="bkin" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="あいことば" placeholder="ここに いれてね"></textarea>
-  <p id="bkmsg" role="status"></p>
-  <div class="row"><button class="sub" id="bkback">とじる</button><button class="sub" id="bkok">もどす</button></div>
-</div></section>
 <p id="toast" role="status" hidden></p>
 <div id="tools"><button id="mute" hidden></button><button id="pause" hidden>とめる</button></div>
 <section id="over" class="screen" hidden><div class="card">
@@ -617,15 +604,19 @@ const COST=100,START=300,LVMAX=5,BACK=50,GPPT=[100,70,50,40,30,20,15,10],ONEPT=[
 for(const id in GEAR)GEAR[id].cv=ART.still(GEAR[id].k||'g_'+id,2);
 const bag=(()=>{const o=store.get('bag',null)||{},own={},on={};for(const id in GEAR){const l=Math.floor(+o.own?.[id]);if(l>0)own[id]=Math.min(LVMAX,l)}for(const[s]of SLOTS){const id=o.on?.[s];if(own[id]&&GEAR[id].s===s)on[s]=id}return{pt:Math.max(0,Math.floor(+o.pt)||0),gift:o.gift?1:0,own,on}})();
 // さいしょに 300ポイントを 1回だけ わたす（gift は わたした しるし）
-const keep=()=>store.set('bag',bag);
-// あいことば：ポイントと そうびを 28文字の ひらがなにする。ORD の並びは変えない（変えると前の あいことばが読めなくなる。増やす時は BKV を上げて分ける）
-const KANA='あいうえおかきくけこさしすせそたちつてとなにのひふまみむもやゆよ',BKV=1n,PTMAX=1048575,ORD='straw cap party chef lily crown helmet knit pirate wizard kabuto wood donut flower spike cloud rainbow melon soccer snow gear flame clover bell fish wing lotus egg rice bean magnet cherry sky'.split(' ');
+const keep=()=>{store.set('bag',bag);carry()};
+// iPhone は、ホーム画面のアプリと Safari で 保存場所が分かれる。Safari で開いている間は、ポイントと そうびを
+// アドレスの # の後ろに書いておき、ホーム画面に追加したアプリを はじめて開いた時に、そこから引き継ぐ。
+// ORD の並びは変えない（変えると前のアドレスが読めなくなる。増やす時は BKV を上げて分ける）
+const KANA='abcdefghijklmnopqrstuvwxyz234567',BKV=1n,PTMAX=1048575,ORD='straw cap party chef lily crown helmet knit pirate wizard kabuto wood donut flower spike cloud rainbow melon soccer snow gear flame clover bell fish wing lotus egg rice bean magnet cherry sky'.split(' ');
 const bkSum=v=>{let h=2166136261;for(const c of v.toString(36))h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return BigInt((h^h>>>13)&0xfffff)};
 const bkSlot=(s,i)=>{const l=ORD.filter(id=>GEAR[id].s===s);return i===undefined?l:l[i]};
-function bkMake(b=bag){let v=BKV;const add=(n,m)=>{v=v*BigInt(m)+BigInt(n)};add(Math.min(PTMAX,b.pt),PTMAX+1);for(const id of ORD)add(b.own[id]||0,LVMAX+1);for(const[s]of SLOTS)add(bkSlot(s).indexOf(b.on[s])+1,bkSlot(s).length+1);v=v<<20n|bkSum(v);let o='';for(let i=0;i<28;i++){o=KANA[Number(v&31n)]+o;v>>=5n}return o.match(/.{4}/g)}
-function bkRead(t){t=[...t.slice(t.lastIndexOf('】')+1)].map(c=>c>='ァ'&&c<='ヶ'?String.fromCharCode(c.charCodeAt(0)-96):c).filter(c=>!/[\s・、。,.]/.test(c));if(t.length!==28||t.some(c=>!KANA.includes(c)))return null;let v=0n;for(const c of t)v=v<<5n|BigInt(KANA.indexOf(c));const sum=v&0xfffffn;v>>=20n;if(bkSum(v)!==sum)return null;
+function bkMake(b=bag){let v=BKV;const add=(n,m)=>{v=v*BigInt(m)+BigInt(n)};add(Math.min(PTMAX,b.pt),PTMAX+1);for(const id of ORD)add(b.own[id]||0,LVMAX+1);for(const[s]of SLOTS)add(bkSlot(s).indexOf(b.on[s])+1,bkSlot(s).length+1);v=v<<20n|bkSum(v);let o='';for(let i=0;i<28;i++){o=KANA[Number(v&31n)]+o;v>>=5n}return o}
+function bkRead(t){if(!/^[a-z2-7]{28}$/.test(t))return null;let v=0n;for(const c of t)v=v<<5n|BigInt(KANA.indexOf(c));const sum=v&0xfffffn;v>>=20n;if(bkSum(v)!==sum)return null;
  const take=m=>{const n=Number(v%BigInt(m));v/=BigInt(m);return n},own={},on={};for(const[s]of[...SLOTS].reverse()){const i=take(bkSlot(s).length+1);if(i)on[s]=bkSlot(s,i-1)}for(const id of[...ORD].reverse()){const l=take(LVMAX+1);if(l)own[id]=l}const pt=take(PTMAX+1);if(v!==BKV)return null;for(const s in on)if(!own[on[s]])delete on[s];return{pt,own,on}}
-const bkKey=()=>JSON.stringify(ORD.map(id=>bag.own[id]||0)),bkNew=()=>Object.keys(bag.own).length>0&&store.get('bk','')!==bkKey(); // まだ うつしていない そうびが あるか
+function carry(){if(navigator.standalone===false)try{history.replaceState(null,'','#d='+bkMake())}catch{}}
+let carried=false;if(navigator.standalone===true&&!store.get('bag',null)){const b=bkRead(location.hash.slice(3));if(b){Object.assign(bag,b,{gift:1});carried=true;keep()}}
+carry();
 if(!bag.gift){bag.gift=1;bag.pt+=START;keep()}
 const power=(id,l=bag.own[id]||1)=>Object.entries(GEAR[id].e).map(([k,v])=>[k,v*(1+.15*(l-1))]);
 const bonus=(on=bag.on,own=bag.own)=>{const o={};for(const k in EFF)o[k]=0;for(const[s]of SLOTS)if(on[s])for(const[k,v]of power(on[s],own[on[s]]||1))o[k]=Math.min(EFF[k][1],o[k]+v);return o};
@@ -1206,18 +1197,12 @@ function preview(){if(show)scene.remove(show.g);show=model(CAST[pick],true);show
  setTimeout(more);const c=CAST[pick],e=bonus();$('stats').innerHTML=[['スピード',c.sp,(43+c.sp*.75)*e.sp/.75],['かそく',c.ac,(19+c.ac*2.2)*e.ac/2.2],['ハンドル',c.ha,(1.58+c.ha*.06)*e.ha/.06]].map(([n,v,p])=>`<span>${n}</span><i><b style="width:${v*18}%"></b><b class="plus" style="width:${Math.min(100-v*18,p*18)}%"></b></i>`).join('');vsUi()}
 // ガチャと そうびの画面
 let tab=-1,tipId=null; // tab：-1=ガチャ 0〜2=そうび
-function shelf(){const can=bag.pt>=COST;$('mxs').textContent=can?`${bag.pt}ポイント。ガチャが まわせるよ！`:`${bag.pt}ポイント。はしって ためて まわそう`;if(menuStep!==3)return;$('bkgo').classList.toggle('new',bkNew());
+function shelf(){const can=bag.pt>=COST;$('mxs').textContent=can?`${bag.pt}ポイント。ガチャが まわせるよ！`:`${bag.pt}ポイント。はしって ためて まわそう`;if(menuStep!==3)return;
  $('pt').innerHTML=bag.pt+'<small>ポイント</small>';$('spin').disabled=!can;$('spin').innerHTML=can?`ガチャを まわす<small>1かい ${COST}ポイント</small>`:`あと ${COST-bag.pt}ポイント<small>レースで ためよう</small>`;$('got').textContent=`あつめた かず ${Object.keys(bag.own).length} / ${Object.keys(GEAR).length}`;
  $('gach').hidden=tab>=0;$('gear').hidden=$('gtip').hidden=tab<0;for(let i=-1;i<SLOTS.length;i++)$('tab'+i).setAttribute('aria-pressed',i===tab);if(tab<0)return;const s=SLOTS[tab][0];
  // もっている ものを先に、大きく見せる
  for(const b of $('gear').children){const id=b.dataset.id,l=bag.own[id],on=bag.on[s]===id,q='★'.repeat(GEAR[id].r);b.hidden=GEAR[id].s!==s;b.className=l?'':'no';b.style.order=l?0:1;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',l?`${GEAR[id].n} ${q} レベル${l}${on?' つけてる':''}`:'まだ もっていない '+q);b.querySelector('span').textContent=l?GEAR[id].n:'';b.querySelector('small').textContent=q+(l?' レベル'+l:'');b.querySelector('em').hidden=!on}
  const id=tipId&&GEAR[tipId].s===s?tipId:bag.on[s];$('gtip').innerHTML=!id?'<span>えを おすと、つけたり はずしたり できるよ</span>':bag.own[id]?`<b>${GEAR[id].n}</b>${bag.on[s]===id?'':'おすと つけられるよ'}<span>${tell(id)}</span>`:'<span>まだ もっていないよ。ガチャで でるかも！</span>'}
-let bkGot=null;const bkWhat=b=>`${b.pt}ポイント・そうび ${Object.keys(b.own).length}こ`,bkText=()=>'【ハシビロカートの あいことば】\n'+bkMake().join(' ');
-function bkOpen(){bkGot=null;$('bkcode').replaceChildren(...bkMake().map(q=>Object.assign(document.createElement('span'),{textContent:q})));$('bkhow').textContent='メモや LINEに はって おこう。がめんの しゃしんでも いいよ';$('bkin').value='';$('bkmsg').textContent='';$('bkok').textContent='もどす';$('bk').hidden=false;$('bk').firstElementChild.scrollTop=0;$('bkback').focus({preventScroll:true});store.set('bk',bkKey());$('bkgo').classList.remove('new')}
-function bkShut(){$('bk').hidden=true;$('bkgo').focus({preventScroll:true})}
-async function bkCopy(){let ok=false;try{await navigator.clipboard.writeText(bkText());ok=true}catch{const a=document.createElement('textarea');a.value=bkText();a.style.cssText='position:fixed;top:0;left:0;opacity:0;user-select:text;-webkit-user-select:text';$('bk').append(a);a.select();a.setSelectionRange(0,999);try{ok=document.execCommand('copy')}catch{}a.remove()}$('bkhow').textContent=ok?'コピーしたよ！ メモや LINEに はって おいてね':'コピーが できなかったよ。がめんの しゃしんを とってね'}
-function bkTry(){if(!bkGot){bkGot=bkRead($('bkin').value);$('bkmsg').textContent=bkGot?`${bkWhat(bkGot)} に もどすよ。いまの ${bkWhat(bag)} は きえるよ。いいかな？`:'あいことばが ちがうみたい。もういちど たしかめてね（28もじ）';$('bkok').textContent=bkGot?'いいよ！':'もどす';$('bkok').scrollIntoView({block:'nearest'});return}
- const b=bkGot;bag.pt=b.pt;for(const k in bag.own)delete bag.own[k];Object.assign(bag.own,b.own);for(const k in bag.on)delete bag.on[k];Object.assign(bag.on,b.on);bag.gift=1;keep();store.set('bk',bkKey());tipId=null;preview();bkShut();toast(`もとに もどったよ！　${bkWhat(bag)}`)}
 let toastN=0;function toast(t){const n=++toastN;$('toast').textContent=t;$('toast').hidden=false;setTimeout(()=>{if(n===toastN)$('toast').hidden=true},5000)}
 function wear(id,on=true){const s=GEAR[id].s;if(on)bag.on[s]=id;else delete bag.on[s];keep();preview()}
 /* ガチャの えんしゅつ：きかいが回る → カプセルが落ちる → 3回ゆれる（色が変わると めずらしい） → おして開ける → 紙ふぶき
@@ -1426,7 +1411,6 @@ CAST.forEach((c,i)=>$('c'+i).onclick=()=>{pick=i;store.set('pick',i);preview();t
 [['','ガチャ'],...SLOTS].forEach((q,j)=>{const i=j-1,b=document.createElement('button');b.id='tab'+i;b.textContent=q[1];b.onclick=()=>{tab=i;tipId=null;shelf();document.querySelector('.panel').scrollTop=0};$('tabs').append(b)});
 for(const id in GEAR){const b=document.createElement('button');b.dataset.id=id;b.append(GEAR[id].cv,document.createElement('span'),document.createElement('small'),Object.assign(document.createElement('em'),{textContent:'つけてる'}));b.onclick=()=>{tipId=id;if(bag.own[id])wear(id,bag.on[GEAR[id].s]!==id);else shelf()};$('gear').append(b)}
 $('odds').innerHTML=ODDS.map((o,i)=>`<li>${'★'.repeat(i+1)}<i><b style="width:${o}%;background:${CAPC[i]}"></b></i><em>${o}%</em></li>`).reverse().join('');{const m=$('mach').getContext('2d');m.drawImage(mach,0,0,264,324);m.lineCap='round';for(const[l,k]of[[18,'#3b3540'],[10,'#f0432f']]){m.lineWidth=l;m.strokeStyle=k;m.beginPath();m.moveTo(114,240);m.lineTo(150,240);m.stroke()}}
-$('bkgo').onclick=bkOpen;$('bkback').onclick=bkShut;$('bkcopy').onclick=bkCopy;$('bkok').onclick=bkTry;$('bkin').oninput=()=>{bkGot=null;$('bkmsg').textContent='';$('bkok').textContent='もどす'};$('bk').addEventListener('keydown',e=>{if(e.key==='Escape')bkShut()});
 $('mx').onclick=()=>{tab=-1;goStep(3)};$('ogacha').onclick=()=>{tab=-1;toMenu(3)};$('pon').addEventListener('pointerdown',e=>{if(!e.button&&!e.target.closest('#pcard.show'))tapPon()});$('spin').onclick=$('pagain').onclick=gacha;$('pclose').onclick=shutPon;
 addEventListener('keydown',e=>{if(!F)return;if(F.done){if(e.code==='Escape')shutPon()}else if(['Space','Enter','Escape'].includes(e.code)){e.preventDefault();if(!e.repeat)tapPon()}});
 const start=()=>{if(gpOn)GP={i:0,list:cup,pts:CAST.map(()=>0),end:false};newRace()};
@@ -1561,7 +1545,7 @@ addEventListener('keydown',e=>{if(G.mode==='menu'&&/^([0-9]|Backspace)$/.test(e.
 $('mv').onclick=()=>{gpOn=false;vcode='';goStep(4);vsShow(0)};$('vmake').onclick=makeRoom;$('vjoin').onclick=()=>{vcode='';vsShow(2,'あいての がめんに でている 4つの すうじを おしてね')};
 $('vgo').onclick=()=>{if(heads()>1){setCourse(course);goStep(1)}};$('vback').onclick=()=>{const s=vstage;leave();vcode='';if(s)vsShow(0);else goStep(0)};
 addEventListener('pagehide',()=>{if(VS)send({m:'bye'})});
-const VER='53';
+const VER='54';
 for(const n of['online','offline'])addEventListener(n,()=>{if(G.mode==='menu'&&!VS&&!F)preview()});
 // 電波がなくても開けるように、スマホの中に保存する（sw.js）。GitHub のページだけ
 if('serviceWorker'in navigator&&(location.hostname.endsWith('github.io')||/[?&]sw\b/.test(location.search)))(async()=>{try{
@@ -1570,11 +1554,11 @@ if('serviceWorker'in navigator&&(location.hostname.endsWith('github.io')||/[?&]s
  const cs=[...new Set(document.documentElement.innerHTML)].map(c=>c.codePointAt(0)).filter(c=>c>31&&!(c>=0x3400&&c<=0x9fff)),css=await(await fetch(document.querySelector('link[href*="fonts.googleapis"]').href)).text();
  const fonts=css.split('@font-face').slice(1).filter(f=>{const m=f.match(/unicode-range:([^;}]+)/);return!m||m[1].split(',').some(r=>{const[x,y=x]=r.trim().slice(2).split('-').map(h=>parseInt(h,16));return cs.some(c=>c>=x&&c<=y)})}).map(f=>f.match(/url\(([^)]+)\)/)[1]),ch=new MessageChannel();
  const ok=await new Promise(r=>{ch.port1.onmessage=e=>r(e.data);reg.active.postMessage({fonts},[ch.port2]);setTimeout(()=>r(false),60000)});kart.saved=ok;if(!/Firefox/.test(navigator.userAgent))navigator.storage?.persist?.().catch(()=>{});
- if(!ok||store.get('off',false))return;
+ if(!ok||store.get('off',false)||carried&&!$('toast').hidden)return;
  const q=setInterval(()=>{if(!$('title').hidden||G.mode!=='menu'||F)return;clearInterval(q);store.set('off',true);toast('でんぱが なくても あそべるように なったよ！')},400)}catch{}})();
 if(location.hostname.endsWith('github.io'))(async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v)||+v<=+VER||sessionStorage.getItem('ver')===v)return;sessionStorage.setItem('ver',v);await fetch(location.href,{cache:'reload'});if(G.mode==='menu')location.reload()}catch{}})();
 // 開いたらすぐ鳴らしてみる。ブラウザに止められたら、タイトル画面を1回おしてもらう
-{const T=$('title'),shut=()=>{if(T.hidden)return;audio();blip('go');T.hidden=true;focusStep()};T.onclick=shut;
+{const T=$('title'),shut=()=>{if(T.hidden)return;audio();blip('go');T.hidden=true;focusStep();if(carried)toast(`ポイントと そうびを ひきついだよ！　${bag.pt}ポイント`)};T.onclick=shut;
  addEventListener('keydown',e=>{if(!T.hidden&&!['Tab','Shift','Control','Alt','Meta'].includes(e.key)){e.preventDefault();e.stopPropagation();shut()}},true);
  audio();if(!muted&&ac&&ac.state!=='running'){T.hidden=false;T.focus({preventScroll:true});const tm=setInterval(()=>{if(T.hidden)clearInterval(tm);else if(ac.state==='running'&&!navigator.userActivation?.hasBeenActive){T.hidden=true;clearInterval(tm)}},60)}}
 const begin=()=>{audio();document.activeElement?.blur();if(VS){if(G.mode==='result')toMenu(VS.side===1?1:2);else tellMe(true);return}if(GP&&G.mode==='result')next();else start()};
@@ -1590,7 +1574,7 @@ addEventListener('resize',()=>{const flip=innerWidth>innerHeight!==seenW>seenH;r
 // 回したあとに拡大されたままになった時は、もとの大きさにもどす
 function unzoom(){if((visualViewport?.scale||1)<1.01)return;const m=document.querySelector('meta[name=viewport]'),c=m.content;m.content='width=device-width,initial-scale=1.001,minimum-scale=1,maximum-scale=1.001';setTimeout(()=>{m.content=c;scrollTo(0,0);resize()},60)}
 resize();setCourse(course);toMenu(0);$('load').hidden=true;requestAnimationFrame(loop);
-window.kart={drawCup,get cup(){return cup},setHard,glideU,ghostLat,rankAll,get Z(){return Z},party,partyEnd,PIN,PWIN,get ac(){return ac},SONGS,get tune(){return[tune,beat]},ART,CAST,at,HANDLE,ren,scene,cam,G,get VS(){return VS},get P(){return P},get SEG(){return SEG},get LEN(){return LEN},COURSES,ITEMS,get GP(){return GP},setCourse,give,keys,step,draw,hud,control,use,bag,GEAR,bonus,pull,wear,preview,next,lift,bkMake,bkRead,shelf,setTilt,tiltAx,get tilt(){return{on:tiltOn,seen:tiltSeen,roll,ref}}}; // 動作確認用
+window.kart={drawCup,get cup(){return cup},setHard,glideU,ghostLat,rankAll,get Z(){return Z},party,partyEnd,PIN,PWIN,get ac(){return ac},SONGS,get tune(){return[tune,beat]},ART,CAST,at,HANDLE,ren,scene,cam,G,get VS(){return VS},get P(){return P},get SEG(){return SEG},get LEN(){return LEN},COURSES,ITEMS,get GP(){return GP},setCourse,give,keys,step,draw,hud,control,use,bag,GEAR,bonus,pull,wear,preview,next,lift,bkMake,bkRead,setTilt,tiltAx,get tilt(){return{on:tiltOn,seen:tiltSeen,roll,ref}}}; // 動作確認用
 }
 </script>
 </body>
